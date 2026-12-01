@@ -1,7 +1,7 @@
 import { groq } from 'next-sanity';
 import { RICH_TEXT_ITEM } from './fragments';
 
-export const GET_EVENTS = groq`
+export const GET_EVENT = groq`
     *[_type == 'event' && slug.current == $slug][0] {
         _id,
         title,

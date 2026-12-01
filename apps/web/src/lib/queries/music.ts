@@ -1,7 +1,7 @@
 import { groq } from 'next-sanity';
 import { MODULE_CONTENT } from './fragments';
 
-export const GET_MUSIC_PROJECTS = groq`
+export const GET_MUSIC_PROJECT = groq`
     *[_type == 'musicProject' && slug.current == $slug][0] {
         _id,
         title,

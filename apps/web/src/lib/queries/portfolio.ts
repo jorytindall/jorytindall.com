@@ -1,7 +1,7 @@
 import { groq } from 'next-sanity';
 import { MODULE_CONTENT } from './fragments';
 
-export const GET_PORTFOLIO_PROJECTS = groq`
+export const GET_PORTFOLIO_PROJECT = groq`
     *[_type == 'portfolioProject' && slug.current == $slug][0] {
         _id,
         title,

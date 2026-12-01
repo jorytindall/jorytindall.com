@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { sanityClient } from 'lib/sanity/config';
-import { GET_PORTFOLIO_PROJECTS, GET_PORTFOLIO_PROJECT_PATHS } from 'lib/queries';
+import { GET_PORTFOLIO_PROJECT, GET_PORTFOLIO_PROJECT_PATHS } from 'lib/queries';
 import { ModuleRenderer } from 'components/module-renderer';
 import { PortfolioTitle } from 'components/portfolio/PortfolioTitle';
 import { ProjectChapters } from 'components/portfolio/ProjectChapters';
@@ -14,7 +14,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const client = sanityClient;
-	const portfolioProject = await client.fetch(GET_PORTFOLIO_PROJECTS, {
+	const portfolioProject = await client.fetch(GET_PORTFOLIO_PROJECT, {
 		slug,
 	});
 
@@ -36,7 +36,7 @@ export async function generateStaticParams() {
 
 export default async function PortfolioProject({ params }) {
 	const { slug } = await params;
-	const portfolioProject = await sanityClient.fetch(GET_PORTFOLIO_PROJECTS, {
+	const portfolioProject = await sanityClient.fetch(GET_PORTFOLIO_PROJECT, {
 		slug,
 	});
 

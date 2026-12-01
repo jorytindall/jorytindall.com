@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { sanityClient } from 'lib/sanity/config';
-import { GET_MUSIC_PROJECTS, GET_MUSIC_PROJECT_PATHS } from 'lib/queries';
+import { GET_MUSIC_PROJECT, GET_MUSIC_PROJECT_PATHS } from 'lib/queries';
 import { ModuleRenderer } from 'components/module-renderer';
 import { PageTitle } from 'components/page-title';
 import { Person } from 'components/person';
@@ -15,7 +15,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const client = sanityClient;
-	const page = await client.fetch(GET_MUSIC_PROJECTS, {
+	const page = await client.fetch(GET_MUSIC_PROJECT, {
 		slug,
 	});
 
@@ -36,7 +36,7 @@ export async function generateStaticParams() {
 
 export default async function MusicProject({ params }) {
 	const { slug } = await params;
-	const page = await sanityClient.fetch(GET_MUSIC_PROJECTS, { slug });
+	const page = await sanityClient.fetch(GET_MUSIC_PROJECT, { slug });
 
 	// An unresolvable slug would otherwise throw on destructuring below.
 	if (!page) {

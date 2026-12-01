@@ -1,7 +1,7 @@
 import { groq } from 'next-sanity';
 import { MODULE_CONTENT } from './fragments';
 
-export const GET_PAGES = groq`
+export const GET_PAGE = groq`
     *[_type == "page" && slug.current == $slug][0] {
         _id,
         title,
