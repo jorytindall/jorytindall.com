@@ -3,7 +3,7 @@ import full from '../__fixtures__/designEngineerFull.json';
 import { designEngineer } from '../__fixtures__/designEngineer';
 import { toJsonResume } from '../toJsonResume';
 import type { ResumeQueryResult } from '../types';
-import { formatMonth, formatRange, displayUrl } from './format';
+import { formatMonth, formatRange, displayUrl } from '../format';
 import { countPages, renderResumePdf, ResumeOverflowError } from './renderResumePdf';
 
 // Rendering takes a few hundred milliseconds; give CI headroom.

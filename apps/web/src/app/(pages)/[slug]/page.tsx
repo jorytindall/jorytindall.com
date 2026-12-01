@@ -6,6 +6,10 @@ import { PageTitle } from 'components/page-title';
 import { Headline } from 'components/typography';
 import { ModuleRenderer } from 'components/module-renderer';
 
+// Slugs with their own route under app/(pages)/. A Sanity page with one of these slugs is
+// shadowed by that route, so do not prerender it here.
+const DEDICATED_ROUTES = ['resume'];
+
 // Revalidate events every minute
 export const revalidate = 60;
 
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }) {
 export async function generateStaticParams() {
 	const client = sanityClient;
 	const slugs = await client.fetch(GET_PAGE_PATHS);
-	return slugs.map((slug) => ({ slug }));
+	return slugs.filter((slug) => !DEDICATED_ROUTES.includes(slug)).map((slug) => ({ slug }));
 }
 
 // Generate page

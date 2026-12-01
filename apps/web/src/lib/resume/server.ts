@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { GET_DEFAULT_RESUME, GET_RESUME_PATHS, GET_RESUMES } from 'lib/queries';
+import { GET_ALL_RESUMES, GET_DEFAULT_RESUME, GET_RESUME_PATHS, GET_RESUMES } from 'lib/queries';
 import { sanityClient } from 'lib/sanity/config';
 import { createResumeResponder, type LoadedJson, type LoadedPdf } from './http';
 import { renderResumePdf } from './pdf';
@@ -57,6 +57,18 @@ const loadPdfBase64 = unstable_cache(
 	['resume-pdf', RESUME_FORMAT_VERSION],
 	cacheOptions,
 );
+
+export type ResumeVariantLink = { title: string; slug: string; isDefault: boolean };
+
+/** Variant titles and slugs for the /resume page, default first. */
+export const getResumeVariants = unstable_cache(
+	async () => (await sanityClient.fetch<ResumeVariantLink[]>(GET_ALL_RESUMES)) ?? [],
+	['resume-variants'],
+	cacheOptions,
+);
+
+/** The JSON Resume for a variant (null = default), from the same cache as /resume.json. */
+export const getResumeJson = loadJson;
 
 async function loadPdf(slug: string | null): Promise<LoadedPdf | null> {
 	const cached = await loadPdfBase64(slug);

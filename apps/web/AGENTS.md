@@ -109,6 +109,14 @@ secret. Without it, résumé changes still appear — within a day, when the cac
 
 `@react-pdf/renderer` is listed in `serverExternalPackages` in `next.config.js`.
 
+### The /resume page
+
+`app/(pages)/resume/page.tsx` renders the default variant from the same cached JSON
+Resume as `/resume.json` (`getResumeJson` in `lib/resume/server.ts`), through
+`components/resume/`, with download and variant links. It shadows the old Sanity `page`
+with slug `resume`, so `[slug]/page.tsx` skips that slug in `generateStaticParams`
+(`DEDICATED_ROUTES`). Add a slug there whenever a dedicated route replaces a CMS page.
+
 The Sanity dataset is public. Never add a private field (phone, street address) to the
 résumé schemas expecting a projection to hide it; the test asserts none reach the output.
 
@@ -137,6 +145,16 @@ It is a shared secret in a cookie, not per-user auth. Don't extend it into somet
 isn't without saying so.
 
 ## Gotchas
+
+- **`next dev` appends a `nextjs-agent-rules` block to this file**, and re-adds it on every
+  run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session. On a
+  version with a security advisory, `next dev` also exits once with a message addressed
+  to AI agents; running it again continues. Neither is a repo problem.
+- **Running `next dev` in a sandboxed agent session:** Node's built-in `fetch` ignores
+  `HTTPS_PROXY`, so Sanity calls fail with `getaddrinfo ENOTFOUND`. Start it with
+  `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21). The public Sanity settings are enough to render
+  content pages without Infisical: `NEXT_PUBLIC_SANITY_PROJECT_ID=j9ccckrc`,
+  `NEXT_PUBLIC_SANITY_DATASET=production`, `NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01`.
 
 - **The build fails hard without Sanity env vars.** `src/lib/sanity/config.ts` calls
   `createClient` at module scope, so `pnpm build` without Infisical throws

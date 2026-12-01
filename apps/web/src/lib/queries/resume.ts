@@ -74,3 +74,12 @@ export const GET_DEFAULT_RESUME = groq`
 export const GET_RESUME_PATHS = groq`
 	*[_type == 'resume' && defined(slug.current)] | order(title asc).slug.current
 `;
+
+/** Every variant, for the variant links on /resume. Default first. */
+export const GET_ALL_RESUMES = groq`
+	*[_type == 'resume' && defined(slug.current)] | order(isDefault desc, title asc) {
+		title,
+		"slug": slug.current,
+		isDefault,
+	}
+`;
