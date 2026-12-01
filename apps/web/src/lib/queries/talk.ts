@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const GET_TALKS = groq`
+export const GET_TALK = groq`
   *[_type == 'talk' && slug.current == $slug][0] {
     _id,
     title,

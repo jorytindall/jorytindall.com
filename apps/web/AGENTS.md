@@ -43,7 +43,7 @@ src/
 
 ```ts
 import { Button } from 'components/button';
-import { getPortfolioProject } from 'lib/queries';
+import { GET_PORTFOLIO_PROJECT } from 'lib/queries';
 ```
 
 Not relative paths. This used to be `baseUrl: "src"`, which TypeScript 6 deprecates —
@@ -68,6 +68,18 @@ Portable Text marks and blocks are wired separately, in
 `src/components/rich-text/Components.tsx`.
 
 Use the `new-sanity-type` skill rather than doing this from memory.
+
+Query constants are named for what they return:
+
+| Returns                 | Name                   | Example                            |
+| ----------------------- | ---------------------- | ---------------------------------- |
+| One document by `$slug` | `GET_<SINGULAR>`       | `GET_TALK`, `GET_BLOG_POST`        |
+| Every slug, for params  | `GET_<SINGULAR>_PATHS` | `GET_TALK_PATHS`                   |
+| A listing               | `GET_ALL_<PLURAL>`     | `GET_ALL_TALKS`                    |
+| Anything else           | descriptive            | `GET_HOMEPAGE_DATA`, `GET_SITEMAP` |
+
+`GET_LANDING_PAGE` and `GET_LANDING_PAGE_PATHS` have no callers: there is no `/p/[slug]`
+route yet, although `linkResolver` and the sitemap already point at `p/`.
 
 ## The résumé
 
@@ -147,7 +159,8 @@ isn't without saying so.
 ## Gotchas
 
 - **`next dev` appends a `nextjs-agent-rules` block to this file**, and re-adds it on every
-  run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session. On a
+  run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session, or, if you
+  have edited this file yourself, delete just that block. On a
   version with a security advisory, `next dev` also exits once with a message addressed
   to AI agents; running it again continues. Neither is a repo problem.
 - **Running `next dev` in a sandboxed agent session:** Node's built-in `fetch` ignores

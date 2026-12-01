@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const GET_PORTFOLIO_PROJECTS = groq`
+export const GET_PORTFOLIO_PROJECT = groq`
     *[_type == 'portfolioProject' && slug.current == $slug][0] {
         _id,
         title,

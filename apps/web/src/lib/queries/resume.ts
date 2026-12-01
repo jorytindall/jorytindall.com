@@ -60,8 +60,8 @@ const RESUME_PROJECTION = groq`{
 }`;
 
 /** One variant by `$slug`, e.g. `design-engineer`. Null when the slug is unknown.
- * Named to match the other single-document queries (`GET_TALKS`, `GET_PAGES`, …). */
-export const GET_RESUMES = groq`
+ * Named to match the other single-document queries (`GET_TALK`, `GET_PAGE`, …). */
+export const GET_RESUME = groq`
 	*[_type == 'resume' && slug.current == $slug][0] ${RESUME_PROJECTION}
 `;
 

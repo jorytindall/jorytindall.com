@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { formatLongDate } from 'utils/datetimeFormat';
 import { sanityClient } from 'lib/sanity/config';
 import { getSanityImageUrl } from 'utils/getSanityImage';
-import { GET_TALKS, GET_TALK_PATHS } from 'lib/queries';
+import { GET_TALK, GET_TALK_PATHS } from 'lib/queries';
 import { Headline, Paragraph } from 'components/typography';
 import { ModuleRenderer } from 'components/module-renderer';
 import { GridWrapper } from 'components/layout';
@@ -16,7 +16,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const client = sanityClient;
-	const talk = await client.fetch(GET_TALKS, {
+	const talk = await client.fetch(GET_TALK, {
 		slug,
 	});
 
@@ -37,7 +37,7 @@ export async function generateStaticParams() {
 
 export default async function Talk({ params }) {
 	const { slug } = await params;
-	const talk = await sanityClient.fetch(GET_TALKS, { slug });
+	const talk = await sanityClient.fetch(GET_TALK, { slug });
 
 	// An unresolvable slug would otherwise throw on destructuring below.
 	if (!talk) {

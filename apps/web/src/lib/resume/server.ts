@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { GET_ALL_RESUMES, GET_DEFAULT_RESUME, GET_RESUME_PATHS, GET_RESUMES } from 'lib/queries';
+import { GET_ALL_RESUMES, GET_DEFAULT_RESUME, GET_RESUME, GET_RESUME_PATHS } from 'lib/queries';
 import { sanityClient } from 'lib/sanity/config';
 import { createResumeResponder, type LoadedJson, type LoadedPdf } from './http';
 import { renderResumePdf } from './pdf';
@@ -27,7 +27,7 @@ const loadSlugs = unstable_cache(
 const loadJson = unstable_cache(
 	async (slug: string | null): Promise<LoadedJson | null> => {
 		const result = slug
-			? await sanityClient.fetch<ResumeQueryResult | null>(GET_RESUMES, { slug })
+			? await sanityClient.fetch<ResumeQueryResult | null>(GET_RESUME, { slug })
 			: await sanityClient.fetch<ResumeQueryResult | null>(GET_DEFAULT_RESUME);
 		if (!result?.slug || !result.profile) return null;
 		return {

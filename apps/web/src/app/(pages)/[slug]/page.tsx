@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { sanityClient } from 'lib/sanity/config';
-import { GET_PAGES, GET_PAGE_PATHS } from 'lib/queries';
+import { GET_PAGE, GET_PAGE_PATHS } from 'lib/queries';
 
 import { PageTitle } from 'components/page-title';
 import { Headline } from 'components/typography';
@@ -17,7 +17,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const client = sanityClient;
-	const page = await client.fetch(GET_PAGES, {
+	const page = await client.fetch(GET_PAGE, {
 		slug,
 	});
 
@@ -40,7 +40,7 @@ export async function generateStaticParams() {
 // Generate page
 export default async function Page({ params }) {
 	const { slug } = await params;
-	const page = await sanityClient.fetch(GET_PAGES, { slug });
+	const page = await sanityClient.fetch(GET_PAGE, { slug });
 
 	// An unresolvable slug would otherwise throw on destructuring below.
 	if (!page) {

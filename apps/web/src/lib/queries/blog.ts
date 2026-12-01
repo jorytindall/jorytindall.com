@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const GET_BLOG_POSTS = groq`
+export const GET_BLOG_POST = groq`
     *[_type == 'post' && slug.current == $slug][0] {
         _id,
         title,

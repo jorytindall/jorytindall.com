@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const GET_LANDING_PAGES = groq`
+export const GET_LANDING_PAGE = groq`
     *[_type == 'landingPage' && slug.current == $slug][0] {
         _id,
         title,
