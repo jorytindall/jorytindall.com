@@ -67,26 +67,26 @@ pnpm tokens:build
 **Before claiming any change is done, run:**
 
 ```bash
-pnpm verify        # === format:check + turbo run lint typecheck, every workspace
+pnpm verify        # === format:check + turbo run lint typecheck test, every workspace
 ```
 
-Roughly 7 seconds cold, instant warm, and it **needs no secrets** — that is deliberate,
+Roughly 20 seconds cold, instant warm, and it **needs no secrets** — that is deliberate,
 so it always runs. It must exit 0. Individually:
 
 ```bash
 pnpm format:check  # prettier, whole repo
 pnpm lint          # eslint — web, admin, presentations
 pnpm typecheck     # tsc (web, admin), svelte-check (presentations), astro check (media-center)
+pnpm test          # Vitest unit tests — apps/web only
 ```
 
 ### What `verify` does _not_ cover
 
 Do not assume a green `verify` means everything is checked:
 
-- **Unit tests exist only in `apps/web`, and `verify` does not run them.** They are Vitest,
-  under `src/**/*.test.ts` — currently just the résumé mapper in `src/lib/resume/`. Run
-  them with `pnpm test` (Turbo runs every workspace's `test` script; only `web` has one)
-  or `pnpm --filter web test`. They need no secrets. No other workspace has unit tests.
+- **Unit tests exist only in `apps/web`.** Vitest, under `src/**/*.test.{ts,tsx}` — the
+  résumé mapper, PDF, routes and page. `verify` runs them; they need no secrets. No other
+  workspace has unit tests.
 - **The only other tests are two Playwright e2e specs** in `apps/web/src/tests/e2e/` — 48 cases
   across chromium, firefox and webkit, all green. They start a dev server and need real
   secrets, so they are not in `verify`:

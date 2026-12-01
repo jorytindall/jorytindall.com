@@ -8,7 +8,7 @@ on:
 
 jobs:
     verify:
-        name: lint + typecheck
+        name: lint + typecheck + unit tests
         timeout-minutes: 15
         runs-on: ubuntu-latest
         steps:
@@ -29,7 +29,7 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
 
-            # Deliberately needs no secrets: `verify` is lint + typecheck only, so it
+            # Deliberately needs no secrets: `verify` is lint, typecheck and unit tests, so it
             # runs on forks and never blocks on a missing Sanity token.
             - name: Verify
               run: pnpm verify
