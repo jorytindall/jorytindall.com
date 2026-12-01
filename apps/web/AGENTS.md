@@ -65,7 +65,13 @@ renders nothing — no error, no warning, just a missing section. If content is 
 showing up", check the switch before anything else.
 
 Portable Text marks and blocks are wired separately, in
-`src/components/rich-text/Components.tsx`.
+`src/components/rich-text/Components.tsx` (link marks in `rich-text/marks.tsx`). Mark names
+must match the annotation names in `apps/admin/schemas/objects/richText.ts`.
+
+**Every query returning `richText.content` must project it through `RICH_TEXT_ITEM`**
+(`src/lib/queries/fragments.ts`; `MODULE_CONTENT` does it for `moduleContent`). An
+`internalLink` stores only a reference; the fragment resolves it to `target { _type, slug }`.
+Skip it and those links render as plain text.
 
 Use the `new-sanity-type` skill rather than doing this from memory.
 

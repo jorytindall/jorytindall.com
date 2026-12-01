@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { MODULE_CONTENT } from './fragments';
 
 export const GET_PAGES = groq`
     *[_type == "page" && slug.current == $slug][0] {
@@ -7,19 +8,7 @@ export const GET_PAGES = groq`
         "slug": slug.current,
         showTitle,
         megaHeadline,
-        moduleContent[] {
-            ...,
-            items[] {
-                item-> {
-                    ...,
-                    galleryImages[] {
-                        alternativeText,
-                        caption,
-                        asset
-                    }
-                }
-            }
-        }
+        moduleContent[]${MODULE_CONTENT}
     }
 `;
 

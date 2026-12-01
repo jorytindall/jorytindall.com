@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { MODULE_CONTENT } from './fragments';
 
 export const GET_PORTFOLIO_PROJECTS = groq`
     *[_type == 'portfolioProject' && slug.current == $slug][0] {
@@ -42,19 +43,7 @@ export const GET_PORTFOLIO_PROJECTS = groq`
                 asset
             }
         },
-        moduleContent[] {
-            ...,
-            items[] {
-                item-> {
-                    ...,
-                    galleryImages[] {
-                        alternativeText,
-                        caption,
-                        asset
-                    }
-                }
-            }
-        }
+        moduleContent[]${MODULE_CONTENT}
     }
 `;
 

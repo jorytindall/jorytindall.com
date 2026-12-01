@@ -1,4 +1,4 @@
-import { Headline, Paragraph, Code, InlineLink, List, Item } from 'components/typography';
+import { Headline, Paragraph, Code, List, Item } from 'components/typography';
 import { Blockquote } from 'components/blockquote';
 import { CodeBlock } from 'components/code';
 import { Playlist } from 'components/audio';
@@ -7,6 +7,7 @@ import { DownloadButton } from 'components/button';
 import { Callout } from 'components/callout';
 import { RichText } from './RichText';
 import { RichTextImage } from './RichTextImage';
+import { linkMarks } from './marks';
 
 import s from './RichText.module.css';
 
@@ -43,16 +44,7 @@ export const Components = {
 		number: ({ children }: BlockProps) => <Item>{children}</Item>,
 	},
 	marks: {
-		internalLink: ({ value, children }: MarkProps) => (
-			<InlineLink type="primary" href={value}>
-				{children}
-			</InlineLink>
-		),
-		externalLink: ({ value, children }: MarkProps) => (
-			<InlineLink type="primary" href={value}>
-				{children}
-			</InlineLink>
-		),
+		...linkMarks,
 		code: ({ children }: MarkProps) => <Code>{children}</Code>,
 	},
 	types: {
