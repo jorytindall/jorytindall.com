@@ -43,7 +43,7 @@ src/
 
 ```ts
 import { Button } from 'components/button';
-import { getPortfolioProject } from 'lib/queries';
+import { GET_PORTFOLIO_PROJECT } from 'lib/queries';
 ```
 
 Not relative paths. This used to be `baseUrl: "src"`, which TypeScript 6 deprecates —
@@ -159,7 +159,8 @@ isn't without saying so.
 ## Gotchas
 
 - **`next dev` appends a `nextjs-agent-rules` block to this file**, and re-adds it on every
-  run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session. On a
+  run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session, or, if you
+  have edited this file yourself, delete just that block. On a
   version with a security advisory, `next dev` also exits once with a message addressed
   to AI agents; running it again continues. Neither is a repo problem.
 - **Running `next dev` in a sandboxed agent session:** Node's built-in `fetch` ignores
