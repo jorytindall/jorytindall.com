@@ -4,8 +4,7 @@ import { Button, ButtonGroup } from 'components/button';
 import { CenteredWrapper } from 'components/layout';
 import { PageTitle } from 'components/page-title';
 import { Resume } from 'components/resume';
-import { InlineLink, Paragraph } from 'components/typography';
-import { displayUrl } from 'lib/resume/format';
+import { Headline, InlineLink, Paragraph } from 'components/typography';
 import { getResumeJson, getResumeVariants } from 'lib/resume/server';
 
 // The data is cached under the `resume` tag, which the Sanity webhook expires on publish.
@@ -14,10 +13,10 @@ export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
 	const loaded = await getResumeJson(null);
-	if (!loaded) return { title: 'Résumé' };
+	if (!loaded) return { title: 'Resume' };
 	const { basics } = loaded.json;
 	return {
-		title: 'Résumé',
+		title: 'Resume',
 		description: basics.summary ?? `${basics.name}, ${basics.label}`,
 		alternates: {
 			canonical: '/resume',
@@ -32,13 +31,17 @@ export default async function ResumePage() {
 	if (!loaded) notFound();
 
 	const { basics } = loaded.json;
-	const location = [basics.location?.city, basics.location?.region].filter(Boolean).join(', ');
 	const others = variants.filter((variant) => variant.slug !== loaded.slug);
 
 	return (
 		<>
-			<PageTitle title="📃 Résumé" megaTitle={basics.label ?? basics.name} />
+			<PageTitle megaTitle="Resume" />
 			<CenteredWrapper semanticElement="section">
+				{basics.label && (
+					<Headline tag="p" size="h3" color="primary" collapse>
+						{basics.label}
+					</Headline>
+				)}
 				<ButtonGroup>
 					<Button href="/resume.pdf?download=1" isDownload>
 						Download PDF
@@ -47,32 +50,6 @@ export default async function ResumePage() {
 						JSON Resume
 					</Button>
 				</ButtonGroup>
-				<Paragraph type="secondary" collapse>
-					{[
-						location,
-						basics.email && (
-							<InlineLink
-								type="external"
-								href={`mailto:${basics.email}`}
-								target="_self"
-							>
-								{basics.email}
-							</InlineLink>
-						),
-						basics.url && (
-							<InlineLink type="internal" href="/">
-								{displayUrl(basics.url)}
-							</InlineLink>
-						),
-					]
-						.filter(Boolean)
-						.map((item, i) => (
-							<span key={i}>
-								{i > 0 && ' · '}
-								{item}
-							</span>
-						))}
-				</Paragraph>
 				{others.length > 0 && (
 					<Paragraph type="secondary" collapse>
 						Also available as:{' '}
