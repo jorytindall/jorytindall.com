@@ -69,6 +69,18 @@ Portable Text marks and blocks are wired separately, in
 
 Use the `new-sanity-type` skill rather than doing this from memory.
 
+Query constants are named for what they return:
+
+| Returns                 | Name                   | Example                            |
+| ----------------------- | ---------------------- | ---------------------------------- |
+| One document by `$slug` | `GET_<SINGULAR>`       | `GET_TALK`, `GET_BLOG_POST`        |
+| Every slug, for params  | `GET_<SINGULAR>_PATHS` | `GET_TALK_PATHS`                   |
+| A listing               | `GET_ALL_<PLURAL>`     | `GET_ALL_TALKS`                    |
+| Anything else           | descriptive            | `GET_HOMEPAGE_DATA`, `GET_SITEMAP` |
+
+`GET_LANDING_PAGE` and `GET_LANDING_PAGE_PATHS` have no callers: there is no `/p/[slug]`
+route yet, although `linkResolver` and the sitemap already point at `p/`.
+
 ## The résumé
 
 `lib/queries/resume.ts` fetches a résumé variant; `lib/resume/toJsonResume.ts` maps it to

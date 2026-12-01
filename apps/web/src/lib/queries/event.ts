@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity';
 
-export const GET_EVENTS = groq`
+export const GET_EVENT = groq`
     *[_type == 'event' && slug.current == $slug][0] {
         _id,
         title,
