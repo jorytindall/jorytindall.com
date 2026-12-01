@@ -3,6 +3,8 @@ import addFormats from 'ajv-formats';
 import schema from '@jsonresume/schema/schema.json';
 import { describe, expect, it } from 'vitest';
 import { designEngineer } from './__fixtures__/designEngineer';
+import full from './__fixtures__/designEngineerFull.json';
+import type { ResumeQueryResult } from './types';
 import { lastModified, selectHighlights, toJsonResume, toMonth } from './toJsonResume';
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -16,6 +18,13 @@ describe('toJsonResume', () => {
 		const valid = validate(json);
 		expect(validate.errors ?? []).toEqual([]);
 		expect(valid).toBe(true);
+	});
+
+	it('validates the real content too, free-text work locations included', () => {
+		const real = toJsonResume(full as ResumeQueryResult);
+		expect(real.work.some((job) => typeof job.location === 'string')).toBe(true);
+		validate(real);
+		expect(validate.errors ?? []).toEqual([]);
 	});
 
 	it('emits only public basics fields', () => {
