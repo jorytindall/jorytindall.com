@@ -1,5 +1,17 @@
-import { BiText, BiLinkExternal, BiLink } from 'react-icons/bi';
-import { defineType } from 'sanity';
+import { BiText, BiLinkExternal, BiLink, BiLinkAlt } from 'react-icons/bi';
+import { defineField, defineType } from 'sanity';
+
+/**
+ * A site-relative path: one leading "/", no scheme, no protocol-relative "//"
+ * (which a browser would treat as another host), no whitespace.
+ */
+export function validateSitePath(path: string | undefined): true | string {
+	if (!path) return true; // `required()` reports the empty case
+	if (!path.startsWith('/')) return 'Start the path with "/", e.g. /resume';
+	if (path.startsWith('//')) return 'Use a single leading "/" — "//" points at another site';
+	if (/\s/.test(path)) return 'Paths cannot contain spaces';
+	return true;
+}
 
 export default defineType({
 	name: `richText`,
@@ -68,6 +80,23 @@ export default defineType({
 											{ type: `homePage` },
 										],
 									},
+								],
+							},
+							{
+								name: `customInternalLink`,
+								type: `object`,
+								title: `Site Path`,
+								description: `Link to a path on this site that has no Sanity document, such as /resume.`,
+								icon: BiLinkAlt,
+								fields: [
+									defineField({
+										name: `path`,
+										type: `string`,
+										title: `Path`,
+										description: `A site-relative path starting with "/", e.g. /resume or /resume.pdf.`,
+										validation: (Rule) =>
+											Rule.required().custom(validateSitePath),
+									}),
 								],
 							},
 						],

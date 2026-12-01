@@ -65,7 +65,13 @@ renders nothing — no error, no warning, just a missing section. If content is 
 showing up", check the switch before anything else.
 
 Portable Text marks and blocks are wired separately, in
-`src/components/rich-text/Components.tsx`.
+`src/components/rich-text/Components.tsx` (link marks in `rich-text/marks.tsx`). Mark names
+must match the annotation names in `apps/admin/schemas/objects/richText.ts`.
+
+**Every query returning `richText.content` must project it through `RICH_TEXT_ITEM`**
+(`src/lib/queries/fragments.ts`; `MODULE_CONTENT` does it for `moduleContent`). An
+`internalLink` stores only a reference; the fragment resolves it to `target { _type, slug }`.
+Skip it and those links render as plain text.
 
 Use the `new-sanity-type` skill rather than doing this from memory.
 
@@ -160,9 +166,10 @@ isn't without saying so.
 
 - **`next dev` appends a `nextjs-agent-rules` block to this file**, and re-adds it on every
   run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session, or, if you
-  have edited this file yourself, delete just that block. On a
-  version with a security advisory, `next dev` also exits once with a message addressed
-  to AI agents; running it again continues. Neither is a repo problem.
+  have edited this file yourself, delete just that block. On a version with a security
+  advisory, `next dev` also exits with a message addressed to AI agents whenever `.next/` is
+  fresh; running it again continues. Deleting `.next/` between runs brings the exit back
+  every time, so clean up only when you are done. Neither is a repo problem.
 - **Running `next dev` in a sandboxed agent session:** Node's built-in `fetch` ignores
   `HTTPS_PROXY`, so Sanity calls fail with `getaddrinfo ENOTFOUND`. Start it with
   `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21). The public Sanity settings are enough to render

@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { RICH_TEXT_ITEM } from './fragments';
 
 export const GET_EVENT = groq`
     *[_type == 'event' && slug.current == $slug][0] {
@@ -11,7 +12,10 @@ export const GET_EVENT = groq`
         performances[]{ _key, date, note },
         image,
         location,
-        description,
+        description {
+            ...,
+            content[]${RICH_TEXT_ITEM}
+        },
         url
     }
 `;

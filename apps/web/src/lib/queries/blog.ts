@@ -1,4 +1,5 @@
 import { groq } from 'next-sanity';
+import { RICH_TEXT_ITEM } from './fragments';
 
 export const GET_BLOG_POST = groq`
     *[_type == 'post' && slug.current == $slug][0] {
@@ -10,7 +11,7 @@ export const GET_BLOG_POST = groq`
         author,
         categories[]->,
         excerpt,
-        "content": content.content,
+        "content": content.content[]${RICH_TEXT_ITEM},
     }
 `;
 
