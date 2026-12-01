@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { Document, Link, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 import type { JsonResume } from '../types';
 import { FONT } from './fonts';
-import { displayUrl, formatRange } from './format';
+import { displayUrl, formatRange } from '../format';
 
 /**
  * One-page, single-column résumé rendered from JSON Resume.

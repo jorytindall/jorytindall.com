@@ -1,0 +1,30 @@
+.resume {
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.sectionTitle {
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--color-semantic-border-primary);
+}
+
+.role {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+
+	& ul {
+		margin-top: 0.5rem;
+	}
+}
+
+.employerLink {
+	color: inherit;
+}
