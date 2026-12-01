@@ -36,11 +36,18 @@ pnpm format:all     # prettier, whole repo. Safe to run anytime
 Before pushing anything:
 
 ```bash
-pnpm verify         # format + lint + typecheck; needs no secrets
+pnpm verify         # format + lint + typecheck + unit tests; needs no secrets
 ```
 
-There are no unit tests here — `pnpm test` exits 0 having run nothing. The real suite is
-`pnpm --filter web test:e2e`, two Playwright specs that need Infisical and a dev server.
+`pnpm test` runs the Vitest unit tests in `apps/web`, and `verify` includes them. The
+end-to-end suite is `pnpm --filter web test:e2e`, two Playwright specs that need Infisical
+and a dev server.
+
+## The résumé
+
+The résumé lives in Sanity and is served as `/resume`, `/resume.pdf` and `/resume.json`.
+How to edit it, add a variant and troubleshoot:
+**[`apps/web/src/lib/resume/README.md`](./apps/web/src/lib/resume/README.md)**.
 
 ## Working here
 

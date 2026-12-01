@@ -61,6 +61,7 @@
 		"ajv-formats": "^3.0.1",
 		"eslint": "^9.39.5",
 		"eslint-config-next": "^16.4.3",
+		"pdfjs-dist": "6.5.438",
 		"prettier": "^3.9.10",
 		"vitest": "^5.1.0"
 	}
