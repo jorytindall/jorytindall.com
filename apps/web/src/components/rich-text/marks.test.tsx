@@ -44,10 +44,9 @@ describe('RichText links', () => {
 		expect(html).not.toContain('target=');
 	});
 
-	it('renders link as an external link in a new tab', () => {
+	it('renders link as an external link in the same tab', () => {
 		const html = render({ _type: 'link', href: 'https://example.com/' });
 		expect(html).toContain('href="https://example.com/"');
-		expect(html).toContain('target="_blank"');
-		expect(html).toContain('rel="noopener noreferrer"');
+		expect(html).not.toContain('target="_blank"');
 	});
 });

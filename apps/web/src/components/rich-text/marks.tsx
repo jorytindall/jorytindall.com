@@ -12,10 +12,10 @@ interface MarkProps {
  * @portabletext/react's default renderer, or to bare text.
  */
 export const linkMarks = {
-	// `{ href }` — an absolute URL. Opens in a new tab.
+	// `{ href }` — an absolute URL. Opens in the same tab, like every rich-text link.
 	link: ({ value, children }: MarkProps) =>
 		value?.href ? (
-			<InlineLink type="external" href={value.href} rel="noopener noreferrer">
+			<InlineLink type="external" href={value.href} target="_self">
 				{children}
 			</InlineLink>
 		) : (

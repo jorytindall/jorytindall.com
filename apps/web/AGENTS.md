@@ -154,8 +154,9 @@ isn't without saying so.
 
 - **`next dev` appends a `nextjs-agent-rules` block to this file**, and re-adds it on every
   run. Do not commit it: `git checkout apps/web/AGENTS.md` after a dev session. On a
-  version with a security advisory, `next dev` also exits once with a message addressed
-  to AI agents; running it again continues. Neither is a repo problem.
+  version with a security advisory, `next dev` also exits with a message addressed to AI
+  agents whenever `.next/` is fresh; running it again continues. Deleting `.next/` between
+  runs brings the exit back every time, so clean up only when you are done. Neither is a repo problem.
 - **Running `next dev` in a sandboxed agent session:** Node's built-in `fetch` ignores
   `HTTPS_PROXY`, so Sanity calls fail with `getaddrinfo ENOTFOUND`. Start it with
   `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21). The public Sanity settings are enough to render
