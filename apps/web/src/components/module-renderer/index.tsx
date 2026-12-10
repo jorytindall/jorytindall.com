@@ -4,6 +4,8 @@ import { Features } from 'components/features';
 import { Gallery, FullWidthImage } from 'components/gallery';
 import { PortfolioList } from 'components/portfolio';
 import { Results } from 'components/results';
+import { Impact } from 'components/impact';
+import { FigmaEmbed } from 'components/figma-embed';
 import { PersonalStats } from 'components/personal-stats';
 import { StravaStats } from 'components/personal-stats/strava';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from 'components/tabs';
@@ -29,6 +31,10 @@ export const ModuleRenderer = ({ modules }: ModuleRendererProps) => {
 				return <PortfolioList input={m} key={m._key} />;
 			case 'results':
 				return <Results input={m} key={m._key} />;
+			case 'impactBlock':
+				return <Impact input={m} key={m._key} />;
+			case 'figmaEmbed':
+				return <FigmaEmbed input={m} key={m._key} />;
 			case 'features':
 				return <Features input={m} key={m._key} />;
 			case 'stravaStats':
