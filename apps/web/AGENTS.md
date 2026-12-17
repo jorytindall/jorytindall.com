@@ -50,8 +50,10 @@ switch exercises the real dark tokens. App Router hooks are mocked via
 
 **Deploy:** its own Railway service, separate from `Web`. `.storybook/deploy/` holds a
 Dockerfile (repo-root context: installs `web...` only, builds tokens then Storybook) and a
-Caddyfile that serves the static build behind basic auth. Point the service's config file
-at `apps/web/.storybook/deploy/railway.json`, and set `STORYBOOK_USER` and
+Caddyfile that serves the static build behind basic auth. The service's settings (Dockerfile
+path `apps/web/.storybook/deploy/Dockerfile`, watch paths `apps/web/**`, `packages/tokens/**`)
+live in Railway, not a `railway.json`: Railway no longer lets new services use config-as-code.
+Set `STORYBOOK_USER` and
 `STORYBOOK_PASSWORD_HASH` (a bcrypt hash from `caddy hash-password`) on the service. Changing
 the password needs only a variable change and a restart, not a rebuild.
 

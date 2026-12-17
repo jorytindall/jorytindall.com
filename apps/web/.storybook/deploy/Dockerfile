@@ -1,6 +1,6 @@
 # Storybook for apps/web, served as static files by Caddy behind basic auth.
-# Build context is the repo root (pnpm workspace). Railway: set the service's config
-# file to apps/web/.storybook/deploy/railway.json.
+# Build context is the repo root (pnpm workspace). On Railway, set the service's
+# Dockerfile path to apps/web/.storybook/deploy/Dockerfile.
 
 FROM node:22-alpine AS build
 RUN corepack enable
