@@ -14,11 +14,8 @@ export const GET_PORTFOLIO_PROJECT = groq`
         overview,
         externalLink,
         roles,
-        shareImage {
-            asset {
-                url
-            }
-        },
+        // Link previews: the share image if one is set, else the featured image.
+        "shareImageUrl": coalesce(shareImage.asset->url, featuredImage.asset->url),
         featuredImage {
             alternativeText,
             asset

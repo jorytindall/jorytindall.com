@@ -22,8 +22,41 @@ export async function generateMetadata({ params }) {
 		return { title: 'Portfolio' };
 	}
 
+	const { title, overview, shareImageUrl, isPasswordProtected } = portfolioProject;
+
+	// A gated project shows only its title behind the password gate, so its link
+	// preview shows only the title too.
+	if (isPasswordProtected) {
+		return { title };
+	}
+
+	const images = shareImageUrl
+		? [{ url: `${shareImageUrl}?w=1200&h=630&fit=crop&auto=format`, width: 1200, height: 630 }]
+		: undefined;
+
+	const description = overview || undefined;
+
+	// Next replaces a nested `openGraph`/`twitter` object from the root layout rather
+	// than merging it, so the root's site-wide fields are repeated here.
 	return {
-		title: portfolioProject.title,
+		title,
+		description,
+		openGraph: {
+			type: 'article',
+			siteName: 'Jory Tindall',
+			locale: 'en_US',
+			title,
+			description,
+			images,
+		},
+		twitter: {
+			card: 'summary_large_image',
+			site: '@jorytindall',
+			creator: '@jorytindall',
+			title,
+			description,
+			images,
+		},
 	};
 }
 

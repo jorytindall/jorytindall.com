@@ -10,6 +10,8 @@ export default defineType({
 		{ type: `richText` },
 		{ type: `portfolioList` },
 		{ type: `results` },
+		{ type: `impactBlock` },
+		{ type: `figmaEmbed` },
 		{ type: `features` },
 		{ type: `tabs` },
 		{ type: `stravaStats` },

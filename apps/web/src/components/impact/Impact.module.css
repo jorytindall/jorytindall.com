@@ -1,0 +1,38 @@
+.impact {
+	grid-column: 1 / span 3;
+	width: 100%;
+	padding: 2.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+
+	@media (max-width: 768px) {
+		padding: 1rem;
+	}
+}
+
+.list {
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	gap: 2rem;
+}
+
+.item {
+	padding-top: 1rem;
+	border-top: 2px solid var(--color-semantic-border-brand);
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+
+	& dd {
+		margin: 0;
+	}
+}
+
+.value {
+	font-size: 4.166rem;
+	line-height: 1;
+	font-weight: bold;
+	color: var(--color-semantic-foreground-brand);
+}
