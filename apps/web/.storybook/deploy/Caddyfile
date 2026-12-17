@@ -1,0 +1,11 @@
+# Serves the static Storybook build. Public: no auth.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	file_server
+}
