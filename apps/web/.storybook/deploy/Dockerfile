@@ -1,4 +1,4 @@
-# Storybook for apps/web, served as static files by Caddy behind basic auth.
+# Storybook for apps/web, served as static files by Caddy.
 # Build context is the repo root (pnpm workspace). On Railway, set the service's
 # Dockerfile path to apps/web/.storybook/deploy/Dockerfile.
 
