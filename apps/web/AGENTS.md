@@ -48,6 +48,13 @@ fixtures, never call `lib/queries`. `preview.tsx` loads `styles/main.css` and to
 switch exercises the real dark tokens. App Router hooks are mocked via
 `parameters.nextjs.appDirectory`.
 
+**Deploy:** its own Railway service, separate from `Web`. `.storybook/deploy/` holds a
+Dockerfile (repo-root context: installs `web...` only, builds tokens then Storybook) and a
+Caddyfile that serves the static build behind basic auth. Point the service's config file
+at `apps/web/.storybook/deploy/railway.json`, and set `STORYBOOK_USER` and
+`STORYBOOK_PASSWORD_HASH` (a bcrypt hash from `caddy hash-password`) on the service. Changing
+the password needs only a variable change and a restart, not a rebuild.
+
 ## Imports
 
 `tsconfig.json` maps `"*"` to `"./src/*"`, so bare specifiers are the house style:

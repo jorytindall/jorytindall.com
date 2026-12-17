@@ -1,0 +1,18 @@
+# Required env (set on the Railway service, never in the repo):
+#   STORYBOOK_USER           login name
+#   STORYBOOK_PASSWORD_HASH  bcrypt hash — generate with `caddy hash-password`
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	basic_auth {
+		{$STORYBOOK_USER} {$STORYBOOK_PASSWORD_HASH}
+	}
+
+	file_server
+}
