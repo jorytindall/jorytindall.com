@@ -12,6 +12,8 @@ pnpm --filter web lint
 pnpm --filter web test             # Vitest unit tests (src/**/*.test.ts); no secrets
 pnpm --filter web test:e2e         # Playwright; needs a build and real secrets
 pnpm email                         # react-email preview for src/email/
+pnpm web:storybook                 # :6006 — component workshop; no secrets
+pnpm --filter web build-storybook  # static build to storybook-static/ (gitignored)
 ```
 
 ## Layout
@@ -36,6 +38,15 @@ src/
   styles/             main.css imports tokens, then abstracts/
   utils/  types/  content/  tests/e2e/
 ```
+
+## Storybook
+
+Storybook 11 with `@storybook/nextjs-vite`, config in `.storybook/`. Stories sit next to the
+component as `<Name>.stories.tsx` and need no Sanity data or secrets — pass props or
+fixtures, never call `lib/queries`. `preview.tsx` loads `styles/main.css` and toggles
+`data-theme` on `<html>` (the same attribute next-themes sets), so the toolbar's theme
+switch exercises the real dark tokens. App Router hooks are mocked via
+`parameters.nextjs.appDirectory`.
 
 ## Imports
 

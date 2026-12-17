@@ -64,6 +64,6 @@
 	font-style: normal;
 	font-display: swap;
 	src:
-		url('/fonts/fira-code/FiraCode-regular.woff') format('woff'),
-		url('/fonts/fira-code/FiraCode-regular.woff2') format('woff2');
+		url('/fonts/fira-code/FiraCode-Regular.woff') format('woff'),
+		url('/fonts/fira-code/FiraCode-Regular.woff2') format('woff2');
 }

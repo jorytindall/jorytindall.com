@@ -15,7 +15,9 @@
 		"format": "prettier --write .",
 		"email": "email dev --dir src/email",
 		"test:e2e": "playwright test",
-		"test:e2e:ui": "playwright test --ui"
+		"test:e2e:ui": "playwright test --ui",
+		"storybook": "storybook dev -p 6006 --no-open",
+		"build-storybook": "storybook build -o storybook-static"
 	},
 	"dependencies": {
 		"@date-fns/tz": "^1.5.0",
@@ -55,14 +57,21 @@
 		"@jsonresume/schema": "^1.11.0",
 		"@playwright/test": "^1.64.1",
 		"@sanity/client": "^7.28.0",
+		"@storybook/addon-a11y": "^11.0.7",
+		"@storybook/addon-docs": "^11.0.7",
+		"@storybook/addon-themes": "^11.0.7",
+		"@storybook/nextjs-vite": "^11.0.7",
 		"@types/node": "^25.9.9",
 		"@types/react-syntax-highlighter": "^15.5.13",
 		"ajv": "^8.20.0",
 		"ajv-formats": "^3.0.1",
 		"eslint": "^9.39.5",
 		"eslint-config-next": "^16.4.3",
+		"eslint-plugin-storybook": "^11.0.7",
 		"pdfjs-dist": "6.5.438",
 		"prettier": "^3.9.10",
+		"storybook": "^11.0.7",
+		"vite": "^8.4.4",
 		"vitest": "^5.1.0"
 	}
 }

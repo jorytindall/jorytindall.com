@@ -10,6 +10,7 @@
 	"scripts": {
 		"web:dev": "turbo run dev --filter=web",
 		"web:build": "turbo run build --filter=web",
+		"web:storybook": "pnpm --filter web storybook",
 		"admin:dev": "turbo run dev --filter=admin",
 		"admin:build": "turbo run build --filter=admin",
 		"tokens:build": "turbo run build --filter=tokens",
