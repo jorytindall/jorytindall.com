@@ -7,7 +7,7 @@ import { Form } from './Form';
 import { Input } from './Input';
 import { TextArea } from './TextArea';
 import { Label } from './Label';
-import { Error } from './Error';
+import { FieldError } from './FieldError';
 import { Honeypot } from './Honeypot';
 
 const meta = {
@@ -54,7 +54,7 @@ const ContactForm = ({ onSubmit }: { onSubmit: (data: unknown) => void }) => {
 				name="message"
 				label="Message"
 				placeholder="Say hello"
-				regsiter={register}
+				register={register}
 				errors={errors}
 				validationSchema={{
 					required: 'Message is required',
@@ -99,18 +99,17 @@ export const InputWithError: Story = {
 			name="email"
 			label="Email"
 			type="email"
-			register={() => ({})}
 			errors={{ email: { type: 'required', message: 'Email is required' } }}
 		/>
 	),
 };
 
-export const LabelAndError: Story = {
-	name: 'Label and error',
+export const LabelAndFieldError: Story = {
+	name: 'Label and field error',
 	render: () => (
 		<div>
 			<Label htmlFor="example">A field label</Label>
-			<Error message="A validation message" />
+			<FieldError id="example-error">A validation message</FieldError>
 		</div>
 	),
 };

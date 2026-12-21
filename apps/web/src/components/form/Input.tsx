@@ -1,62 +1,50 @@
 import { Label } from './Label';
 import { ItemWrapper } from './ItemWrapper';
-import { Error } from './Error';
+import { FieldError } from './FieldError';
+import { getFieldError, type FieldProps } from './fieldProps';
 import styles from './Input.module.css';
-import { getClasses } from 'utils/getClasses';
 
-interface InputProps {
-	placeholder?: string;
-	type: 'text' | 'email' | 'tel' | 'hidden' | 'number' | 'password' | 'url';
-	name: string;
+export type InputType = 'text' | 'email' | 'tel' | 'number' | 'password' | 'url';
+
+export interface InputProps extends FieldProps {
+	type?: InputType;
 	value?: string;
-	id: string;
-	required?: boolean;
-	register?: any;
-	validationSchema?: any;
-	label: string;
-	errors?: any;
-	onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-	autoFocus?: boolean;
+	onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const Input = ({
-	placeholder,
-	type,
 	name,
-	value,
-	id,
+	label,
+	id = name,
+	type = 'text',
+	placeholder,
 	required,
+	autoFocus,
 	register,
 	validationSchema,
-	label,
 	errors,
+	value,
 	onChange,
-	autoFocus,
 }: InputProps) => {
-	const classes = getClasses([styles.input]);
-
-	// Support both react-hook-form and controlled inputs
-	const inputProps = register ? register(name, validationSchema) : { value, onChange };
+	const error = getFieldError(errors, name);
+	const errorId = `${id}-error`;
+	const fieldProps = register ? register(name, validationSchema) : { name, value, onChange };
 
 	return (
 		<ItemWrapper>
 			<Label htmlFor={id}>{label}</Label>
 			<input
-				placeholder={placeholder}
-				type={type}
-				name={name}
-				className={classes}
 				id={id}
+				type={type}
+				placeholder={placeholder}
 				required={required}
 				autoFocus={autoFocus}
-				{...inputProps}
+				className={styles.input}
+				aria-invalid={error ? true : undefined}
+				aria-describedby={error ? errorId : undefined}
+				{...fieldProps}
 			/>
-			{errors && errors[name]?.type === 'required' && (
-				<Error message={errors[name]?.message} />
-			)}
-			{errors && errors[name]?.type === 'minLength' && (
-				<Error message={errors[name]?.message} />
-			)}
+			{error && <FieldError id={errorId}>{error}</FieldError>}
 		</ItemWrapper>
 	);
 };
