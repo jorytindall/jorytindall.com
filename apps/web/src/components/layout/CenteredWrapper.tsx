@@ -1,29 +1,24 @@
 import { getClasses } from 'utils/getClasses';
+import type { SemanticElement } from './Container';
 import s from './CenteredWrapper.module.css';
 
-interface CenteredWrapperProps {
+export interface CenteredWrapperProps {
 	children: React.ReactNode;
-	semanticElement: 'div' | 'article' | 'section' | 'aside';
+	semanticElement?: SemanticElement;
+	/** Removes the top and bottom padding. */
 	collapseY?: boolean;
+	/** Removes the left and right padding. */
 	collapseX?: boolean;
 }
 
+/** A centred, readable-width column (85ch) for page content. */
 export const CenteredWrapper = ({
 	children,
-	semanticElement,
-	collapseY,
-	collapseX,
+	semanticElement: Tag = 'div',
+	collapseY = false,
+	collapseX = false,
 }: CenteredWrapperProps) => {
 	const classes = getClasses([s.wrapper, collapseY && s.collapseY, collapseX && s.collapseX]);
 
-	switch (semanticElement) {
-		case 'div':
-			return <div className={classes}>{children}</div>;
-		case 'section':
-			return <section className={classes}>{children}</section>;
-		case 'article':
-			return <article className={classes}>{children}</article>;
-		case 'aside':
-			return <aside className={classes}>{children}</aside>;
-	}
+	return <Tag className={classes}>{children}</Tag>;
 };

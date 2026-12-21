@@ -45,7 +45,6 @@ export const ModuleRenderer = ({ modules }: ModuleRendererProps) => {
 				return (
 					<GridItem
 						key={m._key}
-						density="collapse"
 						gridColumn="1"
 						gridSpan="3"
 						className="max-width--x-large"
