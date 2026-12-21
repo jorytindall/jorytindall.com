@@ -39,6 +39,24 @@ src/
   utils/  types/  content/  tests/e2e/
 ```
 
+## Figma Code Connect
+
+Figma components in the [Jory Tindall file](https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall)
+match the code: the same component names, property names and variant values. A component
+that has a Figma counterpart gets a parserless template, `<Name>.figma.ts`, next to it:
+`import figma from 'figma'`, a default export built with the `figma.code` tagged template,
+and `// url=`, `// source=` and `// component=` header lines. Never write `.figma.tsx` or
+use `figma.connect()`. `figma.config.json` holds the include glob and the `React` label.
+
+```bash
+pnpm --filter web figma:parse     # checks every template, no token needed
+FIGMA_ACCESS_TOKEN=... pnpm --filter web figma:publish
+```
+
+Publishing needs a personal access token with the Code Connect write scope, and only
+works for components published from the file's team library (Organization plan).
+When a component's props change, update its template in the same PR.
+
 ## Storybook
 
 Storybook 11 with `@storybook/nextjs-vite`, config in `.storybook/`. Stories sit next to the
