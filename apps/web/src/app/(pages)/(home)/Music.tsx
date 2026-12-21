@@ -14,7 +14,7 @@ const HomeMusic = () => {
 					Music projects, original compositions, current working ensembles.
 				</Paragraph>
 			</Container>
-			<TextArrow href="/music" style="neutral">
+			<TextArrow href="/music" variant="neutral">
 				My music
 			</TextArrow>
 		</BentoItem>

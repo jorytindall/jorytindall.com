@@ -19,7 +19,7 @@ const HomeEvents = ({ events }) => {
 				</Headline>
 				<EventList events={events} />
 			</Container>
-			<TextArrow href="/events" style="dark">
+			<TextArrow href="/events" variant="inverse">
 				All events
 			</TextArrow>
 		</BentoItem>

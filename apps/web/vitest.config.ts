@@ -13,8 +13,29 @@ export default defineConfig({
 		],
 	},
 	test: {
-		// Unit tests only. Playwright owns src/tests/e2e/*.spec.ts and must not be picked up.
-		include: ['src/**/*.test.{ts,tsx}'],
-		environment: 'node',
+		// Playwright owns src/tests/e2e/*.spec.ts and must not be picked up by either project.
+		projects: [
+			{
+				extends: true,
+				test: {
+					name: 'unit',
+					include: ['src/**/*.test.{ts,tsx}'],
+					exclude: ['src/components/**'],
+					environment: 'node',
+				},
+			},
+			{
+				// Component tests render into a DOM with Testing Library. CSS Modules
+				// resolve to their class names, so tests can assert on variant classes.
+				extends: true,
+				test: {
+					name: 'components',
+					include: ['src/components/**/*.test.{ts,tsx}'],
+					environment: 'jsdom',
+					setupFiles: ['./vitest.setup.ts'],
+					css: { modules: { classNameStrategy: 'non-scoped' } },
+				},
+			},
+		],
 	},
 });
