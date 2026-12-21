@@ -4,9 +4,9 @@ import { Badge } from './index';
 const meta = {
 	title: 'Badge',
 	component: Badge,
-	args: { text: 'Design systems', type: 'primary' },
+	args: { children: 'Design systems', variant: 'primary' },
 	argTypes: {
-		type: {
+		variant: {
 			control: 'inline-radio',
 			options: ['primary', 'secondary', 'tertiary', 'inverse'],
 		},
@@ -17,17 +17,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {};
-export const Secondary: Story = { args: { type: 'secondary' } };
-export const Tertiary: Story = { args: { type: 'tertiary' } };
-export const Inverse: Story = { args: { type: 'inverse' } };
+export const Secondary: Story = { args: { variant: 'secondary' } };
+export const Tertiary: Story = { args: { variant: 'tertiary' } };
+export const Inverse: Story = { args: { variant: 'inverse' } };
 
-export const AllTypes: Story = {
+export const AllVariants: Story = {
 	render: () => (
 		<div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-			<Badge text="Primary" type="primary" />
-			<Badge text="Secondary" type="secondary" />
-			<Badge text="Tertiary" type="tertiary" />
-			<Badge text="Inverse" type="inverse" />
+			<Badge variant="primary">Primary</Badge>
+			<Badge variant="secondary">Secondary</Badge>
+			<Badge variant="tertiary">Tertiary</Badge>
+			<Badge variant="inverse">Inverse</Badge>
 		</div>
 	),
 };

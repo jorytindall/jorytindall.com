@@ -5,7 +5,11 @@ import { StatCard } from '../shared';
 import type { DisplayArtist, DisplayTrack } from 'lib/spotify/types';
 import s from './SpotifyStats.module.css';
 
-export const RenderGenre = (genre: string) => <Badge key={genre} text={genre} type="primary" />;
+export const RenderGenre = (genre: string) => (
+	<Badge key={genre} variant="primary">
+		{genre}
+	</Badge>
+);
 
 export const RenderArtist = (artist: DisplayArtist) => (
 	<StatCard orientation="horizontal" padding="small" key={artist.name}>

@@ -44,7 +44,7 @@ export const PortfolioList = ({ input }: PortfolioListItem) => {
 				<Headline tag="h2" size="h4" color="secondary" collapse>
 					{item.item.title}
 				</Headline>
-				<Badge text={item.item.client} type="inverse" />
+				<Badge variant="inverse">{item.item.client}</Badge>
 			</BentoItem>
 		);
 	});

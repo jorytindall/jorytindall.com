@@ -14,7 +14,7 @@ const HomePortfolio = () => {
 					Recent work in design, engineering, and other creative projects.
 				</Paragraph>
 			</Container>
-			<TextArrow href="/portfolio" style="neutral">
+			<TextArrow href="/portfolio" variant="neutral">
 				My portfolio
 			</TextArrow>
 		</BentoItem>

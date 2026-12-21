@@ -69,6 +69,27 @@ tokens then Storybook) and a Caddyfile that serves the static build. The service
 `packages/tokens/**`) live in Railway, not a `railway.json`: Railway no longer lets new
 services use config-as-code.
 
+## Component APIs and tests
+
+Components are the contract Storybook documents and Figma Code Connect maps, so keep their
+props predictable:
+
+- **`variant`** picks a visual style (`primary`, `secondary`, `inverse`…). Not `type`, `style`
+  or `kind`: `type` collides with the HTML attribute and `style` with React's.
+- **`size`** picks a step on a scale. **`children`** carries the content, not a `text` prop.
+- Booleans read as `isX` (`isFullWidth`, `isDownload`), except established HTML names
+  (`disabled`).
+- Export the props interface and any variant union (`ButtonProps`, `ButtonVariant`), give
+  every optional prop a default in the signature, and never `any` a prop you can describe.
+- `inverse` means "for dark surfaces" everywhere.
+
+Component tests live next to the component as `<Name>.test.tsx` and run in the `components`
+Vitest project (jsdom + Testing Library, set up in `vitest.setup.ts`); everything else runs in
+the `unit` project under Node. CSS Modules resolve to their unscoped class names in tests, so
+`toHaveClass('primary')` checks a variant. Query by role, and mock anything that builds a
+Sanity client (see `button/DownloadButton.test.tsx`). When you change a component's props,
+update its story in the same PR.
+
 ## Imports
 
 `tsconfig.json` maps `"*"` to `"./src/*"`, so bare specifiers are the house style:

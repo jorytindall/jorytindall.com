@@ -30,7 +30,7 @@ export const PortfolioListItem = ({ title, slug, client, image }: PortfolioListI
 					{title}
 				</Headline>
 				<Paragraph type="primary" collapse>
-					<Badge text={client} type="primary" />
+					<Badge variant="primary">{client}</Badge>
 				</Paragraph>
 			</article>
 		</Link>

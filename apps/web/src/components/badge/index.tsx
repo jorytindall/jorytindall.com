@@ -1,13 +1,16 @@
-import styles from './Badge.module.css';
 import { getClasses } from 'utils/getClasses';
+import styles from './Badge.module.css';
 
-interface BadgeProps {
-	text: string;
-	type?: 'primary' | 'secondary' | 'tertiary' | 'inverse';
+export type BadgeVariant = 'primary' | 'secondary' | 'tertiary' | 'inverse';
+
+export interface BadgeProps {
+	children: React.ReactNode;
+	variant?: BadgeVariant;
+	className?: string;
 }
 
-export const Badge = ({ text = 'Default badge text', type = 'primary' }: BadgeProps) => {
-	const classes = getClasses([styles[type]]);
+export const Badge = ({ children, variant = 'primary', className }: BadgeProps) => {
+	const classes = getClasses([styles[variant], className]);
 
-	return <span className={classes}>{text}</span>;
+	return <span className={classes}>{children}</span>;
 };

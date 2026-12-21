@@ -61,11 +61,9 @@ export const Components = {
 			<Video title={value.title} source={value.source} youTubeId={value.youTubeId} />
 		),
 		fileDownload: ({ value }: TypeProps) => (
-			<DownloadButton
-				text={value.text}
-				href={value.file.asset._ref}
-				className={s['rich-text-button']}
-			/>
+			<DownloadButton assetRef={value.file?.asset?._ref} className={s['rich-text-button']}>
+				{value.text}
+			</DownloadButton>
 		),
 		calloutBlock: ({ value }: TypeProps) => (
 			<Callout headline={value.headline}>

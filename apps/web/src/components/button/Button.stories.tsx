@@ -61,13 +61,17 @@ export const Disabled: Story = {
 	args: { disabled: true },
 };
 
+export const OpensInNewTab: Story = {
+	args: { href: 'https://example.com', target: '_blank', children: 'External link' },
+};
+
 export const WithTextArrow: Story = {
 	name: 'Text arrow',
 	render: () => (
 		<ButtonGroup>
-			<TextArrow style="primary">Primary</TextArrow>
-			<TextArrow style="neutral">Neutral</TextArrow>
-			<TextArrow style="dark">Dark</TextArrow>
+			<TextArrow variant="primary">Primary</TextArrow>
+			<TextArrow variant="neutral">Neutral</TextArrow>
+			<TextArrow variant="inverse">Inverse</TextArrow>
 		</ButtonGroup>
 	),
 };

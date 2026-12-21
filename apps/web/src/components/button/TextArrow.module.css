@@ -34,60 +34,60 @@
 	left: 0.25rem;
 }
 
-/* Style variants */
-.stylePrimary {
+/* Variants */
+.variantPrimary {
 	border-color: var(--color-core-primary-300);
 	color: var(--color-core-primary-300);
 	background: transparent;
 }
 
-.stylePrimary svg path {
+.variantPrimary svg path {
 	fill: var(--color-core-primary-300);
 }
 
-.stylePrimary:hover {
+.variantPrimary:hover {
 	background: var(--color-core-primary-300);
 	color: var(--color-core-neutral-100);
 }
 
-.stylePrimary:hover svg path {
+.variantPrimary:hover svg path {
 	fill: var(--color-core-neutral-100);
 }
 
-.styleNeutral {
+.variantNeutral {
 	border-color: var(--color-core-neutral-600);
 	color: var(--color-core-neutral-600);
 	background: transparent;
 }
 
-.styleNeutral svg path {
+.variantNeutral svg path {
 	fill: var(--color-core-neutral-600);
 }
 
-.styleNeutral:hover {
+.variantNeutral:hover {
 	background: var(--color-core-neutral-600);
 	color: var(--color-core-neutral-100);
 }
 
-.styleNeutral:hover svg path {
+.variantNeutral:hover svg path {
 	fill: var(--color-core-neutral-100);
 }
 
-.styleDark {
+.variantInverse {
 	border-color: var(--color-core-neutral-100);
 	color: var(--color-core-neutral-100);
 	background: transparent;
 }
 
-.styleDark svg path {
+.variantInverse svg path {
 	fill: var(--color-core-neutral-100);
 }
 
-.styleDark:hover {
+.variantInverse:hover {
 	background: var(--color-core-neutral-100);
 	color: var(--color-core-neutral-600);
 }
 
-.styleDark:hover svg path {
+.variantInverse:hover svg path {
 	fill: var(--color-core-neutral-600);
 }
