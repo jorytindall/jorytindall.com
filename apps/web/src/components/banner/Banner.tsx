@@ -1,47 +1,72 @@
 import Link from 'next/link';
 import { RichText } from 'components/rich-text';
 import { Paragraph } from 'components/typography';
-import { linkResolver } from 'utils/linkResolver';
+import { internalHref } from 'utils/linkResolver';
+import type { PortableTextValue } from 'types/sanity';
 import styles from './Banner.module.css';
 
-interface BannerProps {
-	content?: any;
-	title?: string;
-	link?: any;
+export interface BannerLink {
+	type?: 'internal' | 'customInternal' | 'external';
+	internalLink?: { _type?: string; slug?: string | null } | null;
+	customLink?: string;
+	externalLink?: string;
+	target?: '_self' | '_blank';
 }
 
-export const Banner = ({ content, title, link }: BannerProps) => {
-	if (link.type === 'internal') {
+export interface BannerProps {
+	title?: string;
+	content?: PortableTextValue;
+	link?: BannerLink | null;
+}
+
+function resolveHref(link?: BannerLink | null): string | null {
+	switch (link?.type) {
+		case 'internal':
+			return internalHref(link.internalLink);
+		case 'customInternal':
+			return link.customLink || null;
+		case 'external':
+			return link.externalLink || null;
+		default:
+			return null;
+	}
+}
+
+/** The site-wide announcement bar. Links when it has a resolvable link, otherwise just shows. */
+export const Banner = ({ title, content, link }: BannerProps) => {
+	const body = (
+		<>
+			{title && (
+				<Paragraph variant="secondary" color="primary" collapse>
+					<strong>{title}</strong>
+				</Paragraph>
+			)}
+			{content && <RichText value={content} />}
+		</>
+	);
+
+	const href = resolveHref(link);
+
+	if (!href) {
+		return <div className={styles.banner}>{body}</div>;
+	}
+
+	if (link?.type === 'external') {
 		return (
-			<Link
-				href={linkResolver(link.internalLink._type, link.internalLink.slug)}
+			<a
+				href={href}
+				target={link.target}
+				rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
 				className={styles.banner}
 			>
-				<Paragraph variant="secondary" color="primary" collapse>
-					<strong>{title}</strong>
-				</Paragraph>
-				<RichText value={content} />
-			</Link>
-		);
-	} else if (link.type === 'customInternal') {
-		return (
-			<Link href={link.customLink} className={styles.banner}>
-				<Paragraph variant="secondary" color="primary" collapse>
-					<strong>{title}</strong>
-				</Paragraph>
-				<RichText value={content} />
-			</Link>
-		);
-	} else if (link.type === 'external') {
-		return (
-			<a href={link.externalLink} target={link.target} className={styles.banner}>
-				<Paragraph variant="secondary" color="primary" collapse>
-					<strong>{title}</strong>
-				</Paragraph>
-				<RichText value={content} />
+				{body}
 			</a>
 		);
-	} else {
-		return null;
 	}
+
+	return (
+		<Link href={href} className={styles.banner}>
+			{body}
+		</Link>
+	);
 };

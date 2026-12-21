@@ -69,7 +69,7 @@ export const Item: StoryObj<typeof ResultsItem> = {
 	render: () => (
 		<ResultsItem
 			metric="63%"
-			percentageDirection="up"
+			direction="up"
 			headline="Active users month-over-month"
 			description="Measured over the six months after launch."
 		/>

@@ -32,12 +32,7 @@ export const Item: StoryObj<typeof GalleryItem> = {
 	name: 'Gallery item',
 	render: () => (
 		<div style={{ maxWidth: 400 }}>
-			<GalleryItem
-				key="item"
-				image={images.jove as never}
-				altText={images.jove.alternativeText}
-				caption="A caption under the image"
-			/>
+			<GalleryItem image={{ ...images.jove, caption: 'A caption under the image' }} />
 		</div>
 	),
 };

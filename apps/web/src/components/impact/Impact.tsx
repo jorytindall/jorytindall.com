@@ -1,7 +1,7 @@
 import { Headline, Paragraph } from 'components/typography';
 import styles from './Impact.module.css';
 
-interface ImpactProps {
+export interface ImpactProps {
 	input: {
 		title?: string;
 		impacts?: {

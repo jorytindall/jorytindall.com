@@ -33,7 +33,7 @@ export const Components = {
 		h5: ({ children }: BlockProps) => <Headline tag="h5">{children}</Headline>,
 		h6: ({ children }: BlockProps) => <Headline tag="h6">{children}</Headline>,
 		normal: ({ children }: BlockProps) => <Paragraph variant="secondary">{children}</Paragraph>,
-		blockquote: ({ children }: BlockProps) => <Blockquote text={children} />,
+		blockquote: ({ children }: BlockProps) => <Blockquote>{children}</Blockquote>,
 	},
 	list: {
 		bullet: ({ children }: BlockProps) => <List type="ul">{children}</List>,
@@ -66,7 +66,7 @@ export const Components = {
 			</DownloadButton>
 		),
 		calloutBlock: ({ value }: TypeProps) => (
-			<Callout headline={value.headline}>
+			<Callout headline={value.headline} subtitle={value.subheadline}>
 				<RichText value={value.content} />
 			</Callout>
 		),

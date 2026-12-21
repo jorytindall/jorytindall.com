@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Paragraph } from 'components/typography';
-import { Callout } from './callout';
+import { Callout } from './Callout';
 
 const meta = {
 	title: 'Content blocks/Callout',

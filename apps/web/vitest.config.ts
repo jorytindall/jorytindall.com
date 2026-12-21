@@ -7,7 +7,7 @@ export default defineConfig({
 		// the way it does in the app.
 		alias: [
 			{
-				find: /^(actions|components|content|email|lib|styles|types|utils)(\/.*)?$/,
+				find: /^(actions|components|content|email|lib|styles|test|types|utils)(\/.*)?$/,
 				replacement: path.resolve(__dirname, 'src/$1$2'),
 			},
 		],
@@ -33,6 +33,12 @@ export default defineConfig({
 					include: ['src/components/**/*.test.{ts,tsx}'],
 					environment: 'jsdom',
 					setupFiles: ['./vitest.setup.ts'],
+					// Placeholder Sanity config: lets components build image and file URLs from
+					// asset references. Nothing in a component test may hit the network.
+					env: {
+						NEXT_PUBLIC_SANITY_PROJECT_ID: 'test1234',
+						NEXT_PUBLIC_SANITY_DATASET: 'test',
+					},
 					css: { modules: { classNameStrategy: 'non-scoped' } },
 				},
 			},

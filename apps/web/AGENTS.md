@@ -97,8 +97,9 @@ props predictable:
 Component tests live next to the component as `<Name>.test.tsx` and run in the `components`
 Vitest project (jsdom + Testing Library, set up in `vitest.setup.ts`); everything else runs in
 the `unit` project under Node. CSS Modules resolve to their unscoped class names in tests, so
-`toHaveClass('primary')` checks a variant. Query by role, and mock anything that builds a
-Sanity client (see `button/DownloadButton.test.tsx`). When you change a component's props,
+`toHaveClass('primary')` checks a variant. Query by role. The project sets a placeholder Sanity
+project id, so image and file URLs resolve offline; `src/test/fixtures.ts` has an `image()`
+helper with a valid asset reference. When you change a component's props,
 update its story in the same PR.
 
 ## Imports

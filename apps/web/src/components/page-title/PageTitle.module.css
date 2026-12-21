@@ -9,6 +9,10 @@
 		transform: rotate(-0.25turn);
 	}
 
+	& svg path {
+		fill: var(--color-core-primary-300);
+	}
+
 	@media (max-width: 1000px) {
 		display: flex;
 		flex-direction: column;

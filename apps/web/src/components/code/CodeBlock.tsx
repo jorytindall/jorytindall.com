@@ -2,10 +2,9 @@
 
 import { CopyBlock, atomOneDark } from 'react-code-blocks';
 import { Paragraph } from 'components/typography';
-import { getClasses } from 'utils/getClasses';
 import styles from './CodeBlock.module.css';
 
-interface CodeProps {
+export interface CodeBlockProps {
 	code: string;
 	description?: string;
 	language: string;
@@ -21,16 +20,14 @@ export const CodeBlock = ({
 	showLineNumbers = true,
 	startingLineNumber = 1,
 	wrapLines = false,
-}: CodeProps) => {
-	const classes = getClasses([styles.wrapper]);
-
-	// Bit 'o custom styling for the wrapper
+}: CodeBlockProps) => {
+	// The site's mono token rather than a hard-coded font stack.
 	const codeWrapperStyles = {
-		fontFamily: 'Fira Code, monospace',
+		fontFamily: 'var(--typography-font-family-mono)',
 	};
 
 	return (
-		<section className={classes}>
+		<section className={styles.wrapper}>
 			<CopyBlock
 				text={code}
 				language={language}

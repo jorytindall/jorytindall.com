@@ -1,36 +1,41 @@
-import { getClasses } from 'utils/getClasses';
 import { Headline } from 'components/typography';
 import { ResultsItem } from './ResultsItem';
 import styles from './Results.module.css';
 
-interface ResultsProps {
+export interface ResultItemData {
+	_key: string;
+	metric?: string;
+	percentageDirection?: 'up' | 'down';
+	headline?: string;
+	description?: string;
+}
+
+export interface ResultsProps {
 	input: {
+		title?: string;
 		description?: string;
-		resultItems: any[];
+		resultItems?: ResultItemData[];
 	};
 }
 
+/** The `results` module: headline metrics, each with an optional up or down arrow. */
 export const Results = ({ input }: ResultsProps) => {
 	const { description, resultItems } = input;
 
-	const classes = getClasses([styles.results]);
-
 	return (
-		<section className={classes}>
+		<section className={styles.results}>
 			{description && <Headline tag="h5">{description}</Headline>}
-			{resultItems && (
+			{resultItems && resultItems.length > 0 && (
 				<div>
-					{resultItems.map((item) => {
-						return (
-							<ResultsItem
-								key={item._key}
-								headline={item.headline}
-								description={item.description}
-								metric={item.metric}
-								percentageDirection={item.percentageDirection}
-							/>
-						);
-					})}
+					{resultItems.map((item) => (
+						<ResultsItem
+							key={item._key}
+							metric={item.metric}
+							direction={item.percentageDirection}
+							headline={item.headline}
+							description={item.description}
+						/>
+					))}
 				</div>
 			)}
 		</section>

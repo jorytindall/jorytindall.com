@@ -1,27 +1,24 @@
 import Image from 'next/image';
 import { getSanityImageUrl } from 'utils/getSanityImage';
+import type { SanityImage } from 'types/sanity';
 import styles from './Person.module.css';
 
-interface PersonProps {
+export interface PersonProps {
 	name: string;
 	instrument?: string;
-	image?: string;
+	image?: SanityImage;
 }
 
+/** A musician credit: photo, name and instrument. */
 export const Person = ({ name, instrument, image }: PersonProps) => {
+	const src = getSanityImageUrl(image);
+
 	return (
 		<div className={styles.wrapper}>
-			<Image
-				// @ts-ignore
-				src={getSanityImageUrl(image)}
-				alt={name}
-				width={80}
-				height={80}
-				className={styles.image}
-			/>
+			{src && <Image src={src} alt={name} width={80} height={80} className={styles.image} />}
 			<div className={styles.content}>
 				<p className={styles.name}>{name}</p>
-				<p className={styles.instrument}>{instrument}</p>
+				{instrument && <p className={styles.instrument}>{instrument}</p>}
 			</div>
 		</div>
 	);
