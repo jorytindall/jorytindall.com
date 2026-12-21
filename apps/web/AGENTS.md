@@ -48,6 +48,20 @@ fixtures, never call `lib/queries`. `preview.tsx` loads `styles/main.css` and to
 switch exercises the real dark tokens. App Router hooks are mocked via
 `parameters.nextjs.appDirectory`.
 
+**Titles are flat:** `title: 'Button'`, never a category path like `'Actions/Button'`.
+The sidebar is one alphabetical list of components (`storySorts` in `main.ts`). A file
+that shows a family of parts takes the family's name (`'Layout'`, `'Portfolio'`).
+
+Sanity-shaped props come from `src/stories/fixtures.ts`: image and file references to
+published, non-gated assets in the public dataset, which `getSanityImageUrl` turns into
+cdn.sanity.io URLs without a query. `.storybook/main.ts` sets the public
+`NEXT_PUBLIC_SANITY_*` values for this, because `lib/sanity/config.ts` throws at import
+without them. Server actions are swapped for `src/actions/__mocks__/` with `sb.mock` in
+`preview.tsx`; a story changes their result with `mocked(fn).mockResolvedValue()` in
+`beforeEach`. Not in Storybook on purpose: `module-renderer` (a `_type` switch; each case
+has its own story) and internal parts that only work inside their parent (playlist
+controls, header burger/overlay/theme picker, gallery `Expand`, results arrows).
+
 **Deploy:** its own public Railway service, `Storybook`, separate from `Web`.
 `.storybook/deploy/` holds a Dockerfile (repo-root context: installs `web...` only, builds
 tokens then Storybook) and a Caddyfile that serves the static build. The service's settings

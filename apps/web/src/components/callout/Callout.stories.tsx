@@ -3,7 +3,7 @@ import { Paragraph } from 'components/typography';
 import { Callout } from './callout';
 
 const meta = {
-	title: 'Content/Callout',
+	title: 'Callout',
 	component: Callout,
 	args: {
 		headline: 'Heads up',

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Badge } from './index';
 
 const meta = {
-	title: 'Data display/Badge',
+	title: 'Badge',
 	component: Badge,
 	args: { text: 'Design systems', type: 'primary' },
 	argTypes: {
