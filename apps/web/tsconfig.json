@@ -16,7 +16,7 @@
 		"paths": {
 			"*": ["./src/*"]
 		},
-		"types": ["node"],
+		"types": ["node", "@figma/code-connect/figma-types"],
 		"incremental": true,
 		"plugins": [
 			{

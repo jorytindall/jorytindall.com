@@ -19,6 +19,11 @@ const eslintConfig = defineConfig([
 		'playwright/.cache/**',
 		'storybook-static/**',
 	]),
+	{
+		// Figma Code Connect templates must default-export a plain object.
+		files: ['**/*.figma.ts'],
+		rules: { 'import/no-anonymous-default-export': 'off' },
+	},
 ]);
 
 export default eslintConfig;
