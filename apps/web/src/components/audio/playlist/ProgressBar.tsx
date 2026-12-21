@@ -1,35 +1,47 @@
+import type { AudioRef, RangeRef } from './types';
 import styles from './Playlist.module.css';
 
-export const ProgressBar = ({ progressBarRef, audioRef, timeProgress, duration }) => {
-	const handleProgressChange = () => {
-		audioRef.current.currentTime = progressBarRef.current.value;
-	};
+interface ProgressBarProps {
+	progressBarRef: RangeRef;
+	audioRef: AudioRef;
+	timeProgress: number;
+	duration: number;
+}
 
-	const formatTime = (time) => {
-		if (time && !isNaN(time)) {
-			const minutes = Math.floor(time / 60);
-			const formatMinutes = minutes < 10 ? `0${minutes}` : `${minutes}`;
-
-			const seconds = Math.floor(time % 60);
-			const formatSeconds = seconds < 10 ? `0${seconds}` : `${seconds}`;
-
-			return `${formatMinutes}:${formatSeconds}`;
-		}
-
+/** Seconds as mm:ss; anything unusable reads 00:00. */
+export const formatTime = (time: number) => {
+	if (!time || Number.isNaN(time)) {
 		return '00:00';
+	}
+	const minutes = String(Math.floor(time / 60)).padStart(2, '0');
+	const seconds = String(Math.floor(time % 60)).padStart(2, '0');
+	return `${minutes}:${seconds}`;
+};
+
+export const ProgressBar = ({
+	progressBarRef,
+	audioRef,
+	timeProgress,
+	duration,
+}: ProgressBarProps) => {
+	const handleProgressChange = () => {
+		if (audioRef.current && progressBarRef.current) {
+			audioRef.current.currentTime = Number(progressBarRef.current.value);
+		}
 	};
 
 	return (
 		<div className={styles.progress}>
-			<span className="time current">{formatTime(timeProgress)}</span>
+			<span>{formatTime(timeProgress)}</span>
 			<input
 				type="range"
+				aria-label="Seek"
 				className={styles.progressBar}
 				ref={progressBarRef}
 				defaultValue="0"
 				onChange={handleProgressChange}
 			/>
-			<span className="time">{formatTime(duration)}</span>
+			<span>{formatTime(duration)}</span>
 		</div>
 	);
 };

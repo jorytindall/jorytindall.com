@@ -1,3 +1,2 @@
 export { Playlist } from './playlist';
-export { Audio } from './Audio';
-export type { AudioProps } from './Audio';
+export type { PlaylistProps, Track } from './playlist';

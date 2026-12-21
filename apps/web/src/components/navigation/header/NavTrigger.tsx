@@ -3,7 +3,9 @@ import { Burger } from './Burger';
 import { NowPlaying } from 'components/now-playing';
 import s from './NavTrigger.module.css';
 
-const NavTrigger = ({ overlay, toggle }) => {
+import type { BurgerProps } from './Burger';
+
+const NavTrigger = ({ overlay, toggle }: BurgerProps) => {
 	return (
 		<div className={s.outerWrapper}>
 			<NowPlaying />

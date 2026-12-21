@@ -1,50 +1,57 @@
 import { TbMusic } from 'react-icons/tb';
 import { getSanityFileUrl } from 'utils/getSanityFileUrl';
+import type { AudioRef, RangeRef, Track } from './types';
 import styles from './Playlist.module.css';
 
 interface DisplayTrackProps {
-	currentTrack: any;
-	audioRef: any;
-	setDuration: any;
-	progressBarRef: any;
-	handleNext: any;
-	trackIndex: string;
-	tracks: any[];
+	currentTrack: Track;
+	audioRef: AudioRef;
+	progressBarRef: RangeRef;
+	setDuration: (seconds: number) => void;
+	handleNext: () => void;
+	trackIndex: number;
+	trackCount: number;
 }
 
 export const DisplayTrack = ({
 	currentTrack,
 	audioRef,
-	setDuration,
 	progressBarRef,
+	setDuration,
 	handleNext,
 	trackIndex,
-	tracks,
+	trackCount,
 }: DisplayTrackProps) => {
-	const track = getSanityFileUrl(currentTrack.file);
+	let src: string | undefined;
+	try {
+		src = getSanityFileUrl(currentTrack.file)?.url;
+	} catch {
+		src = undefined;
+	}
 
 	const onLoadedMetadata = () => {
-		const seconds = audioRef.current.duration;
+		const seconds = audioRef.current?.duration ?? 0;
 		setDuration(seconds);
-		progressBarRef.current.max = seconds;
+		if (progressBarRef.current) {
+			progressBarRef.current.max = String(seconds);
+		}
 	};
 
 	return (
 		<div>
 			<audio
-				// @ts-ignore
-				src={track.url}
+				src={src}
 				ref={audioRef}
 				onLoadedMetadata={onLoadedMetadata}
 				onEnded={handleNext}
 			/>
 			<div className={styles.audioInfo}>
 				<p className={styles.title}>{currentTrack.title}</p>
-				<p className={styles.artist}>By {currentTrack.artist}</p>
-				{tracks.length > 1 && (
+				{currentTrack.artist && <p className={styles.artist}>By {currentTrack.artist}</p>}
+				{trackCount > 1 && (
 					<p className={styles.trackNumber}>
-						<TbMusic />
-						{trackIndex + 1} / {tracks.length}
+						<TbMusic aria-hidden />
+						{trackIndex + 1} / {trackCount}
 					</p>
 				)}
 			</div>

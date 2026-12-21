@@ -1,71 +1,61 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { AudioProps } from '../Audio';
-import styles from './Playlist.module.css';
-
 import { DisplayTrack } from './DisplayTrack';
 import { ProgressBar } from './ProgressBar';
 import { Controls } from './Controls';
+import type { Track } from './types';
+import styles from './Playlist.module.css';
 
-interface PlaylistProps {
-	title?: string;
-	tracks: AudioProps[];
-	artwork?: any;
+export type { Track };
+
+export interface PlaylistProps {
+	tracks: Track[];
 }
 
-export const Playlist = ({ tracks, title }: PlaylistProps) => {
+/** An audio player for one or more tracks, with skip, seek and volume. */
+export const Playlist = ({ tracks }: PlaylistProps) => {
 	const [trackIndex, setTrackIndex] = useState(0);
-	const [currentTrack, setCurrentTrack] = useState(tracks[trackIndex]);
 	const [timeProgress, setTimeProgress] = useState(0);
 	const [duration, setDuration] = useState(0);
 
-	const audioRef = useRef();
-	const progressBarRef = useRef();
+	const audioRef = useRef<HTMLAudioElement>(null);
+	const progressBarRef = useRef<HTMLInputElement>(null);
 
-	const handleNext = () => {
-		if (trackIndex >= tracks.length - 1) {
-			setTrackIndex(0);
-			setCurrentTrack(tracks[0]);
-		} else {
-			setTrackIndex((prev) => prev + 1);
-			setCurrentTrack(tracks[trackIndex + 1]);
-		}
-	};
+	if (!tracks || tracks.length === 0) {
+		return null;
+	}
+
+	const currentTrack = tracks[trackIndex] ?? tracks[0];
+
+	const handleNext = () => setTrackIndex((i) => (i >= tracks.length - 1 ? 0 : i + 1));
+	const handlePrevious = () => setTrackIndex((i) => (i === 0 ? tracks.length - 1 : i - 1));
 
 	return (
 		<div className={styles.audioPlayer}>
 			<DisplayTrack
-				{...{
-					currentTrack,
-					audioRef,
-					setDuration,
-					progressBarRef,
-					handleNext,
-					tracks,
-					trackIndex,
-				}}
+				currentTrack={currentTrack}
+				audioRef={audioRef}
+				progressBarRef={progressBarRef}
+				setDuration={setDuration}
+				handleNext={handleNext}
+				trackIndex={trackIndex}
+				trackCount={tracks.length}
 			/>
 			<ProgressBar
-				{...{
-					progressBarRef,
-					audioRef,
-					timeProgress,
-					duration,
-				}}
+				progressBarRef={progressBarRef}
+				audioRef={audioRef}
+				timeProgress={timeProgress}
+				duration={duration}
 			/>
 			<Controls
-				{...{
-					audioRef,
-					progressBarRef,
-					duration,
-					setTimeProgress,
-					tracks,
-					trackIndex,
-					setTrackIndex,
-					setCurrentTrack,
-					handleNext,
-				}}
+				audioRef={audioRef}
+				progressBarRef={progressBarRef}
+				duration={duration}
+				setTimeProgress={setTimeProgress}
+				trackCount={tracks.length}
+				handleNext={handleNext}
+				handlePrevious={handlePrevious}
 			/>
 		</div>
 	);

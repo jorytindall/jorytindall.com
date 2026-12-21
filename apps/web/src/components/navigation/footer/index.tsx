@@ -3,7 +3,17 @@ import styles from './Footer.module.css';
 import { Paragraph } from 'components/typography';
 import { Avatar } from 'components/avatar';
 
-export const Footer = ({ internalLinks, socialLinks }) => {
+export interface FooterLink {
+	_key: string;
+	link: string;
+}
+
+export interface FooterProps {
+	internalLinks?: (FooterLink & { title: string })[];
+	socialLinks?: (FooterLink & { text: string })[];
+}
+
+export const Footer = ({ internalLinks = [], socialLinks = [] }: FooterProps) => {
 	return (
 		<footer className={styles.footer}>
 			<div className={styles.copyright}>
@@ -15,7 +25,7 @@ export const Footer = ({ internalLinks, socialLinks }) => {
 			<div className={styles.internalLinks}>
 				{internalLinks.map((link) => {
 					return (
-						<Link href={link.link} key={link._key} passHref className={styles.link}>
+						<Link href={link.link} key={link._key} className={styles.link}>
 							{link.title}
 						</Link>
 					);
@@ -26,7 +36,7 @@ export const Footer = ({ internalLinks, socialLinks }) => {
 					return (
 						<a
 							target="_blank"
-							rel="noreferrer"
+							rel="noopener noreferrer"
 							href={link.link}
 							className={styles.link}
 							key={link._key}

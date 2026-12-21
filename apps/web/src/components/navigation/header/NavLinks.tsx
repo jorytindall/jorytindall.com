@@ -13,13 +13,18 @@ const staggerItems = {
 	},
 };
 
-const NavLinks = ({ children, overlay }) => {
+export interface NavLinksProps {
+	children: React.ReactNode;
+	/** Whether the menu is open; drives the stagger animation. */
+	overlay: boolean;
+}
+
+const NavLinks = ({ children, overlay }: NavLinksProps) => {
 	return (
 		<motion.ul
 			variants={staggerItems}
 			initial="hidden"
 			animate={overlay ? 'enter' : 'hidden'}
-			// @ts-ignore
 			className={styles.linkWrapper}
 		>
 			{children}

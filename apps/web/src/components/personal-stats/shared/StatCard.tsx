@@ -1,19 +1,35 @@
 import { getClasses } from 'utils/getClasses';
 import s from './StatCard.module.css';
 
-interface StatCardProps {
+type Spacing = 'none' | 'small' | 'medium' | 'large';
+
+export interface StatCardProps {
 	children: React.ReactNode;
 	orientation?: 'vertical' | 'horizontal';
-	style?: 'primary' | 'secondary';
-	padding?: 'none' | 'small' | 'medium' | 'large';
-	gap?: 'none' | 'small' | 'medium' | 'large';
+	variant?: 'primary' | 'secondary';
+	padding?: Spacing;
+	gap?: Spacing;
 	className?: string;
 }
+
+const paddingClass: Record<Spacing, string> = {
+	none: s.none,
+	small: s.paddingSm,
+	medium: s.paddingMd,
+	large: s.paddingLg,
+};
+
+const gapClass: Record<Spacing, string> = {
+	none: s.gapNone,
+	small: s.gapSm,
+	medium: s.gapMd,
+	large: s.gapLg,
+};
 
 export const StatCard = ({
 	children,
 	orientation = 'vertical',
-	style = 'primary',
+	variant = 'primary',
 	padding = 'medium',
 	gap = 'medium',
 	className,
@@ -21,21 +37,9 @@ export const StatCard = ({
 	const classes = getClasses([
 		s.statCard,
 		orientation === 'horizontal' ? s.horizontal : s.vertical,
-		style === 'secondary' ? s.secondary : s.primary,
-		padding === 'small'
-			? s.paddingSm
-			: padding === 'medium'
-				? s.paddingMd
-				: padding === 'large'
-					? s.paddingLg
-					: s.none,
-		gap === 'small'
-			? s.gapSm
-			: gap === 'medium'
-				? s.gapMd
-				: gap === 'large'
-					? s.gapLg
-					: s.gapNone,
+		variant === 'secondary' ? s.secondary : s.primary,
+		paddingClass[padding],
+		gapClass[gap],
 		className,
 	]);
 

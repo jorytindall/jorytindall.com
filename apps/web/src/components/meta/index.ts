@@ -1,1 +1,0 @@
-export { MetaHead } from './Head';

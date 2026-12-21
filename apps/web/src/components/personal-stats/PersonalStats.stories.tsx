@@ -75,7 +75,7 @@ export const Card: StoryObj<typeof StatCard> = {
 				</Headline>
 				<Paragraph collapse>Vertical, primary</Paragraph>
 			</StatCard>
-			<StatCard orientation="horizontal" style="secondary" padding="small">
+			<StatCard orientation="horizontal" variant="secondary" padding="small">
 				<Paragraph collapse>Horizontal, secondary, small padding</Paragraph>
 			</StatCard>
 		</div>
