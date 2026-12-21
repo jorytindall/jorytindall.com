@@ -9,5 +9,12 @@ export interface SanityImage {
 	caption?: string;
 }
 
-/** A Portable Text field. */
-export type PortableTextValue = PortableTextBlock[];
+/** A custom object inside Portable Text, such as a code block, playlist or callout. */
+export interface PortableTextObject {
+	_type: string;
+	_key?: string;
+	[field: string]: unknown;
+}
+
+/** A Portable Text field: text blocks plus any custom objects placed among them. */
+export type PortableTextValue = (PortableTextBlock | PortableTextObject)[];

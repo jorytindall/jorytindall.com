@@ -1,13 +1,13 @@
 'use client';
 
-import classnames from 'classnames';
+import { getClasses } from 'utils/getClasses';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import s from './Tabs.module.css';
 
 import type { TabsTriggerProps } from './types';
 
 const TabsTrigger = ({ children, value, disabled, className }: TabsTriggerProps) => {
-	const classes = classnames([s[`tabs--trigger`], className]);
+	const classes = getClasses([s['tabs--trigger'], className]);
 	return (
 		<TabsPrimitive.Trigger value={value} disabled={disabled} className={classes}>
 			{children}
