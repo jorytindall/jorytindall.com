@@ -12,7 +12,7 @@ const tabs = [
 ];
 
 const meta = {
-	title: 'Tabs',
+	title: 'Components/Tabs',
 	component: Tabs,
 	args: {
 		defaultValue: 'research',

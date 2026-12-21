@@ -3,11 +3,10 @@ import { InlineLink } from './InlineLink';
 import { Paragraph } from './Body';
 
 const meta = {
-	title: 'Inline link',
+	title: 'Foundations/Inline link',
 	component: InlineLink,
-	args: { type: 'internal', href: '/portfolio', children: 'my portfolio', variant: 'primary' },
+	args: { isInternal: true, href: '/portfolio', children: 'my portfolio', variant: 'primary' },
 	argTypes: {
-		type: { control: 'inline-radio', options: ['internal', 'external'] },
 		variant: { control: 'inline-radio', options: ['primary', 'secondary', 'tertiary'] },
 	},
 } satisfies Meta<typeof InlineLink>;
@@ -38,5 +37,5 @@ export const Variants: Story = {
 };
 
 export const External: Story = {
-	args: { type: 'external', href: 'https://www.figma.com', children: 'Figma', target: '_blank' },
+	args: { isInternal: false, href: 'https://www.figma.com', children: 'Figma', target: '_blank' },
 };

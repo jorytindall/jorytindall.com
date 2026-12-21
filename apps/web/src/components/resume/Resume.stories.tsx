@@ -5,7 +5,7 @@ import { Resume } from './Resume';
 
 // The same fixture the résumé unit tests use, through the same mapper the page uses.
 const meta = {
-	title: 'Resume',
+	title: 'Sections/Resume',
 	component: Resume,
 	args: { resume: toJsonResume(designEngineer) },
 } satisfies Meta<typeof Resume>;

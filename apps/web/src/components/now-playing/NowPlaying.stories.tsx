@@ -5,7 +5,7 @@ import { NowPlaying } from './NowPlaying';
 
 // getNowPlaying is the mock in src/actions/__mocks__/; each story sets what it returns.
 const meta = {
-	title: 'Now playing',
+	title: 'Live data/Now playing',
 	component: NowPlaying,
 } satisfies Meta<typeof NowPlaying>;
 

@@ -3,7 +3,7 @@ import { Headline } from './Headline';
 import { Code, Paragraph } from './Body';
 
 const meta = {
-	title: 'Typography',
+	title: 'Foundations/Typography',
 	component: Headline,
 	args: {
 		children: 'Designer, saxophone artist, educator',

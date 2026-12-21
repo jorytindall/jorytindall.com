@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { FigmaEmbed } from './FigmaEmbed';
 
 const meta = {
-	title: 'Figma embed',
+	title: 'Content blocks/Figma embed',
 	component: FigmaEmbed,
 	parameters: {
 		docs: {

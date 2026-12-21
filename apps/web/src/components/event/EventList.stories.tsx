@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { EventList } from './EventList';
 
 const meta = {
-	title: 'Event list',
+	title: 'Sections/Event list',
 	component: EventList,
 	args: {
 		events: [

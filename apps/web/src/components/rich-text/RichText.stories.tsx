@@ -5,7 +5,7 @@ import { RichText } from './RichText';
 import { RichTextImage } from './RichTextImage';
 
 const meta = {
-	title: 'Rich text',
+	title: 'Content blocks/Rich text',
 	component: RichText,
 	decorators: [
 		(Story) => (

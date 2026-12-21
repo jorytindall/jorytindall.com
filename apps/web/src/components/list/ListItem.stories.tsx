@@ -3,7 +3,7 @@ import { Paragraph } from 'components/typography';
 import { ListItem } from './list-item';
 
 const meta = {
-	title: 'List item',
+	title: 'Components/List item',
 	component: ListItem,
 	args: {
 		title: 'Figma, the DOM, and You!',

@@ -3,7 +3,7 @@ import { expect, spyOn, userEvent, within } from 'storybook/test';
 import { PasswordGate } from './PasswordGate';
 
 const meta = {
-	title: 'Password gate',
+	title: 'Sections/Password gate',
 	component: PasswordGate,
 	args: { title: 'Design system rebrand for Jove' },
 } satisfies Meta<typeof PasswordGate>;

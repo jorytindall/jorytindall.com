@@ -48,9 +48,20 @@ fixtures, never call `lib/queries`. `preview.tsx` loads `styles/main.css` and to
 switch exercises the real dark tokens. App Router hooks are mocked via
 `parameters.nextjs.appDirectory`.
 
-**Titles are flat:** `title: 'Button'`, never a category path like `'Actions/Button'`.
-The sidebar is one alphabetical list of components (`storySorts` in `main.ts`). A file
-that shows a family of parts takes the family's name (`'Layout'`, `'Portfolio'`).
+**Titles are one group deep:** `title: '<Group>/<Component>'`, never deeper. The group says
+how a component reaches a page; `storySorts` in `main.ts` orders the groups:
+
+| Group            | For                                                                    |
+| ---------------- | ---------------------------------------------------------------------- |
+| `Foundations`    | type, links, lists, icons                                              |
+| `Components`     | small reusable pieces (button, badge, tabs, form)                      |
+| `Layout`         | containers and grids                                                   |
+| `Content blocks` | what an editor places in Sanity: page modules and rich-text blocks     |
+| `Sections`       | larger page pieces wired in code (header, footer, page titles, résumé) |
+| `Live data`      | anything that calls Spotify or Strava through a server action          |
+
+A file that shows a family of parts takes the family's name (`'Layout/Layout'`,
+`'Sections/Portfolio'`).
 
 Sanity-shaped props come from `src/stories/fixtures.ts`: image and file references to
 published, non-gated assets in the public dataset, which `getSanityImageUrl` turns into

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Video } from './index';
 
 const meta = {
-	title: 'Video',
+	title: 'Content blocks/Video',
 	component: Video,
 	args: { source: 'youTube', youTubeId: 'dQw4w9WgXcQ', title: 'A YouTube video' },
 	argTypes: {

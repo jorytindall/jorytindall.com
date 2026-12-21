@@ -6,7 +6,7 @@ import { NewsletterSubscriptionForm } from './NewsletterSubscriptionForm';
 
 // subscribeToNewsletter is the mock in src/actions/__mocks__/: nothing reaches Resend.
 const meta = {
-	title: 'Newsletter subscription',
+	title: 'Sections/Newsletter subscription',
 	component: NewsletterSubscriptionForm,
 	decorators: [
 		(Story) => (

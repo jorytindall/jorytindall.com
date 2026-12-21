@@ -21,7 +21,7 @@ const Box = ({ label }: { label: string }) => (
 );
 
 const meta = {
-	title: 'Layout',
+	title: 'Layout/Layout',
 	component: Container,
 	args: {
 		density: 'default',

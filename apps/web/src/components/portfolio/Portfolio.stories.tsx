@@ -5,7 +5,7 @@ import { PortfolioTitle } from './PortfolioTitle';
 import { ProjectChapters } from './ProjectChapters';
 
 const meta = {
-	title: 'Portfolio',
+	title: 'Sections/Portfolio',
 	component: PortfolioList,
 	parameters: { layout: 'fullscreen' },
 	args: {

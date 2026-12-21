@@ -3,7 +3,7 @@ import { footerLinks, socialLinks } from 'stories/fixtures';
 import { Footer } from './footer';
 
 const meta = {
-	title: 'Footer',
+	title: 'Sections/Footer',
 	component: Footer,
 	parameters: { layout: 'fullscreen' },
 	args: { internalLinks: footerLinks, socialLinks },

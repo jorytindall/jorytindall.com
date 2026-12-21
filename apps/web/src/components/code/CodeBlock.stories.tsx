@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { CodeBlock } from './CodeBlock';
 
 const meta = {
-	title: 'Code block',
+	title: 'Content blocks/Code block',
 	component: CodeBlock,
 	args: {
 		language: 'tsx',

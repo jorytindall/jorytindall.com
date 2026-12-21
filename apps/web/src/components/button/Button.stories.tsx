@@ -5,7 +5,7 @@ import { ButtonGroup } from './ButtonGroup';
 import { TextArrow } from './TextArrow';
 
 const meta = {
-	title: 'Button',
+	title: 'Components/Button',
 	component: Button,
 	args: {
 		children: 'Get in touch',

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Impact } from './Impact';
 
 const meta = {
-	title: 'Impact',
+	title: 'Content blocks/Impact',
 	component: Impact,
 	args: {
 		input: {

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Blockquote } from './index';
 
 const meta = {
-	title: 'Blockquote',
+	title: 'Content blocks/Blockquote',
 	component: Blockquote,
 	args: { text: 'Good design is as little design as possible.' },
 } satisfies Meta<typeof Blockquote>;

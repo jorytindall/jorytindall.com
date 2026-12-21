@@ -13,7 +13,7 @@ const carousel = [images.jove, images.snaps, images.creativeInsights].map((img) 
 }));
 
 const meta = {
-	title: 'Bento',
+	title: 'Layout/Bento',
 	component: BentoItem,
 	decorators: [
 		(Story) => (

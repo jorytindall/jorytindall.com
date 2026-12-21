@@ -12,7 +12,7 @@ import { StatCard } from './shared';
 // Strava and Spotify come from the mocks in src/actions/__mocks__/. Stories that need a
 // loading or error state override them in beforeEach.
 const meta = {
-	title: 'Personal stats',
+	title: 'Live data/Personal stats',
 	component: PersonalStats,
 	args: {
 		input: {

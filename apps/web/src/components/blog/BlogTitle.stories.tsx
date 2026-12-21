@@ -3,7 +3,7 @@ import { images } from 'stories/fixtures';
 import { BlogTitle } from './BlogTitle';
 
 const meta = {
-	title: 'Blog title',
+	title: 'Sections/Blog title',
 	component: BlogTitle,
 	args: {
 		title: 'Architecting a composable style API with Figma and Stitches',

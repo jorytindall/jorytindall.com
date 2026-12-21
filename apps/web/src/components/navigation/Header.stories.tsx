@@ -11,7 +11,7 @@ import { Header } from './header';
  * toolbar's theme switch instead.
  */
 const meta = {
-	title: 'Header',
+	title: 'Sections/Header',
 	component: Header,
 	parameters: {
 		layout: 'fullscreen',

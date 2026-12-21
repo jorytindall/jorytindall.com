@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { DownloadButton } from './DownloadButton';
 
 const meta = {
-	title: 'Download button',
+	title: 'Components/Download button',
 	component: DownloadButton,
 	args: {
 		children: 'Download press kit',

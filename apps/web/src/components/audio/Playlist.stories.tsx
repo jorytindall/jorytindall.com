@@ -4,7 +4,7 @@ import { Playlist } from './playlist';
 
 // Live recordings from the public Sanity dataset, streamed from cdn.sanity.io.
 const meta = {
-	title: 'Playlist',
+	title: 'Content blocks/Playlist',
 	component: Playlist,
 	args: { tracks: tracks as never },
 } satisfies Meta<typeof Playlist>;

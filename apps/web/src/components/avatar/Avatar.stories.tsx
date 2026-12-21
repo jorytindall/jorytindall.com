@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Avatar } from './index';
 
 const meta = {
-	title: 'Avatar',
+	title: 'Components/Avatar',
 	component: Avatar,
 	args: { width: 60, height: 60 },
 } satisfies Meta<typeof Avatar>;

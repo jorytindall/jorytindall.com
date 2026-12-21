@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { PageTitle } from './PageTitle';
 
 const meta = {
-	title: 'Page title',
+	title: 'Sections/Page title',
 	component: PageTitle,
 	args: { title: 'Portfolio', megaTitle: 'Design systems that scale' },
 } satisfies Meta<typeof PageTitle>;

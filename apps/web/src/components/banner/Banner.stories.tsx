@@ -3,7 +3,7 @@ import { block } from 'stories/fixtures';
 import { Banner } from './Banner';
 
 const meta = {
-	title: 'Banner',
+	title: 'Content blocks/Banner',
 	component: Banner,
 	parameters: { layout: 'fullscreen' },
 	args: {

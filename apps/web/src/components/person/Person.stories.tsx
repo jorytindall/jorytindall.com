@@ -3,7 +3,7 @@ import { images } from 'stories/fixtures';
 import { Person } from './index';
 
 const meta = {
-	title: 'Person',
+	title: 'Sections/Person',
 	component: Person,
 	args: {
 		name: 'Jory Tindall',

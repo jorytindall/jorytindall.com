@@ -5,7 +5,7 @@ import { icons, type IconName } from './icons';
 const names = Object.keys(icons) as IconName[];
 
 const meta = {
-	title: 'Icon',
+	title: 'Foundations/Icon',
 	component: Icon,
 	args: { name: names[0], size: 24 },
 	argTypes: {

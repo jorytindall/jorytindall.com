@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Item, List } from './List';
 
 const meta = {
-	title: 'List',
+	title: 'Foundations/List',
 	component: List,
 	args: {
 		type: 'ul',

@@ -3,7 +3,7 @@ import { Results } from './Results';
 import { ResultsItem } from './ResultsItem';
 
 const meta = {
-	title: 'Results',
+	title: 'Content blocks/Results',
 	component: Results,
 	args: {
 		input: {

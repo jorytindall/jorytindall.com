@@ -11,7 +11,7 @@ import { Error } from './Error';
 import { Honeypot } from './Honeypot';
 
 const meta = {
-	title: 'Form',
+	title: 'Components/Form',
 	component: Form,
 	args: { children: null, onSubmit: fn() },
 } satisfies Meta<typeof Form>;

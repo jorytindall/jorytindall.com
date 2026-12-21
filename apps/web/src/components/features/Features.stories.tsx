@@ -22,7 +22,7 @@ const featureItems = [
 ];
 
 const meta = {
-	title: 'Features',
+	title: 'Content blocks/Features',
 	component: Features,
 	args: {
 		input: { _key: 'features', featureItems: featureItems as never },

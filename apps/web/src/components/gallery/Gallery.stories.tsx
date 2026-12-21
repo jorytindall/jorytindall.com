@@ -5,7 +5,7 @@ import { GalleryItem } from './GalleryItem';
 import { FullWidthImage } from './FullWidthImage';
 
 const meta = {
-	title: 'Gallery',
+	title: 'Content blocks/Gallery',
 	component: Gallery,
 	args: {
 		input: { _key: 'gallery', columns: '2', images: galleryImages },

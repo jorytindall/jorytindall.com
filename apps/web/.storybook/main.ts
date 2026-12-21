@@ -16,8 +16,21 @@ const config: StorybookConfig = {
 	addons: ['@storybook/addon-docs', '@storybook/addon-themes', '@storybook/addon-a11y'],
 	// Fonts and images live in public/, referenced by absolute path from the CSS.
 	staticDirs: ['../public'],
-	// One flat list of components, A to Z; stories keep their order within a component.
-	storySorts: [{ method: 'alphabetical' }],
+	// One level of groups, smallest to largest; A to Z inside each group. Stories keep their
+	// file order within a component. The groups are listed in apps/web/AGENTS.md.
+	storySorts: [
+		{
+			method: 'alphabetical',
+			order: [
+				'Foundations',
+				'Components',
+				'Layout',
+				'Content blocks',
+				'Sections',
+				'Live data',
+			],
+		},
+	],
 	core: {
 		disableTelemetry: true,
 	},

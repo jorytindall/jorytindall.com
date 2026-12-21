@@ -15,7 +15,7 @@ const slides = [images.jove, images.snaps, images.creativeInsights, images.figma
 ));
 
 const meta = {
-	title: 'Carousel',
+	title: 'Components/Carousel',
 	component: Carousel,
 	decorators: [
 		(Story) => (
