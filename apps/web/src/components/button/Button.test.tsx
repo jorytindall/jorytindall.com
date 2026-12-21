@@ -90,4 +90,44 @@ describe('Button', () => {
 		);
 		expect(screen.getByRole('link')).toHaveAttribute('rel', 'me');
 	});
+
+	describe('icon slot', () => {
+		const icon = <svg data-testid="icon" />;
+
+		it('puts the icon before the label by default, hidden from assistive tech', () => {
+			render(<Button icon={icon}>Listen</Button>);
+			const button = screen.getByRole('button', { name: 'Listen' });
+			expect(button).toHaveClass('withIcon');
+			expect(button.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+			expect(button.firstElementChild).toContainElement(screen.getByTestId('icon'));
+		});
+
+		it('puts the icon after the label with iconPosition="trailing"', () => {
+			render(
+				<Button icon={icon} iconPosition="trailing">
+					Next
+				</Button>,
+			);
+			const button = screen.getByRole('button', { name: 'Next' });
+			expect(button.lastElementChild).toContainElement(screen.getByTestId('icon'));
+		});
+
+		it('keeps an accessible name for an icon-only button', () => {
+			render(
+				<Button icon={icon} iconPosition="only" href="https://open.spotify.com">
+					Spotify
+				</Button>,
+			);
+			const link = screen.getByRole('link', { name: 'Spotify' });
+			expect(link).toHaveClass('withIcon', 'iconOnly');
+			expect(screen.getByText('Spotify')).toHaveClass('visuallyHidden');
+		});
+
+		it('ignores iconPosition without an icon', () => {
+			render(<Button iconPosition="only">Plain</Button>);
+			const button = screen.getByRole('button', { name: 'Plain' });
+			expect(button).not.toHaveClass('withIcon');
+			expect(screen.getByText('Plain')).not.toHaveClass('visuallyHidden');
+		});
+	});
 });

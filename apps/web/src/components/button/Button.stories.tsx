@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 import { Button } from './Button';
 import { ButtonGroup } from './ButtonGroup';
 import { TextArrow } from './TextArrow';
+import { Icon } from 'components/icon';
 
 const meta = {
 	title: 'Components/Button',
@@ -16,6 +17,8 @@ const meta = {
 	argTypes: {
 		variant: { control: 'inline-radio', options: ['primary', 'secondary', 'inverse'] },
 		size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
+		iconPosition: { control: 'inline-radio', options: ['leading', 'trailing', 'only'] },
+		icon: { control: false },
 	},
 } satisfies Meta<typeof Button>;
 
@@ -44,6 +47,22 @@ export const Sizes: Story = {
 			</Button>
 			<Button {...args} size="large">
 				Large
+			</Button>
+		</ButtonGroup>
+	),
+};
+
+export const WithIcon: Story = {
+	render: (args) => (
+		<ButtonGroup>
+			<Button {...args} icon={<Icon name="spotify" />} iconPosition="leading">
+				Leading
+			</Button>
+			<Button {...args} icon={<Icon name="spotify" />} iconPosition="trailing">
+				Trailing
+			</Button>
+			<Button {...args} icon={<Icon name="spotify" />} iconPosition="only">
+				Icon only
 			</Button>
 		</ButtonGroup>
 	),
