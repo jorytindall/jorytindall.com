@@ -1,21 +1,22 @@
 import { BentoBox, BentoItem } from 'components/bento';
 import { Headline, Paragraph } from 'components/typography';
 import { Badge } from 'components/badge';
-import { getSanityImageUrl } from 'utils/getSanityImage';
 import { linkResolver } from 'utils/linkResolver';
+import type { SanityImage } from 'types/sanity';
+import { bentoMedia } from './bentoMedia';
 import styles from './ProjectChapters.module.css';
 
-interface ProjectChapter {
+export interface ProjectChapter {
 	_id: string;
 	title: string;
 	slug: string;
 	client?: string;
 	overview?: string;
-	featuredImage?: any;
-	galleryImages?: any[];
+	featuredImage?: SanityImage;
+	galleryImages?: SanityImage[];
 }
 
-interface ProjectChaptersProps {
+export interface ProjectChaptersProps {
 	chapters: ProjectChapter[];
 	heading?: string;
 }
@@ -34,22 +35,6 @@ export const ProjectChapters = ({
 				{heading}
 			</Headline>
 			{chapters.map((chapter) => {
-				const galleryImages = chapter.galleryImages;
-				const hasGallery = galleryImages && galleryImages.length > 0;
-
-				const images = hasGallery
-					? galleryImages
-							.map((img: any) => {
-								const url = getSanityImageUrl(img);
-								return url ? { src: url, alt: img.alternativeText || '' } : null;
-							})
-							.filter((img): img is { src: string; alt: string } => img !== null)
-					: undefined;
-
-				const fallbackImage = !hasGallery
-					? getSanityImageUrl(chapter.featuredImage)
-					: undefined;
-
 				return (
 					<BentoItem
 						key={chapter._id}
@@ -57,15 +42,12 @@ export const ProjectChapters = ({
 						size="medium"
 						padding="large"
 						gap="large"
-						isInteractive={true}
 						// Absolute path: a relative href would resolve against the current
 						// /portfolio/[slug] route and produce /portfolio/portfolio/[slug].
 						href={`/${linkResolver('portfolioProject', chapter.slug)}`}
-						image={fallbackImage}
-						images={images}
+						{...bentoMedia(chapter.galleryImages, chapter.featuredImage)}
 						imagePosition="top"
 						imageSizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-						altText={chapter.featuredImage?.alternativeText}
 					>
 						<Headline tag="h3" size="h4" color="secondary" collapse>
 							{chapter.title}

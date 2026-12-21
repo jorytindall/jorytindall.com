@@ -6,7 +6,8 @@ import { images } from 'stories/fixtures';
 import { BentoBox } from './BentoBox';
 import { BentoItem } from './BentoItem';
 
-const imageSrc = getSanityImageUrl(images.jove) ?? undefined;
+const imageSrc = getSanityImageUrl(images.jove);
+const image = imageSrc ? { src: imageSrc, alt: images.jove.alternativeText ?? '' } : undefined;
 const carousel = [images.jove, images.snaps, images.creativeInsights].map((img) => ({
 	src: getSanityImageUrl(img) ?? '',
 	alt: img.alternativeText,
@@ -86,8 +87,7 @@ export const Sizes: Story = {
 
 export const WithImage: Story = {
 	args: {
-		image: imageSrc,
-		altText: images.jove.alternativeText,
+		image,
 		imageSizes: '33vw',
 	},
 };
@@ -102,10 +102,8 @@ export const WithCarousel: Story = {
 
 export const Interactive: Story = {
 	args: {
-		isInteractive: true,
 		href: '/portfolio/design-system-rebrand-for-jove',
-		image: imageSrc,
-		altText: images.jove.alternativeText,
+		image,
 		imageSizes: '33vw',
 		children: (
 			<>
