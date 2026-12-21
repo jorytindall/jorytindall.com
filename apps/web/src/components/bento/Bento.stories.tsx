@@ -112,7 +112,7 @@ export const Interactive: Story = {
 				<Headline tag="h3" size="h4" color="secondary" collapse>
 					Design system rebrand for Jove
 				</Headline>
-				<Badge text="Jove" type="inverse" />
+				<Badge variant="inverse">Jove</Badge>
 			</>
 		),
 	},
