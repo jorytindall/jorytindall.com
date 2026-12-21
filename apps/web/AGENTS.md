@@ -50,11 +50,15 @@ use `figma.connect()`. `figma.config.json` holds the include glob and the `React
 
 ```bash
 pnpm --filter web figma:parse     # checks every template, no token needed
-FIGMA_ACCESS_TOKEN=... pnpm --filter web figma:publish
+pnpm --filter web figma:publish   # manual publish; FIGMA_ACCESS_TOKEN comes from Infisical
 ```
 
-Publishing needs a personal access token with the Code Connect write scope, and only
-works for components published from the file's team library (Organization plan).
+Publishing is automatic: `.github/workflows/figma-code-connect.yml` runs on every push to
+`main` that touches a `.figma.ts` file or `figma.config.json` (and on demand). It reads
+`FIGMA_ACCESS_TOKEN` from the repo's Actions secrets, which Infisical syncs. The token
+needs the Code Connect write and File content read scopes, and mappings only attach to
+components published from the file's team library (Organization plan).
+
 When a component's props change, update its template in the same PR.
 
 ## Storybook
