@@ -7,43 +7,35 @@ import 'lightgallery/css/lg-thumbnail.css';
 import lgThumbnail from 'lightgallery/plugins/thumbnail';
 import lgZoom from 'lightgallery/plugins/zoom';
 import { getClasses } from 'utils/getClasses';
+import type { SanityImage } from 'types/sanity';
 import { GalleryItem } from './GalleryItem';
 import styles from './Gallery.module.css';
 
-interface GalleryProps {
+export type GalleryColumns = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8';
+
+export interface GalleryProps {
 	input: {
-		images: any[];
-		columns: string;
-		_key: string;
+		_key?: string;
+		images?: (SanityImage & { _key: string })[];
+		columns?: GalleryColumns;
 	};
 }
 
+const columnClass: Record<GalleryColumns, string> = {
+	'1': styles.columns1,
+	'2': styles.columns2,
+	'3': styles.columns3,
+	'4': styles.columns4,
+	'5': styles.columns5,
+	'6': styles.columns6,
+	'7': styles.columns7,
+	'8': styles.columns8,
+};
+
+/** The `gallery` module: a grid of images that open in a lightbox. */
 export const Gallery = ({ input }: GalleryProps) => {
-	const columnMap: Record<string, string> = {
-		'1': styles.columns1,
-		'2': styles.columns2,
-		'3': styles.columns3,
-		'4': styles.columns4,
-		'5': styles.columns5,
-		'6': styles.columns6,
-		'7': styles.columns7,
-		'8': styles.columns8,
-	};
-
-	const classes = getClasses([styles.wrapper, columnMap[input.columns]]);
-
-	const { _key, images } = input;
-
-	const galleryImages = images.map((image) => {
-		return (
-			<GalleryItem
-				key={image._key}
-				image={image}
-				altText={image.alternativeText}
-				caption={image.caption}
-			/>
-		);
-	});
+	const { _key, images = [], columns } = input;
+	const classes = getClasses([styles.wrapper, columns && columnClass[columns]]);
 
 	return (
 		<LightGallery
@@ -52,7 +44,9 @@ export const Gallery = ({ input }: GalleryProps) => {
 			plugins={[lgThumbnail, lgZoom]}
 			key={_key}
 		>
-			{galleryImages}
+			{images.map((image) => (
+				<GalleryItem key={image._key} image={image} />
+			))}
 		</LightGallery>
 	);
 };

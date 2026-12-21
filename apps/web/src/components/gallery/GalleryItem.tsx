@@ -1,39 +1,37 @@
-// GalleryItem.tsx
 import Image from 'next/image';
 import { Paragraph } from 'components/typography';
 import { getSanityImageUrl } from 'utils/getSanityImage';
+import type { SanityImage } from 'types/sanity';
 import { Expand } from './Expand';
 import s from './GalleryItem.module.css';
 
-interface GalleryItemProps {
-	key: string;
-	image: string;
-	altText: string;
-	caption: string;
+export interface GalleryItemProps {
+	/** Alt text and caption come from the image's `alternativeText` and `caption`. */
+	image: SanityImage;
 }
 
-export const GalleryItem = ({ image, altText, caption }: GalleryItemProps) => {
-	const galleryImage = getSanityImageUrl(image);
+export const GalleryItem = ({ image }: GalleryItemProps) => {
+	const src = getSanityImageUrl(image);
 
-	if (!galleryImage) {
+	if (!src) {
 		return null;
 	}
 
 	return (
-		<a href={galleryImage} className={s.wrapper}>
+		<a href={src} className={s.wrapper}>
 			<Expand className={s.expandIcon} />
 			<div className={s.imageWrapper}>
 				<Image
-					src={galleryImage}
+					src={src}
 					fill
-					alt={altText ?? ''}
+					alt={image.alternativeText ?? ''}
 					className={s.image}
 					sizes="(max-width: 768px) 40vw"
 				/>
 			</div>
-			{caption && (
+			{image.caption && (
 				<Paragraph variant="secondary" collapse>
-					{caption}
+					{image.caption}
 				</Paragraph>
 			)}
 		</a>

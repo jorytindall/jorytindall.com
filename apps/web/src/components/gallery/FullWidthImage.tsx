@@ -2,10 +2,13 @@ import Image from 'next/image';
 import { getSanityImageUrl } from 'utils/getSanityImage';
 import styles from './FullWidthImage.module.css';
 
-interface FullWidthImageProps {
+import type { SanityImage } from 'types/sanity';
+
+export interface FullWidthImageProps {
+	/** The `fullWidthImage` module. */
 	input: {
-		image: any;
-		alternativeText: string;
+		image?: SanityImage;
+		alternativeText?: string;
 	};
 }
 

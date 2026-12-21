@@ -4,12 +4,12 @@ import type { ReactNode } from 'react';
 // Each icon should return SVG children (paths, circles, etc.)
 // The parent SVG wrapper is handled by the Icon component
 
-interface IconDefinition {
+export interface IconDefinition {
 	content: ReactNode;
 	viewBox?: string; // defaults to "0 0 24 24"
 }
 
-export const icons: Record<string, IconDefinition> = {
+export const icons = {
 	placeholder: {
 		content: (
 			<circle cx="12" cy="12" r="10" strokeWidth="2" stroke="currentColor" fill="none" />
@@ -27,6 +27,6 @@ export const icons: Record<string, IconDefinition> = {
 		),
 		viewBox: '0 0 14 14',
 	},
-};
+} satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof icons;

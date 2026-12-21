@@ -1,9 +1,13 @@
 import styles from './Blockquote.module.css';
 
-export const Blockquote = ({ text }) => {
+export interface BlockquoteProps {
+	children: React.ReactNode;
+}
+
+export const Blockquote = ({ children }: BlockquoteProps) => {
 	return (
 		<aside className={styles.wrapper}>
-			<blockquote className={styles.blockquote}>&quot;{text}&quot;</blockquote>
+			<blockquote className={styles.blockquote}>&quot;{children}&quot;</blockquote>
 		</aside>
 	);
 };

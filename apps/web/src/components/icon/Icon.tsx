@@ -1,14 +1,19 @@
+import type { IconDefinition } from './icons';
 import { icons, type IconName } from './icons';
 
-interface IconProps {
+export interface IconProps {
 	name: IconName;
+	/** Width and height in pixels. */
 	size?: number;
+	/** Any CSS colour. Defaults to the surrounding text colour. */
 	color?: string;
+	/** Announced to screen readers. Leave out for a decorative icon. */
+	label?: string;
 	className?: string;
 }
 
-export const Icon = ({ name, size = 24, color = 'currentColor', className }: IconProps) => {
-	const icon = icons[name];
+export const Icon = ({ name, size = 24, color = 'currentColor', label, className }: IconProps) => {
+	const icon: IconDefinition | undefined = icons[name];
 
 	if (!icon) {
 		return null;
@@ -22,7 +27,7 @@ export const Icon = ({ name, size = 24, color = 'currentColor', className }: Ico
 			fill="currentColor"
 			className={className}
 			style={{ color }}
-			aria-hidden="true"
+			{...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
 		>
 			{icon.content}
 		</svg>

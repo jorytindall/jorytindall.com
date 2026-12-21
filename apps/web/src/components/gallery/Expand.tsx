@@ -1,10 +1,10 @@
-// Expand.tsx
+import { getClasses } from 'utils/getClasses';
 import s from './Expand.module.css';
 
+/** The expand affordance shown over gallery images. Decorative. */
 const Expand = ({ className }: { className?: string }) => {
-	// Combine the local styles with the passed className
 	return (
-		<div className={`${s.expand} ${className || ''}`}>
+		<div className={getClasses([s.expand, className])} aria-hidden="true">
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				width="24"

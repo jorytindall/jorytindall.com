@@ -1,13 +1,14 @@
 import { Headline, Paragraph } from 'components/typography';
 import s from './Callout.module.css';
 
-interface CalloutProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CalloutProps {
 	headline?: string;
 	subtitle?: string;
-	children: React.ReactNode;
+	children?: React.ReactNode;
 }
 
-const Callout = ({ headline, subtitle, children }: CalloutProps) => {
+/** A note set apart from the surrounding body copy. */
+export const Callout = ({ headline, subtitle, children }: CalloutProps) => {
 	return (
 		<section className={s.wrapper}>
 			{headline && (
@@ -20,5 +21,3 @@ const Callout = ({ headline, subtitle, children }: CalloutProps) => {
 		</section>
 	);
 };
-
-export { Callout };

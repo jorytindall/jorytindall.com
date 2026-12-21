@@ -2,7 +2,7 @@ import { Headline, Paragraph } from 'components/typography';
 import { getFigmaEmbedUrl } from 'utils/getFigmaEmbedUrl';
 import styles from './FigmaEmbed.module.css';
 
-interface FigmaEmbedProps {
+export interface FigmaEmbedProps {
 	input: {
 		title?: string;
 		description?: string;

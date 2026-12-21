@@ -1,26 +1,41 @@
-import styles from './Features.module.css';
+import type { SanityImage } from 'types/sanity';
 import { FeatureItem } from './FeatureItem';
+import styles from './Features.module.css';
 
-interface FeaturesProps {
+export interface FeatureItemData {
+	_key: string;
+	title?: string;
+	description?: string;
+	image?: SanityImage;
+}
+
+export interface FeaturesProps {
 	input: {
-		featureItems: [title: string, image: any, alternativeText: string];
-		_key: string;
+		_key?: string;
+		title?: string;
+		columns?: number;
+		featureItems?: FeatureItemData[];
 	};
 }
 
+/** The `features` module: a grid of image, title and description items. */
 export const Features = ({ input }: FeaturesProps) => {
-	const { featureItems, _key } = input;
+	const items = input.featureItems ?? [];
 
-	const mapFeatures = featureItems.map((item) => {
-		return (
-			<FeatureItem
-				image={item.image}
-				title={item.title}
-				description={item.description}
-				key={item.title}
-			/>
-		);
-	});
+	if (items.length === 0) {
+		return null;
+	}
 
-	return <section className={styles.wrapper}>{mapFeatures}</section>;
+	return (
+		<section className={styles.wrapper}>
+			{items.map((item) => (
+				<FeatureItem
+					key={item._key}
+					image={item.image}
+					title={item.title}
+					description={item.description}
+				/>
+			))}
+		</section>
+	);
 };
