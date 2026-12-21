@@ -1,46 +1,48 @@
 import { Label } from './Label';
 import { ItemWrapper } from './ItemWrapper';
-import { Error } from './Error';
+import { FieldError } from './FieldError';
+import { getFieldError, type FieldProps } from './fieldProps';
 import styles from './TextArea.module.css';
 
-interface TextAreaProps {
-	name: string;
-	placeholder?: string;
+export interface TextAreaProps extends FieldProps {
 	rows?: number;
-	id?: string;
-	label: string;
-	regsiter?: any;
-	validationSchema?: any;
-	errors?: any;
+	value?: string;
+	onChange?: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
 export const TextArea = ({
 	name,
-	placeholder,
-	rows = 8,
-	id,
 	label,
-	regsiter,
+	id = name,
+	rows = 8,
+	placeholder,
+	required,
+	autoFocus,
+	register,
 	validationSchema,
 	errors,
+	value,
+	onChange,
 }: TextAreaProps) => {
+	const error = getFieldError(errors, name);
+	const errorId = `${id}-error`;
+	const fieldProps = register ? register(name, validationSchema) : { name, value, onChange };
+
 	return (
 		<ItemWrapper>
 			<Label htmlFor={id}>{label}</Label>
 			<textarea
-				name={name}
-				placeholder={placeholder}
-				rows={rows}
-				className={styles.textarea}
 				id={id}
-				{...regsiter(name, validationSchema)}
-			></textarea>
-			{errors && errors[name]?.type === 'required' && (
-				<Error message={errors[name]?.message} />
-			)}
-			{errors && errors[name]?.type === 'minLength' && (
-				<Error message={errors[name]?.message} />
-			)}
+				rows={rows}
+				placeholder={placeholder}
+				required={required}
+				autoFocus={autoFocus}
+				className={styles.textarea}
+				aria-invalid={error ? true : undefined}
+				aria-describedby={error ? errorId : undefined}
+				{...fieldProps}
+			/>
+			{error && <FieldError id={errorId}>{error}</FieldError>}
 		</ItemWrapper>
 	);
 };

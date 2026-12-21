@@ -1,10 +1,13 @@
+import type { UseFormRegister } from 'react-hook-form';
 import styles from './Honeypot.module.css';
 
-interface HoneypotProps {
+export interface HoneypotProps {
+	/** The field bots fill in. A submission with it set should be dropped. */
 	name?: string;
-	register?: any;
+	register?: UseFormRegister<any>;
 }
 
+/** A visually hidden field that only bots fill in. */
 export const Honeypot = ({ name = 'website', register }: HoneypotProps) => {
 	return (
 		<div className={styles.honeypot} aria-hidden="true">

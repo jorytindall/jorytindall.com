@@ -93,7 +93,7 @@ export function ContactForm() {
 				name="message"
 				label="Message"
 				rows={6}
-				regsiter={register}
+				register={register}
 				errors={errors}
 				validationSchema={{
 					required: 'Message is required',
