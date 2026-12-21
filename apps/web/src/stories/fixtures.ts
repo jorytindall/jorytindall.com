@@ -1,3 +1,4 @@
+import type { PortableTextBlock } from '@portabletext/react';
 /*
  * Shared fixtures for Storybook stories.
  *
@@ -73,8 +74,8 @@ const span = (text: string, marks: string[] = []) => ({ _type: 'span', _key: key
 export const block = (
 	children: (string | ReturnType<typeof span>)[],
 	style = 'normal',
-	markDefs: Record<string, unknown>[] = [],
-) => ({
+	markDefs: PortableTextBlock['markDefs'] = [],
+): PortableTextBlock => ({
 	_type: 'block',
 	_key: key(),
 	style,
