@@ -10,44 +10,57 @@ import {
 	TbVolumeOff,
 	TbVolume2,
 } from 'react-icons/tb';
+import type { AudioRef, RangeRef } from './types';
 import styles from './Playlist.module.css';
+
+interface ControlsProps {
+	audioRef: AudioRef;
+	progressBarRef: RangeRef;
+	duration: number;
+	setTimeProgress: (seconds: number) => void;
+	trackCount: number;
+	handleNext: () => void;
+	handlePrevious: () => void;
+}
 
 export const Controls = ({
 	audioRef,
 	progressBarRef,
 	duration,
 	setTimeProgress,
-	tracks,
-	trackIndex,
-	setTrackIndex,
-	setCurrentTrack,
+	trackCount,
 	handleNext,
-}) => {
+	handlePrevious,
+}: ControlsProps) => {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [volume, setVolume] = useState(80);
 	const [muteVolume, setMuteVolume] = useState(false);
 
-	const playAnimationRef = useRef();
+	const playAnimationRef = useRef<number>(0);
 
 	const togglePlayPause = () => {
 		setIsPlaying((prev) => !prev);
 	};
 
 	useEffect(() => {
+		const audio = audioRef.current;
+		if (!audio) return;
 		if (isPlaying) {
-			audioRef.current.play();
+			// play() rejects if the browser blocks it; reflect that in the button.
+			audio.play()?.catch(() => setIsPlaying(false));
 		} else {
-			audioRef.current.pause();
+			audio.pause();
 		}
 
 		const animate = () => {
-			if (audioRef.current) {
-				const currentTime: number = audioRef.current.currentTime ?? 0;
+			const bar = progressBarRef.current;
+			if (audioRef.current && bar) {
+				const currentTime = audioRef.current.currentTime ?? 0;
 				setTimeProgress(currentTime);
-				progressBarRef.current.value = currentTime;
-				progressBarRef.current.style.setProperty(
+				bar.value = String(currentTime);
+				bar.style.setProperty(
 					'--range-progress',
-					`${(progressBarRef.current.value / duration) * 100}%`,
+					`${duration ? (currentTime / duration) * 100 : 0}%`,
 				);
 			}
 			playAnimationRef.current = requestAnimationFrame(animate);
@@ -60,26 +73,15 @@ export const Controls = ({
 
 	// Navigation between tracks
 	const skipForward = () => {
-		audioRef.current.currentTime += 15;
+		if (audioRef.current) audioRef.current.currentTime += 15;
 	};
 
 	const skipBackward = () => {
-		audioRef.current.currentTime -= 15;
-	};
-
-	const handlePrevious = () => {
-		if (trackIndex === 0) {
-			let lastTrackIndex = tracks.length - 1;
-			setTrackIndex(lastTrackIndex);
-			setCurrentTrack(tracks[lastTrackIndex]);
-		} else {
-			setTrackIndex((prev) => prev - 1);
-			setCurrentTrack(tracks[trackIndex - 1]);
-		}
+		if (audioRef.current) audioRef.current.currentTime -= 15;
 	};
 
 	useEffect(() => {
-		if (audioRef) {
+		if (audioRef.current) {
 			audioRef.current.volume = volume / 100;
 			audioRef.current.muted = muteVolume;
 		}
@@ -88,9 +90,10 @@ export const Controls = ({
 	return (
 		<div className={styles.controlsWrapper}>
 			<div className={styles.controls}>
-				{tracks.length > 1 && (
+				{trackCount > 1 && (
 					<>
 						<button
+							type="button"
 							onClick={handlePrevious}
 							className={styles.controlButtonSmall}
 							aria-label="Previous track"
@@ -98,6 +101,7 @@ export const Controls = ({
 							<TbPlayerSkipBackFilled />
 						</button>
 						<button
+							type="button"
 							onClick={skipBackward}
 							className={styles.controlButtonSmall}
 							aria-label="Skip backwards"
@@ -108,14 +112,16 @@ export const Controls = ({
 				)}
 				<button
 					onClick={togglePlayPause}
+					type="button"
 					className={styles.controlButton}
-					aria-label="Play track"
+					aria-label={isPlaying ? 'Pause' : 'Play'}
 				>
 					{isPlaying ? <TbPlayerPauseFilled /> : <TbPlayerPlayFilled />}
 				</button>
-				{tracks.length > 1 && (
+				{trackCount > 1 && (
 					<>
 						<button
+							type="button"
 							onClick={skipForward}
 							className={styles.controlButtonSmall}
 							aria-label="Skip forwards"
@@ -123,6 +129,7 @@ export const Controls = ({
 							<TbPlayerTrackNextFilled />
 						</button>
 						<button
+							type="button"
 							onClick={handleNext}
 							className={styles.controlButtonSmall}
 							aria-label="Next track"
@@ -135,8 +142,10 @@ export const Controls = ({
 			<div className={styles.volume}>
 				<button
 					onClick={() => setMuteVolume((prev) => !prev)}
+					type="button"
 					className={styles.controlButtonSmall}
-					aria-label="Mute track"
+					aria-label={muteVolume ? 'Unmute' : 'Mute'}
+					aria-pressed={muteVolume}
 				>
 					{muteVolume || volume < 5 ? (
 						<TbVolumeOff />
@@ -151,7 +160,8 @@ export const Controls = ({
 					min={0}
 					max={100}
 					value={volume}
-					onChange={(e) => setVolume(e.target.value)}
+					onChange={(e) => setVolume(Number(e.target.value))}
+					aria-label="Volume"
 					className={styles.volumeSlider}
 				/>
 			</div>

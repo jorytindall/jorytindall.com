@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { Overlay } from './Overlay';
+import { Overlay, type OverlayProps } from './Overlay';
 import styles from './Header.module.css';
 import { Avatar } from 'components/avatar';
 import { NavTrigger } from './NavTrigger';
 
-export const Header = ({ links, personalStats }) => {
+export type HeaderProps = Pick<OverlayProps, 'links' | 'personalStats'>;
+
+export const Header = ({ links, personalStats }: HeaderProps) => {
 	const route = usePathname();
 	const [overlay, setOverlay] = useState(false);
 	const [scrolled, setScrolled] = useState(false);

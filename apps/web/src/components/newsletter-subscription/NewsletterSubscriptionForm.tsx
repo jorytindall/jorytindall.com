@@ -12,7 +12,7 @@ const NewsletterSubscriptionForm = () => {
 		handleSubmit,
 		formState: { isSubmitting, errors },
 		reset,
-	} = useForm();
+	} = useForm<{ email: string }>();
 
 	const onSubmit = async (formData: { email: string }) => {
 		try {
@@ -24,8 +24,12 @@ const NewsletterSubscriptionForm = () => {
 				icon: '💌',
 			});
 			reset();
-		} catch (e) {
-			throw new Error('Failed to subscribe to newsletter');
+		} catch {
+			toast.error('Something went wrong. Please try again.', {
+				duration: 5000,
+				position: 'top-center',
+				className: 'custom-toast',
+			});
 		}
 	};
 

@@ -115,7 +115,7 @@ export const StravaStats = ({ input }: StravaStatsProps) => {
 			{statGroup.map((config) => (
 				<StatCard
 					orientation="vertical"
-					style="primary"
+					variant="primary"
 					padding="medium"
 					gap="none"
 					key={config.key}

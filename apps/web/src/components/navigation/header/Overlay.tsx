@@ -5,7 +5,7 @@ import { NavItem } from './NavItem';
 import { PersonalStats } from 'components/personal-stats';
 import type { StatSource } from 'components/personal-stats';
 
-interface OverlayProps {
+export interface OverlayProps {
 	overlay?: boolean;
 	links: {
 		title: string;

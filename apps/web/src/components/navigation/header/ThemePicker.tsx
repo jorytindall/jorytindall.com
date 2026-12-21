@@ -26,9 +26,11 @@ const ThemePicker = () => {
 	return (
 		<div className={s.themePicker}>
 			<button
+				type="button"
+				aria-pressed={theme === 'light'}
 				onClick={() => setTheme('light')}
 				className={lightClasses}
-				aria-label="Toggle light theme"
+				aria-label="Use light theme"
 			>
 				<svg
 					className={s.themeIcon}
@@ -37,6 +39,7 @@ const ThemePicker = () => {
 					viewBox="0 0 24 24"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
 				>
 					<path
 						fillRule="evenodd"
@@ -53,8 +56,10 @@ const ThemePicker = () => {
 			</button>
 			<button
 				className={darkClasses}
+				type="button"
+				aria-pressed={theme === 'dark'}
 				onClick={() => setTheme('dark')}
-				aria-label="Toggle dark theme"
+				aria-label="Use dark theme"
 			>
 				<svg
 					className={s.themeIcon}
@@ -63,6 +68,7 @@ const ThemePicker = () => {
 					viewBox="0 0 24 24"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
 				>
 					<path
 						fillRule="evenodd"
@@ -74,8 +80,10 @@ const ThemePicker = () => {
 			</button>
 			<button
 				className={systemClasses}
+				type="button"
+				aria-pressed={theme === 'system'}
 				onClick={() => setTheme('system')}
-				aria-label="Toggle dark theme"
+				aria-label="Use system theme"
 			>
 				<svg
 					className={s.themeIcon}
@@ -84,6 +92,7 @@ const ThemePicker = () => {
 					viewBox="0 0 24 24"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
 				>
 					<path
 						fillRule="evenodd"

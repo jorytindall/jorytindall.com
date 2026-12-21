@@ -16,7 +16,13 @@ const item = {
 	},
 };
 
-const NavItem = ({ slug, text }) => {
+export interface NavItemProps {
+	/** The path, e.g. `/portfolio`. Active for that path and anything under it. */
+	slug: string;
+	text: string;
+}
+
+const NavItem = ({ slug, text }: NavItemProps) => {
 	const pathname = usePathname();
 	const isActive = slug === '/' ? pathname === '/' : pathname?.startsWith(slug);
 
