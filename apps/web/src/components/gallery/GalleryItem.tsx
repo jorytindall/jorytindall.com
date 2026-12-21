@@ -32,7 +32,7 @@ export const GalleryItem = ({ image, altText, caption }: GalleryItemProps) => {
 				/>
 			</div>
 			{caption && (
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					{caption}
 				</Paragraph>
 			)}

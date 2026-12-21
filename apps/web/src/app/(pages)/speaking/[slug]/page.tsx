@@ -65,7 +65,7 @@ export default async function Talk({ params }) {
 							{title}
 						</Headline>
 					)}
-					<Paragraph type="secondary" collapse>
+					<Paragraph variant="secondary" collapse>
 						Given at{' '}
 						<a href={conferenceLink} target="blank">
 							{conference}

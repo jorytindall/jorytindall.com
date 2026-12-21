@@ -40,17 +40,35 @@ export const HeadlineScale: Story = {
 	),
 };
 
+export const Colors: Story = {
+	render: () => (
+		<div>
+			<Headline tag="h3" color="primary">
+				Primary
+			</Headline>
+			<Headline tag="h3" color="secondary">
+				Secondary
+			</Headline>
+			<div style={{ background: 'var(--color-core-neutral-600)', padding: '0 1rem' }}>
+				<Headline tag="h3" color="light">
+					Light, for dark surfaces
+				</Headline>
+			</div>
+		</div>
+	),
+};
+
 export const Body: Story = {
 	render: () => (
 		<div style={{ maxWidth: '40rem' }}>
-			<Paragraph type="lead">
+			<Paragraph variant="lead">
 				Lead paragraph. Used for the opening line of a page or case study.
 			</Paragraph>
-			<Paragraph type="primary">
+			<Paragraph variant="primary">
 				Primary paragraph. The default body copy across the site, set in the body font stack
 				with the body type scale from the tokens package.
 			</Paragraph>
-			<Paragraph type="secondary">
+			<Paragraph variant="secondary">
 				Secondary paragraph, for supporting text and captions. Inline code looks like{' '}
 				<Code>pnpm tokens:build</Code>.
 			</Paragraph>

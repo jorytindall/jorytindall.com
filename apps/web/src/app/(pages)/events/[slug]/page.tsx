@@ -51,17 +51,7 @@ export default async function Event({ params }) {
 				<Paragraph color="secondary" collapse>
 					{formatEventSchedule(events)}
 					{location && (
-						<>
-							{' '}
-							at{' '}
-							{url ? (
-								<InlineLink href={url} type="external">
-									{location}
-								</InlineLink>
-							) : (
-								location
-							)}
-						</>
+						<> at {url ? <InlineLink href={url}>{location}</InlineLink> : location}</>
 					)}
 				</Paragraph>
 				{eventFormat === 'series' && performances?.length > 0 && (

@@ -42,7 +42,7 @@ export const CodeBlock = ({
 				codeBlock
 			/>
 			{description && (
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					{description}
 				</Paragraph>
 			)}

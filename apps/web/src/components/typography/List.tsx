@@ -1,21 +1,20 @@
 import styles from './List.module.css';
 
-interface ItemProps {
+export interface ItemProps {
 	children: React.ReactNode;
 }
 
-interface ListProps {
-	type: 'ol' | 'ul';
+export interface ListProps {
 	children: React.ReactNode;
+	/** `ul` for bullets, `ol` for numbers. */
+	type?: 'ul' | 'ol';
 }
 
 export const Item = ({ children }: ItemProps) => <li className={styles.item}>{children}</li>;
 
-export const List = ({ type, children }: ListProps) => {
-	switch (type) {
-		case 'ol':
-			return <ol className={styles.ordered}>{children}</ol>;
-		case 'ul':
-			return <ul className={styles.unordered}>{children}</ul>;
-	}
-};
+export const List = ({ type = 'ul', children }: ListProps) =>
+	type === 'ol' ? (
+		<ol className={styles.ordered}>{children}</ol>
+	) : (
+		<ul className={styles.unordered}>{children}</ul>
+	);

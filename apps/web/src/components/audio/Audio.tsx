@@ -16,10 +16,10 @@ export const Audio = ({ title, file, artist }: AudioProps) => {
 	return (
 		<div className={styles.wrapper}>
 			<div className={styles.content}>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					<strong>{title}</strong>
 				</Paragraph>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					By {artist}
 				</Paragraph>
 			</div>

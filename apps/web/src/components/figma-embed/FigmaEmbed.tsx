@@ -31,7 +31,7 @@ export const FigmaEmbed = ({ input }: FigmaEmbedProps) => {
 						</Headline>
 					)}
 					{description && (
-						<Paragraph type="secondary" collapse>
+						<Paragraph variant="secondary" collapse>
 							{description}
 						</Paragraph>
 					)}

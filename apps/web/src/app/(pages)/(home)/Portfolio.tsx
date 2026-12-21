@@ -10,7 +10,7 @@ const HomePortfolio = () => {
 				<Headline tag="h3" size="h4" color="primary" collapse>
 					Portfolio
 				</Headline>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					Recent work in design, engineering, and other creative projects.
 				</Paragraph>
 			</Container>

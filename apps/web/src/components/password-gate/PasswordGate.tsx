@@ -54,11 +54,11 @@ export const PasswordGate = ({ title }: PasswordGateProps) => {
 						Protected Content
 					</Headline>
 					{title && (
-						<Paragraph type="primary" color="primary">
+						<Paragraph variant="primary" color="primary">
 							{title}
 						</Paragraph>
 					)}
-					<Paragraph type="secondary" color="secondary">
+					<Paragraph variant="secondary" color="secondary">
 						This portfolio project is password protected. Please enter the access code
 						to continue.
 					</Paragraph>
@@ -78,7 +78,7 @@ export const PasswordGate = ({ title }: PasswordGateProps) => {
 					/>
 
 					{error && (
-						<Paragraph type="secondary" className={styles.error}>
+						<Paragraph variant="secondary" className={styles.error}>
 							{error}
 						</Paragraph>
 					)}

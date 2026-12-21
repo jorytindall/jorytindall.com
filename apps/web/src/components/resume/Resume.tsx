@@ -21,7 +21,7 @@ export const Resume = ({ resume }: ResumeProps) => {
 	return (
 		<div className={s.resume}>
 			{basics.summary && (
-				<Paragraph type="lead" collapse>
+				<Paragraph variant="lead" collapse>
 					{basics.summary}
 				</Paragraph>
 			)}
@@ -49,7 +49,7 @@ export const Resume = ({ resume }: ResumeProps) => {
 										</>
 									)}
 								</Headline>
-								<Paragraph type="secondary" collapse>
+								<Paragraph variant="secondary" collapse>
 									{[
 										formatRange(job.startDate, job.endDate),
 										job.location,
@@ -77,7 +77,7 @@ export const Resume = ({ resume }: ResumeProps) => {
 						<span id="resume-skills">Skills</span>
 					</Headline>
 					{skills.map((group) => (
-						<Paragraph key={group.name} type="primary" collapse>
+						<Paragraph key={group.name} variant="primary" collapse>
 							<strong>{group.name}:</strong> {(group.keywords ?? []).join(', ')}
 						</Paragraph>
 					))}
@@ -95,7 +95,7 @@ export const Resume = ({ resume }: ResumeProps) => {
 								<Headline tag="h3" size="h5" color="primary" collapse>
 									{edu.institution}
 								</Headline>
-								<Paragraph type="secondary" collapse>
+								<Paragraph variant="secondary" collapse>
 									{[
 										formatRange(edu.startDate, edu.endDate),
 										[edu.studyType, edu.area].filter(Boolean).join(', '),
@@ -111,12 +111,12 @@ export const Resume = ({ resume }: ResumeProps) => {
 			)}
 
 			{profiles.length > 0 && (
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					Also on{' '}
 					{profiles.map((profile, i) => (
 						<span key={profile.url}>
 							{i > 0 && ', '}
-							<InlineLink type="external" href={profile.url} variant="primary">
+							<InlineLink href={profile.url} variant="primary">
 								{profile.network ?? displayUrl(profile.url)}
 							</InlineLink>
 						</span>

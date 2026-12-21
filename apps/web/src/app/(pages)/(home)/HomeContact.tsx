@@ -10,7 +10,7 @@ const HomeContact = () => {
 				<Headline tag="h3" size="h4" color="secondary" collapse>
 					Get in touch
 				</Headline>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					Reach out to say hello 👋!
 				</Paragraph>
 			</Container>
