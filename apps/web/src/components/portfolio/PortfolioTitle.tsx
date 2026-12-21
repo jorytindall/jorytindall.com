@@ -6,29 +6,56 @@ import { Headline, Paragraph } from 'components/typography';
 import { Badge } from 'components/badge';
 import { Container } from 'components/layout';
 import { TextArrow } from 'components/button';
+import type { SanityImage } from 'types/sanity';
 import s from './PortfolioTitle.module.css';
 
-interface PortfolioTitleProps {
+export interface PortfolioTitleProps {
 	title: string;
-	overview: string;
+	overview?: string;
 	timeline?: string;
 	types?: string[];
-	externalLink: string;
+	externalLink?: string;
 	roles?: string[];
-	client: string;
+	client?: string;
 	tools?: string[];
 	parentProject?: {
 		title: string;
 		slug: string;
 	};
-	image?: {
-		alternativeText: string;
-		asset: {
-			_ref: string;
-			_type: string;
-		};
-	};
+	image?: SanityImage;
 }
+
+/** A labelled row of badges in the project info card. Renders nothing when empty. */
+const InfoGroup = ({ title, items }: { title: string; items?: string[] }) => {
+	if (!items || items.length === 0) {
+		return null;
+	}
+
+	return (
+		<Container
+			semanticElement="section"
+			isFlex
+			flexDirection="column"
+			gap="small"
+			density="collapse"
+		>
+			<Headline color="secondary" tag="h2" size="h5" collapse>
+				{title}
+			</Headline>
+			<Container
+				isFlex
+				flexDirection="row"
+				gap="small"
+				semanticElement="aside"
+				density="collapse"
+			>
+				{items.map((item) => (
+					<Badge key={item}>{item}</Badge>
+				))}
+			</Container>
+		</Container>
+	);
+};
 
 const PortfolioTitle = ({
 	title,
@@ -56,13 +83,15 @@ const PortfolioTitle = ({
 						&larr; Part of {parentProject.title}
 					</Link>
 				)}
-				<Badge variant="inverse">{client}</Badge>
+				{client && <Badge variant="inverse">{client}</Badge>}
 				<Headline tag="h1" size="h1" color="light" collapse>
 					{title}
 				</Headline>
-				<Paragraph color="light" collapse>
-					{overview}
-				</Paragraph>
+				{overview && (
+					<Paragraph color="light" collapse>
+						{overview}
+					</Paragraph>
+				)}
 				{externalLink && (
 					<TextArrow variant="inverse" href={externalLink}>
 						View project
@@ -71,106 +100,18 @@ const PortfolioTitle = ({
 			</BentoItem>
 			{hasProjectInfo && (
 				<BentoItem size="medium" padding="x-large" gap="x-large" background="tertiary">
-					{types && types.length > 0 && (
-						<Container
-							semanticElement="section"
-							isFlex
-							flexDirection="column"
-							gap="small"
-							density="collapse"
-						>
-							<Headline color="secondary" tag="h2" size="h5" collapse>
-								Project type
-							</Headline>
-							<Container
-								isFlex
-								flexDirection="row"
-								gap="small"
-								semanticElement="aside"
-								density="collapse"
-							>
-								{types.map((type) => (
-									<Badge key={type} variant="primary">
-										{type}
-									</Badge>
-								))}
-							</Container>
-						</Container>
-					)}
-					{roles && roles.length > 0 && (
-						<Container
-							semanticElement="section"
-							isFlex
-							flexDirection="column"
-							gap="small"
-							density="collapse"
-						>
-							<Headline color="secondary" tag="h2" size="h5" collapse>
-								Project role
-							</Headline>
-							<Container
-								isFlex
-								flexDirection="row"
-								gap="small"
-								semanticElement="aside"
-								density="collapse"
-							>
-								{roles.map((role) => (
-									<Badge key={role} variant="primary">
-										{role}
-									</Badge>
-								))}
-							</Container>
-						</Container>
-					)}
-					{tools && tools.length > 0 && (
-						<Container
-							semanticElement="section"
-							isFlex
-							flexDirection="column"
-							gap="small"
-							density="collapse"
-						>
-							<Headline color="secondary" tag="h2" size="h5" collapse>
-								Tools
-							</Headline>
-							<Container
-								isFlex
-								flexDirection="row"
-								gap="small"
-								semanticElement="aside"
-								density="collapse"
-							>
-								{tools.map((tool) => (
-									<Badge key={tool} variant="primary">
-										{tool}
-									</Badge>
-								))}
-							</Container>
-						</Container>
-					)}
-					{timeline && (
-						<Container
-							semanticElement="section"
-							isFlex
-							flexDirection="column"
-							gap="small"
-							density="collapse"
-						>
-							<Headline color="secondary" tag="h2" size="h5" collapse>
-								Project timeline
-							</Headline>
-							<Badge variant="primary">{timeline}</Badge>
-						</Container>
-					)}
+					<InfoGroup title="Project type" items={types} />
+					<InfoGroup title="Project role" items={roles} />
+					<InfoGroup title="Tools" items={tools} />
+					<InfoGroup title="Project timeline" items={timeline ? [timeline] : undefined} />
 				</BentoItem>
 			)}
-			{image && featuredImage && (
+			{featuredImage && (
 				<BentoItem size="full" padding="none" background="tertiary">
 					<div className={s['image-wrapper']}>
 						<Image
 							src={featuredImage}
-							alt={image.alternativeText}
+							alt={image?.alternativeText ?? ''}
 							sizes="(max-width: 768px) 100vw, 50vw"
 							priority
 							fill

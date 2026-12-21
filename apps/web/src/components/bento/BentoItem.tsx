@@ -4,140 +4,132 @@ import { Carousel } from 'components/carousel';
 import { getClasses } from 'utils/getClasses';
 import styles from './BentoItem.module.css';
 
-interface BentoItemImage {
+export interface BentoItemImage {
 	src: string;
 	alt: string;
 }
 
-interface BentoItemProps {
-	children: React.ReactNode;
-	background?: 'primary' | 'secondary' | 'tertiary' | 'light' | 'dark';
-	className?: string;
-	size: 'small' | 'medium' | 'large' | 'x-large' | 'full';
-	padding: 'none' | 'small' | 'medium' | 'large' | 'x-large';
-	gap?: 'none' | 'small' | 'medium' | 'large' | 'x-large';
+export type BentoBackground = 'primary' | 'secondary' | 'tertiary' | 'light' | 'dark';
+export type BentoSize = 'small' | 'medium' | 'large' | 'x-large' | 'full';
+export type BentoSpacing = 'none' | 'small' | 'medium' | 'large' | 'x-large';
+
+export interface BentoItemProps {
+	children?: React.ReactNode;
+	background?: BentoBackground;
+	/** Width on the BentoBox grid. */
+	size?: BentoSize;
+	padding?: BentoSpacing;
+	gap?: BentoSpacing;
+	/** Pushes the first and last children to the top and bottom. */
 	isJustified?: boolean;
-	isInteractive?: boolean;
-	href?: any;
-	image?: any;
+	/** Makes the whole card a link, with hover styles. */
+	href?: string;
+	/** One image. Ignored when `images` has any. */
+	image?: BentoItemImage;
+	/** Several images, shown in a carousel. */
 	images?: BentoItemImage[];
 	imagePosition?: 'top' | 'bottom';
-	altText?: string;
+	/** The `sizes` attribute for the image(s). */
 	imageSizes?: string;
+	className?: string;
 }
+
+const backgroundClass: Record<BentoBackground, string> = {
+	primary: styles.primary,
+	secondary: styles.secondary,
+	tertiary: styles.tertiary,
+	// The stylesheet calls it `white`; `light` previously mapped to nothing.
+	light: styles.white,
+	dark: styles.dark,
+};
+
+const sizeClass: Record<BentoSize, string> = {
+	small: styles.sizeSmall,
+	medium: styles.sizeMedium,
+	large: styles.sizeLarge,
+	'x-large': styles.sizeXLarge,
+	full: styles.sizeFull,
+};
+
+const paddingClass: Record<BentoSpacing, string> = {
+	none: styles.paddingNone,
+	small: styles.paddingSmall,
+	medium: styles.paddingMedium,
+	large: styles.paddingLarge,
+	'x-large': styles.paddingXLarge,
+};
+
+const gapClass: Record<BentoSpacing, string> = {
+	none: styles.gapNone,
+	small: styles.gapSmall,
+	medium: styles.gapMedium,
+	large: styles.gapLarge,
+	'x-large': styles.gapXLarge,
+};
 
 export const BentoItem = ({
 	children,
 	background,
-	className,
-	size,
-	padding,
+	size = 'medium',
+	padding = 'medium',
 	gap,
-	isJustified,
-	isInteractive = false,
+	isJustified = false,
 	href,
 	image,
 	images,
 	imagePosition = 'top',
 	imageSizes,
-	altText,
+	className,
 }: BentoItemProps) => {
-	const sizeMap: Record<string, string> = {
-		small: styles.sizeSmall,
-		medium: styles.sizeMedium,
-		large: styles.sizeLarge,
-		'x-large': styles.sizeXLarge,
-		full: styles.sizeFull,
-	};
-
-	const paddingMap: Record<string, string> = {
-		none: styles.paddingNone,
-		small: styles.paddingSmall,
-		medium: styles.paddingMedium,
-		large: styles.paddingLarge,
-		'x-large': styles.paddingXLarge,
-	};
-
-	const gapMap: Record<string, string> = {
-		none: styles.gapNone,
-		small: styles.gapSmall,
-		medium: styles.gapMedium,
-		large: styles.gapLarge,
-		'x-large': styles.gapXLarge,
-	};
-
 	const outerClasses = getClasses([
 		styles.outer,
-		// @ts-ignore
-		styles[background],
-		sizeMap[size],
-		isInteractive ? styles.isInteractive : null,
+		background && backgroundClass[background],
+		sizeClass[size],
+		href && styles.isInteractive,
 		className,
 	]);
 
 	const innerClasses = getClasses([
 		styles.inner,
-		paddingMap[padding],
-		gap ? gapMap[gap] : null,
-		isJustified ? styles.isJustified : null,
+		paddingClass[padding],
+		gap && gapClass[gap],
+		isJustified && styles.isJustified,
 	]);
 
-	const renderImage = () => {
-		return (
-			<Image
-				src={image}
-				// @ts-ignore
-				alt={altText}
-				fill
-				sizes={imageSizes}
-			/>
+	let media: React.ReactNode = null;
+	if (images && images.length > 0) {
+		media = (
+			<div className={styles.imageWrapper}>
+				<Carousel>
+					{images.map((img, index) => (
+						<Image key={index} src={img.src} alt={img.alt} fill sizes={imageSizes} />
+					))}
+				</Carousel>
+			</div>
 		);
-	};
-
-	const renderMedia = () => {
-		if (images && images.length > 0) {
-			return (
-				<div className={styles.imageWrapper}>
-					<Carousel>
-						{images.map((img, index) => (
-							<Image
-								key={index}
-								src={img.src}
-								alt={img.alt}
-								fill
-								sizes={imageSizes}
-							/>
-						))}
-					</Carousel>
-				</div>
-			);
-		}
-
-		if (image) {
-			return <div className={styles.imageWrapper}>{renderImage()}</div>;
-		}
-
-		return null;
-	};
-
-	const mediaTop = imagePosition === 'top' ? renderMedia() : null;
-	const mediaBottom = imagePosition === 'bottom' ? renderMedia() : null;
-
-	if (isInteractive === false) {
-		return (
-			<article className={outerClasses}>
-				{mediaTop}
-				<div className={innerClasses}>{children}</div>
-				{mediaBottom}
-			</article>
+	} else if (image) {
+		media = (
+			<div className={styles.imageWrapper}>
+				<Image src={image.src} alt={image.alt} fill sizes={imageSizes} />
+			</div>
 		);
-	} else {
+	}
+
+	const content = (
+		<>
+			{imagePosition === 'top' && media}
+			<div className={innerClasses}>{children}</div>
+			{imagePosition === 'bottom' && media}
+		</>
+	);
+
+	if (href) {
 		return (
 			<Link href={href} className={outerClasses}>
-				{mediaTop}
-				<div className={innerClasses}>{children}</div>
-				{mediaBottom}
+				{content}
 			</Link>
 		);
 	}
+
+	return <article className={outerClasses}>{content}</article>;
 };

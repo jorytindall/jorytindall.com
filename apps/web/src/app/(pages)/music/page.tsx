@@ -32,12 +32,14 @@ export default async function MusicPage() {
 				size="medium"
 				padding="large"
 				gap="none"
-				isInteractive={true}
-				href={link}
-				image={image}
+				href={`/${link}`}
+				image={
+					image
+						? { src: image, alt: musicProject.image?.alternativeText ?? '' }
+						: undefined
+				}
 				imagePosition="top"
 				imageSizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-				altText={musicProject.image.alternativeText}
 			>
 				<Headline tag="h2" size="h4" color="secondary" collapse>
 					{musicProject.title}
