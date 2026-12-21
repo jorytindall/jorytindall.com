@@ -1,7 +1,7 @@
 'use client';
 
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import classnames from 'classnames';
+import { getClasses } from 'utils/getClasses';
 import s from './Tabs.module.css';
 
 import { TabsProps } from './types';
@@ -16,7 +16,7 @@ const Tabs = ({
 	activationMode = 'automatic',
 	className,
 }: TabsProps) => {
-	const classes = classnames([s[`tabs--root`], className]);
+	const classes = getClasses([s['tabs--root'], className]);
 
 	return (
 		<TabsPrimitive.Root
