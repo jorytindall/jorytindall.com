@@ -10,7 +10,7 @@ const HomeMusic = () => {
 				<Headline tag="h3" size="h4" color="primary" collapse>
 					Music
 				</Headline>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					Music projects, original compositions, current working ensembles.
 				</Paragraph>
 			</Container>

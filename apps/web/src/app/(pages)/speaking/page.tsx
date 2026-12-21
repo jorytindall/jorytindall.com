@@ -24,10 +24,10 @@ export default async function TalksPage() {
 	const renderTalks = talks.map((talk) => {
 		return (
 			<ListItem key={talk._id} title={talk.title} link={linkResolver('speaking', talk.slug)}>
-				<Paragraph type="primary" collapse>
+				<Paragraph variant="primary" collapse>
 					{talk.description}
 				</Paragraph>
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					Given at <strong>{talk.conference}</strong> on{' '}
 					<strong>{formatLongDate(talk.date)}</strong>
 				</Paragraph>

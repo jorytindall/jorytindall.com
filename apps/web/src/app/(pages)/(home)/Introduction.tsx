@@ -18,21 +18,17 @@ const HomeIntroduction = () => {
 				<Paragraph color="secondary" collapse>
 					I&apos;m currently helping to empower a broad range of designers, engineers, and
 					creative thinkers on the Design System team at{' '}
-					<InlineLink
-						type="external"
-						target="_blank"
-						href="https://helios.hashicorp.design"
-					>
+					<InlineLink target="_blank" href="https://helios.hashicorp.design">
 						HashiCorp (an IBM company),
 					</InlineLink>{' '}
 					previously at the{' '}
-					<InlineLink type="external" target="_blank" href="https://t-mobile.com">
+					<InlineLink target="_blank" href="https://t-mobile.com">
 						T-Mobile Design System team.
 					</InlineLink>
 				</Paragraph>
 				<Paragraph color="secondary" collapse>
 					You can also find me leading the charge to democratize music education at{' '}
-					<InlineLink type="external" target="_blank" href="https://downbeatacademy.com">
+					<InlineLink target="_blank" href="https://downbeatacademy.com">
 						Downbeat Academy
 					</InlineLink>
 					, collaborating in the Seattle music scene, and teaching teaching music to the

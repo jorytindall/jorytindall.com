@@ -32,7 +32,7 @@ export const Components = {
 		h4: ({ children }: BlockProps) => <Headline tag="h4">{children}</Headline>,
 		h5: ({ children }: BlockProps) => <Headline tag="h5">{children}</Headline>,
 		h6: ({ children }: BlockProps) => <Headline tag="h6">{children}</Headline>,
-		normal: ({ children }: BlockProps) => <Paragraph type="secondary">{children}</Paragraph>,
+		normal: ({ children }: BlockProps) => <Paragraph variant="secondary">{children}</Paragraph>,
 		blockquote: ({ children }: BlockProps) => <Blockquote text={children} />,
 	},
 	list: {

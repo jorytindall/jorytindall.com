@@ -34,7 +34,7 @@ export const Impact = ({ input }: ImpactProps) => {
 							{item.value && <dt className={styles.value}>{item.value}</dt>}
 							{item.description && (
 								<dd>
-									<Paragraph type="secondary" collapse>
+									<Paragraph variant="secondary" collapse>
 										{item.description}
 									</Paragraph>
 								</dd>

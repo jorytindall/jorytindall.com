@@ -29,7 +29,7 @@ export default async function Blog() {
 	const posts = blogPosts.map((post) => {
 		return (
 			<ListItem title={post.title} link={linkResolver('post', post.slug)} key={post._id}>
-				<Paragraph type="primary" color="secondary" collapse>
+				<Paragraph variant="primary" color="secondary" collapse>
 					{post.excerpt}
 				</Paragraph>
 			</ListItem>

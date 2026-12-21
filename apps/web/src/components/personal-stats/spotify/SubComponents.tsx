@@ -22,7 +22,7 @@ export const RenderArtist = (artist: DisplayArtist) => (
 				className={s.image}
 			/>
 		)}
-		<Paragraph type="secondary" color="primary" collapse>
+		<Paragraph variant="secondary" color="primary" collapse>
 			{artist.name}
 		</Paragraph>
 	</StatCard>
@@ -40,10 +40,10 @@ export const RenderTrack = (track: DisplayTrack, index: number) => (
 			/>
 		)}
 		<div className={s.info}>
-			<Paragraph type="secondary" color="primary" collapse>
+			<Paragraph variant="secondary" color="primary" collapse>
 				{track.name}
 			</Paragraph>
-			<Paragraph type="secondary" color="secondary" collapse>
+			<Paragraph variant="secondary" color="secondary" collapse>
 				{track.artistName}
 			</Paragraph>
 		</div>

@@ -39,7 +39,7 @@ export const FeatureItem = ({ image, title, description }: FeatureItemProps) => 
 					</Headline>
 				)}
 				{description && (
-					<Paragraph type="primary" collapse>
+					<Paragraph variant="primary" collapse>
 						{description}
 					</Paragraph>
 				)}

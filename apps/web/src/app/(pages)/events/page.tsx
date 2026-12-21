@@ -36,11 +36,11 @@ export default async function Events() {
 
 				return (
 					<ListItem title={title} link={eventLink} key={_id}>
-						<Paragraph type="primary" color="secondary" collapse>
+						<Paragraph variant="primary" color="secondary" collapse>
 							<strong>Location: </strong>
 							{location}
 						</Paragraph>
-						<Paragraph type="primary" color="secondary" collapse>
+						<Paragraph variant="primary" color="secondary" collapse>
 							<strong>Date: </strong>
 							{eventDate}
 						</Paragraph>
