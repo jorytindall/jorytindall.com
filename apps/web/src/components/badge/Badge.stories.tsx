@@ -10,6 +10,7 @@ const meta = {
 			control: 'inline-radio',
 			options: ['primary', 'secondary', 'tertiary', 'inverse'],
 		},
+		appearance: { control: 'inline-radio', options: [undefined, 'outlined', 'filled'] },
 	},
 } satisfies Meta<typeof Badge>;
 
@@ -28,6 +29,25 @@ export const AllVariants: Story = {
 			<Badge variant="secondary">Secondary</Badge>
 			<Badge variant="tertiary">Tertiary</Badge>
 			<Badge variant="inverse">Inverse</Badge>
+		</div>
+	),
+};
+
+export const Filled: Story = {
+	render: () => (
+		<div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+			<Badge variant="primary" appearance="filled">
+				Primary
+			</Badge>
+			<Badge variant="secondary" appearance="filled">
+				Secondary
+			</Badge>
+			<Badge variant="tertiary" appearance="filled">
+				Tertiary
+			</Badge>
+			<Badge variant="inverse" appearance="filled">
+				Inverse
+			</Badge>
 		</div>
 	),
 };

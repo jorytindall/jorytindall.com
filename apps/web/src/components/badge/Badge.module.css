@@ -42,3 +42,32 @@
 	border-color: transparent;
 	background: var(--color-core-neutral-100);
 }
+
+/*
+ * Appearance. `outlined` is each variant's look above, apart from inverse, whose
+ * default is filled. These rules swap to the other appearance.
+ */
+.outlined {
+	border-style: solid;
+}
+
+.primary.filled {
+	color: var(--color-core-neutral-100);
+	background: var(--color-core-primary-300);
+}
+
+.secondary.filled {
+	color: var(--color-core-neutral-100);
+	background: var(--color-core-neutral-600);
+}
+
+.tertiary.filled {
+	color: var(--color-core-neutral-100);
+	background: var(--color-core-tertiary-500);
+}
+
+.inverse.outlined {
+	color: var(--color-core-neutral-100);
+	border-color: var(--color-core-neutral-100);
+	background: transparent;
+}
