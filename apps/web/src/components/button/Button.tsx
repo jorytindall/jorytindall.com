@@ -5,9 +5,15 @@ import { getClasses } from 'utils/getClasses';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'inverse';
 export type ButtonSize = 'small' | 'default' | 'large';
+export type ButtonIconPosition = 'leading' | 'trailing' | 'only';
 
 export interface ButtonProps {
+	/** The label. With `iconPosition="only"` it is still required, and read by screen readers only. */
 	children: React.ReactNode;
+	/** An icon element, e.g. `<Icon name="spotify" />`. Sized to the text. */
+	icon?: React.ReactNode;
+	/** Where the icon sits. Ignored without `icon`. */
+	iconPosition?: ButtonIconPosition;
 	/** Renders an anchor instead of a button. */
 	href?: string;
 	variant?: ButtonVariant;
@@ -28,6 +34,8 @@ export interface ButtonProps {
 
 export const Button = ({
 	children,
+	icon,
+	iconPosition = 'leading',
 	href,
 	variant = 'primary',
 	size = 'default',
@@ -40,17 +48,38 @@ export const Button = ({
 	className,
 	onClick,
 }: ButtonProps) => {
+	const hasIcon = Boolean(icon);
+	const isIconOnly = hasIcon && iconPosition === 'only';
+
 	const classes = getClasses([
 		styles[variant],
 		styles[size],
+		hasIcon && styles.withIcon,
+		isIconOnly && styles.iconOnly,
 		isFullWidth && styles.fullWidth,
 		className,
 	]);
 
+	const iconNode = hasIcon ? (
+		<span className={styles.icon} aria-hidden="true">
+			{icon}
+		</span>
+	) : null;
+
+	const content = hasIcon ? (
+		<>
+			{iconPosition !== 'trailing' && iconNode}
+			{isIconOnly ? <span className={styles.visuallyHidden}>{children}</span> : children}
+			{iconPosition === 'trailing' && iconNode}
+		</>
+	) : (
+		children
+	);
+
 	if (!href) {
 		return (
 			<button type={type} className={classes} disabled={disabled} onClick={onClick}>
-				{children}
+				{content}
 			</button>
 		);
 	}
@@ -66,7 +95,7 @@ export const Button = ({
 			rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
 			onClick={onClick}
 		>
-			{children}
+			{content}
 		</a>
 	);
 };
