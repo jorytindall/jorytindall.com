@@ -1,36 +1,48 @@
 import styles from './Body.module.css';
 import { getClasses } from 'utils/getClasses';
+import type { TextColor } from './Headline';
 
-interface ParagraphProps {
+export type ParagraphVariant = 'lead' | 'primary' | 'secondary';
+
+export interface ParagraphProps {
 	children: React.ReactNode;
-	type?: 'primary' | 'secondary' | 'lead';
-	color?: 'primary' | 'secondary' | 'light';
+	/** The step on the body type scale: `lead` is largest, `secondary` smallest. */
+	variant?: ParagraphVariant;
+	/** `light` is for dark surfaces. */
+	color?: TextColor;
+	/** Removes the default margin and padding. */
 	collapse?: boolean;
 	className?: string;
 }
 
-interface CodeProps {
-	children: React.ReactNode;
-}
+const colorClass: Record<TextColor, string> = {
+	primary: styles.colorPrimary,
+	secondary: styles.colorSecondary,
+	light: styles.colorLight,
+};
 
 export const Paragraph = ({
 	children,
-	type = 'primary',
+	variant = 'primary',
 	color = 'secondary',
-	collapse,
+	collapse = false,
 	className,
 }: ParagraphProps) => {
 	const classes = getClasses([
-		styles[type],
-		// @ts-ignore
-		styles[color ? color : null],
-		collapse ? styles.collapse : null,
+		styles[variant],
+		colorClass[color],
+		collapse && styles.collapse,
 		className,
 	]);
 
 	return <p className={classes}>{children}</p>;
 };
 
+export interface CodeProps {
+	children: React.ReactNode;
+}
+
+/** Inline code. */
 export const Code = ({ children }: CodeProps) => {
 	return <code className={styles.code}>{children}</code>;
 };

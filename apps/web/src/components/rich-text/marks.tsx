@@ -15,7 +15,7 @@ export const linkMarks = {
 	// `{ href }` — an absolute URL. Opens in the same tab, like every rich-text link.
 	link: ({ value, children }: MarkProps) =>
 		value?.href ? (
-			<InlineLink type="external" href={value.href} target="_self">
+			<InlineLink href={value.href} target="_self">
 				{children}
 			</InlineLink>
 		) : (
@@ -26,7 +26,7 @@ export const linkMarks = {
 	internalLink: ({ value, children }: MarkProps) => {
 		const href = internalHref(value?.target);
 		return href ? (
-			<InlineLink type="internal" href={href}>
+			<InlineLink isInternal href={href}>
 				{children}
 			</InlineLink>
 		) : (
@@ -36,7 +36,7 @@ export const linkMarks = {
 	// `{ path }` — a site path with no Sanity document, e.g. /resume.
 	customInternalLink: ({ value, children }: MarkProps) =>
 		value?.path ? (
-			<InlineLink type="internal" href={value.path}>
+			<InlineLink isInternal href={value.path}>
 				{children}
 			</InlineLink>
 		) : (

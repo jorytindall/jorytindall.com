@@ -1,41 +1,46 @@
 import styles from './Headline.module.css';
 import { getClasses } from 'utils/getClasses';
 
-interface HeadlineProps {
+export type HeadlineTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
+export type HeadlineSize = 'mega' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+export type TextColor = 'primary' | 'secondary' | 'light';
+
+export interface HeadlineProps {
 	children: React.ReactNode;
-	size?: 'mega' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+	/** The element rendered. Pick it for the document outline, not the look. */
+	tag?: HeadlineTag;
+	/** The visual size. Defaults to the size matching `tag` (`h1` for `p`). */
+	size?: HeadlineSize;
+	/** `light` is for dark surfaces. */
+	color?: TextColor;
+	/** Removes the default margin and padding. */
 	collapse?: boolean;
-	tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
-	color?: 'primary' | 'secondary' | 'light';
 	className?: string;
 }
 
-export const Headline = ({ children, size, collapse, tag, color, className }: HeadlineProps) => {
+const colorClass: Record<TextColor, string> = {
+	primary: styles.colorPrimary,
+	secondary: styles.colorSecondary,
+	light: styles.colorLight,
+};
+
+export const Headline = ({
+	children,
+	tag = 'h1',
+	size,
+	color,
+	collapse = false,
+	className,
+}: HeadlineProps) => {
+	const Tag = tag;
+	const resolvedSize: HeadlineSize = size ?? (tag === 'p' ? 'h1' : tag);
+
 	const classes = getClasses([
-		// @ts-ignore
-		styles[size ? size : tag],
-		// @ts-ignore
-		styles[color ? color : null],
-		collapse ? styles.collapse : null,
+		styles[resolvedSize],
+		color && colorClass[color],
+		collapse && styles.collapse,
 		className,
 	]);
 
-	switch (tag) {
-		case 'h1':
-			return <h1 className={classes}>{children}</h1>;
-		case 'h2':
-			return <h2 className={classes}>{children}</h2>;
-		case 'h3':
-			return <h3 className={classes}>{children}</h3>;
-		case 'h4':
-			return <h4 className={classes}>{children}</h4>;
-		case 'h5':
-			return <h5 className={classes}>{children}</h5>;
-		case 'h6':
-			return <h6 className={classes}>{children}</h6>;
-		case 'p':
-			return <p className={classes}>{children}</p>;
-		default:
-			return <h1 className={classes}>{children}</h1>;
-	}
+	return <Tag className={classes}>{children}</Tag>;
 };

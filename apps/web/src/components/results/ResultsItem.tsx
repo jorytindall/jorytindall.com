@@ -37,7 +37,7 @@ export const ResultsItem = ({
 				</Headline>
 			)}
 			{description && (
-				<Paragraph type="secondary" collapse>
+				<Paragraph variant="secondary" collapse>
 					{description}
 				</Paragraph>
 			)}

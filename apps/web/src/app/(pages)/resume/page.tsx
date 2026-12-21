@@ -51,25 +51,17 @@ export default async function ResumePage() {
 					</Button>
 				</ButtonGroup>
 				{others.length > 0 && (
-					<Paragraph type="secondary" collapse>
+					<Paragraph variant="secondary" collapse>
 						Also available as:{' '}
 						{others.map((variant, i) => (
 							<span key={variant.slug}>
 								{i > 0 && ', '}
 								{variant.title} (
-								<InlineLink
-									type="external"
-									href={`/resume/${variant.slug}.pdf`}
-									target="_self"
-								>
+								<InlineLink href={`/resume/${variant.slug}.pdf`} target="_self">
 									PDF
 								</InlineLink>
 								{' · '}
-								<InlineLink
-									type="external"
-									href={`/resume/${variant.slug}.json`}
-									target="_self"
-								>
+								<InlineLink href={`/resume/${variant.slug}.json`} target="_self">
 									JSON
 								</InlineLink>
 								)

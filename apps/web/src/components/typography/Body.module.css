@@ -1,4 +1,9 @@
-/* Paragraph variants with base styles */
+/*
+ * Paragraph variants with base styles. Colour classes are prefixed: CSS Modules
+ * merges same-named rules, so an unprefixed `.primary` colour rule used to make
+ * every "primary" paragraph blue and every paragraph with the default colour
+ * render at the secondary size.
+ */
 .primary {
 	font-family: var(--typography-font-family-body);
 	color: var(--color-core-neutral-600);
@@ -38,15 +43,15 @@
 }
 
 /* Color variants */
-.primary {
+.colorPrimary {
 	color: var(--color-core-primary-300);
 }
-.secondary {
+.colorSecondary {
 	color: var(--color-core-neutral-600);
 }
-.light {
+.colorLight {
 	color: var(--color-core-neutral-100);
 }
-.dark {
+.colorDark {
 	color: var(--color-core-neutral-600);
 }

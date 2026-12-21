@@ -17,7 +17,7 @@ export const Banner = ({ content, title, link }: BannerProps) => {
 				href={linkResolver(link.internalLink._type, link.internalLink.slug)}
 				className={styles.banner}
 			>
-				<Paragraph type="secondary" color="primary" collapse>
+				<Paragraph variant="secondary" color="primary" collapse>
 					<strong>{title}</strong>
 				</Paragraph>
 				<RichText value={content} />
@@ -26,7 +26,7 @@ export const Banner = ({ content, title, link }: BannerProps) => {
 	} else if (link.type === 'customInternal') {
 		return (
 			<Link href={link.customLink} className={styles.banner}>
-				<Paragraph type="secondary" color="primary" collapse>
+				<Paragraph variant="secondary" color="primary" collapse>
 					<strong>{title}</strong>
 				</Paragraph>
 				<RichText value={content} />
@@ -35,7 +35,7 @@ export const Banner = ({ content, title, link }: BannerProps) => {
 	} else if (link.type === 'external') {
 		return (
 			<a href={link.externalLink} target={link.target} className={styles.banner}>
-				<Paragraph type="secondary" color="primary" collapse>
+				<Paragraph variant="secondary" color="primary" collapse>
 					<strong>{title}</strong>
 				</Paragraph>
 				<RichText value={content} />
