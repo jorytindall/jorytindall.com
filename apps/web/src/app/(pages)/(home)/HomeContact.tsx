@@ -14,7 +14,7 @@ const HomeContact = () => {
 					Reach out to say hello 👋!
 				</Paragraph>
 			</Container>
-			<TextArrow href="/contact" style="neutral">
+			<TextArrow href="/contact" variant="neutral">
 				Contact me
 			</TextArrow>
 		</BentoItem>

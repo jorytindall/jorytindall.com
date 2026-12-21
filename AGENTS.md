@@ -85,7 +85,8 @@ pnpm test          # Vitest unit tests — apps/web only
 Do not assume a green `verify` means everything is checked:
 
 - **Unit tests exist only in `apps/web`.** Vitest, under `src/**/*.test.{ts,tsx}` — the
-  résumé mapper, PDF, routes and page. `verify` runs them; they need no secrets. No other
+  résumé mapper, PDF, routes and page, plus component tests (jsdom + Testing Library) under
+  `src/components/`. `verify` runs them; they need no secrets. No other
   workspace has unit tests.
 - **The only other tests are two Playwright e2e specs** in `apps/web/src/tests/e2e/` — 48 cases
   across chromium, firefox and webkit, all green. They start a dev server and need real

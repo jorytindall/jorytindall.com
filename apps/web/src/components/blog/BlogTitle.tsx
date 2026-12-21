@@ -18,7 +18,11 @@ interface BlogTitleProps {
 
 export const BlogTitle = ({ featuredImage, title, categories }: BlogTitleProps) => {
 	const mapCategories = categories.map((category) => {
-		return <Badge type="primary" text={category.name} key={category.name} />;
+		return (
+			<Badge variant="primary" key={category.name}>
+				{category.name}
+			</Badge>
+		);
 	});
 
 	return (

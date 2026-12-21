@@ -39,7 +39,7 @@ const HomeIntroduction = () => {
 					next generation of shredders.
 				</Paragraph>
 			</Container>
-			<TextArrow href="/about" style="primary">
+			<TextArrow href="/about" variant="primary">
 				More about me
 			</TextArrow>
 		</BentoItem>

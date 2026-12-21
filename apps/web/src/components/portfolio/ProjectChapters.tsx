@@ -71,7 +71,7 @@ export const ProjectChapters = ({
 							{chapter.title}
 						</Headline>
 						{chapter.overview && <Paragraph collapse>{chapter.overview}</Paragraph>}
-						{chapter.client && <Badge text={chapter.client} type="inverse" />}
+						{chapter.client && <Badge variant="inverse">{chapter.client}</Badge>}
 					</BentoItem>
 				);
 			})}

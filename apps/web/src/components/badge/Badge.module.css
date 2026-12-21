@@ -13,7 +13,7 @@
 	border-style: solid;
 }
 
-/* Type */
+/* Variants */
 
 .primary {
 	composes: badgeBase;

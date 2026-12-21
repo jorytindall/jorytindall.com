@@ -56,7 +56,7 @@ const PortfolioTitle = ({
 						&larr; Part of {parentProject.title}
 					</Link>
 				)}
-				<Badge text={client} type="inverse" />
+				<Badge variant="inverse">{client}</Badge>
 				<Headline tag="h1" size="h1" color="light" collapse>
 					{title}
 				</Headline>
@@ -64,7 +64,7 @@ const PortfolioTitle = ({
 					{overview}
 				</Paragraph>
 				{externalLink && (
-					<TextArrow style="dark" href={externalLink}>
+					<TextArrow variant="inverse" href={externalLink}>
 						View project
 					</TextArrow>
 				)}
@@ -90,7 +90,9 @@ const PortfolioTitle = ({
 								density="collapse"
 							>
 								{types.map((type) => (
-									<Badge key={type} text={type} type="primary" />
+									<Badge key={type} variant="primary">
+										{type}
+									</Badge>
 								))}
 							</Container>
 						</Container>
@@ -114,7 +116,9 @@ const PortfolioTitle = ({
 								density="collapse"
 							>
 								{roles.map((role) => (
-									<Badge key={role} text={role} type="primary" />
+									<Badge key={role} variant="primary">
+										{role}
+									</Badge>
 								))}
 							</Container>
 						</Container>
@@ -138,7 +142,9 @@ const PortfolioTitle = ({
 								density="collapse"
 							>
 								{tools.map((tool) => (
-									<Badge key={tool} text={tool} type="primary" />
+									<Badge key={tool} variant="primary">
+										{tool}
+									</Badge>
 								))}
 							</Container>
 						</Container>
@@ -154,7 +160,7 @@ const PortfolioTitle = ({
 							<Headline color="secondary" tag="h2" size="h5" collapse>
 								Project timeline
 							</Headline>
-							<Badge text={timeline} type="primary" />
+							<Badge variant="primary">{timeline}</Badge>
 						</Container>
 					)}
 				</BentoItem>
