@@ -1,0 +1,44 @@
+{
+	"1479:968": {
+		"name": "TextArrow",
+		"properties": {
+			"variant": {
+				"type": "VARIANT",
+				"variantOptions": ["primary", "neutral", "inverse"]
+			}
+		}
+	},
+	"1491:758": {
+		"name": "Badge",
+		"properties": {
+			"variant": {
+				"type": "VARIANT",
+				"variantOptions": ["primary", "secondary", "tertiary", "inverse"]
+			},
+			"appearance": {
+				"type": "VARIANT",
+				"variantOptions": ["filled", "outlined"]
+			}
+		}
+	},
+	"1492:762": {
+		"name": "Button",
+		"properties": {
+			"icon": {
+				"type": "INSTANCE_SWAP"
+			},
+			"size": {
+				"type": "VARIANT",
+				"variantOptions": ["small", "default", "large"]
+			},
+			"variant": {
+				"type": "VARIANT",
+				"variantOptions": ["primary", "inverse", "secondary"]
+			},
+			"iconPosition": {
+				"type": "VARIANT",
+				"variantOptions": ["none", "leading", "trailing", "only"]
+			}
+		}
+	}
+}

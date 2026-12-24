@@ -43,19 +43,39 @@ src/
 
 Figma components in the [Jory Tindall file](https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall)
 match the code: the same component names, property names and variant values. A component
-that has a Figma counterpart gets a parserless template, `<Name>.figma.ts`, next to it:
-`import figma from 'figma'`, a default export built with the `figma.code` tagged template,
-and `// url=`, `// source=` and `// component=` header lines. Never write `.figma.tsx` or
-use `figma.connect()`. `figma.config.json` holds the include glob and the `React` label.
+that has a Figma counterpart gets a parserless template, `<Name>.figma.ts`, next to it.
+Never write `.figma.tsx` or use `figma.connect()`. `figma.config.json` holds the include
+glob and the `React` label.
+
+The templates are generated, not written by hand. `scripts/figma/generate.ts` reads each
+component's `<Name>Props` with the TypeScript compiler and the Figma component properties
+stored in `scripts/figma/properties.json`, and maps every prop whose name exists on both
+sides. Code-only props (handlers, `className`, `href`, form plumbing) drop out because
+Figma has no property for them. Variant values must match in both directions, a prop is
+left out of the snippet when it equals the component's default, and a `ReactNode` prop maps
+to a Figma instance swap. Anything that can't be read from the code goes in
+`scripts/figma/components.ts`: the Figma node, the text layer used for `children`, Figma
+options with no code value (Button's `iconPosition: none`), defaults that depend on another
+prop (Badge's `appearance`) and props that only apply while another prop is set.
 
 ```bash
+pnpm --filter web figma:sync      # refresh properties.json from Figma (token from Infisical)
+pnpm --filter web figma:generate  # rewrite every .figma.ts from props + properties.json
 pnpm --filter web figma:parse     # checks every template, no token needed
-FIGMA_ACCESS_TOKEN=... pnpm --filter web figma:publish
+pnpm --filter web figma:publish   # manual publish; FIGMA_ACCESS_TOKEN comes from Infisical
 ```
 
-Publishing needs a personal access token with the Code Connect write scope, and only
-works for components published from the file's team library (Organization plan).
-When a component's props change, update its template in the same PR.
+A unit test (`scripts/figma/generate.test.ts`) regenerates every template in memory and
+fails when a file is stale or when code and Figma disagree (a variant value on one side
+only, a Figma property with no prop). After changing a mapped component's props, run
+`figma:generate`; after changing the Figma component, run `figma:sync` and then
+`figma:generate`. To map a new component, add it to `components.ts`, then sync and generate.
+
+Publishing is automatic: `.github/workflows/figma-code-connect.yml` runs on every push to
+`main` that touches a `.figma.ts` file or `figma.config.json` (and on demand). It reads
+`FIGMA_ACCESS_TOKEN` from the repo's Actions secrets, which Infisical syncs. The token
+needs the Code Connect write and File content read scopes, and mappings only attach to
+components published from the file's team library (Organization plan).
 
 ## Storybook
 
