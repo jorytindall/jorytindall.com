@@ -9,6 +9,7 @@ on:
         paths:
             - 'apps/web/src/components/**/*.figma.ts'
             - 'apps/web/figma.config.json'
+            - '.github/workflows/figma-code-connect.yml'
     workflow_dispatch: {}
 
 # Two publishes racing would leave Figma with whichever finished last.
@@ -40,6 +41,8 @@ jobs:
             # It needs the Code Connect write and File content read scopes.
             - name: Publish templates
               working-directory: apps/web
-              run: pnpm exec figma connect publish --skip-update-check
+              # --force replaces mappings made in Figma's UI: the generated templates are
+              # the source of truth, and without it the CLI skips those components.
+              run: pnpm exec figma connect publish --skip-update-check --force
               env:
                   FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
