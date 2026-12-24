@@ -17,6 +17,11 @@ const variant = instance.getEnum('variant', {
 	inverse: 'inverse',
 	secondary: 'secondary',
 });
+const size = instance.getEnum('size', {
+	small: 'small',
+	default: 'default',
+	large: 'large',
+});
 const childrenText = instance.findText('Call to action');
 const children = childrenText.type === 'TEXT' ? childrenText.textContent : 'Label';
 let icon;
@@ -28,7 +33,7 @@ if (iconPosition && ['leading', 'trailing', 'only'].includes(iconPosition)) {
 }
 
 export default {
-	example: figma.code`<Button${icon ? figma.code` icon={${icon}}` : ''}${iconPosition && iconPosition !== 'leading' ? figma.code` iconPosition="${iconPosition}"` : ''}${variant && variant !== 'primary' ? figma.code` variant="${variant}"` : ''}>${children}</Button>`,
+	example: figma.code`<Button${icon ? figma.code` icon={${icon}}` : ''}${iconPosition && iconPosition !== 'leading' ? figma.code` iconPosition="${iconPosition}"` : ''}${variant && variant !== 'primary' ? figma.code` variant="${variant}"` : ''}${size && size !== 'default' ? figma.code` size="${size}"` : ''}>${children}</Button>`,
 	imports: ["import { Button } from 'components/button';"],
 	id: 'button',
 	metadata: { nestable: true },
