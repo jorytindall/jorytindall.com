@@ -1,0 +1,159 @@
+import type { CodeProp, ComponentSpec, FigmaProperty } from './types.ts';
+import { FIGMA_FILE_URL, SOURCE_BASE_URL } from './components.ts';
+
+export interface BuildResult {
+	template: string;
+	/** Code props with no Figma property. Expected for handlers and plumbing; listed for review. */
+	codeOnly: string[];
+}
+
+const q = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const ident = (s: string) => (/^[A-Za-z_$][\w$]*$/.test(s) ? s : q(s));
+
+/**
+ * Builds a parserless Code Connect template for one component. Throws when code and Figma
+ * disagree, so drift fails CI instead of producing a snippet that does not compile.
+ */
+export function buildTemplate(
+	spec: ComponentSpec,
+	codeProps: CodeProp[],
+	figma: Record<string, FigmaProperty>,
+): BuildResult {
+	const errors: string[] = [];
+	const byName = new Map(codeProps.map((p) => [p.name, p]));
+	const lines: string[] = [];
+	// Instance swaps can depend on variant values (onlyWhen), so they are declared last.
+	const lateLines: string[] = [];
+	const attrs: string[] = [];
+	const mapped = new Set<string>();
+	const order = (n: string) => {
+		const i = codeProps.findIndex((p) => p.name === n);
+		return i === -1 ? Infinity : i;
+	};
+	// Snippet props follow the order of the code's Props interface.
+	const figmaEntries = Object.entries(figma).sort(([a], [b]) => order(a) - order(b));
+
+	for (const [figmaName, prop] of figmaEntries) {
+		const code = byName.get(figmaName);
+		if (!code) {
+			errors.push(`Figma property "${figmaName}" has no matching ${spec.name}Props prop`);
+			continue;
+		}
+		mapped.add(figmaName);
+		const v = figmaName.replace(/\W/g, '_');
+		const when = spec.onlyWhen?.[figmaName];
+		const gateVar = when?.prop.replace(/\W/g, '_');
+		const gate = when
+			? `${gateVar} && [${when.values.map(q).join(', ')}].includes(${gateVar})`
+			: '';
+
+		if (prop.type === 'VARIANT') {
+			const options = prop.variantOptions ?? [];
+			const figmaOnly = spec.figmaOnlyOptions?.[figmaName] ?? [];
+			const codeValues = code.values;
+			if (!codeValues) {
+				errors.push(
+					`${spec.name}.${figmaName} is a Figma variant but not a string union in code`,
+				);
+				continue;
+			}
+			for (const o of options) {
+				if (!codeValues.includes(o) && !figmaOnly.includes(o)) {
+					errors.push(
+						`Figma ${spec.name} ${figmaName}="${o}" has no code value (add it in code, or list it in figmaOnlyOptions)`,
+					);
+				}
+			}
+			for (const c of codeValues) {
+				if (!options.includes(c))
+					errors.push(`Code ${spec.name} ${figmaName}="${c}" has no Figma variant`);
+			}
+			const entries = options.map(
+				(o) => `\t${ident(o)}: ${figmaOnly.includes(o) ? 'undefined' : q(o)},`,
+			);
+			lines.push(
+				`const ${v} = instance.getEnum(${q(figmaName)}, {\n${entries.join('\n')}\n});`,
+			);
+			const derived = spec.derivedDefaults?.[figmaName];
+			let defaultCheck = code.defaultValue ? `${v} !== ${q(code.defaultValue)}` : '';
+			if (derived) {
+				const from = derived.from.replace(/\W/g, '_');
+				const expr = Object.entries(derived.map).reduceRight(
+					(acc, [k, val]) => `${from} === ${q(k)} ? ${q(val)} : ${acc}`,
+					q(derived.otherwise),
+				);
+				defaultCheck = `${v} !== (${expr})`;
+				if (!figma[derived.from])
+					errors.push(
+						`derivedDefaults.${figmaName}: Figma has no "${derived.from}" property`,
+					);
+			}
+			const conds = [v, defaultCheck, gate].filter(Boolean);
+			attrs.push(`\${${conds.join(' && ')} ? figma.code\` ${figmaName}="\${${v}}"\` : ''}`);
+		} else if (prop.type === 'BOOLEAN') {
+			lines.push(`const ${v} = instance.getBoolean(${q(figmaName)});`);
+			attrs.push(`\${${[v, gate].filter(Boolean).join(' && ')} ? ' ${figmaName}' : ''}`);
+		} else if (prop.type === 'TEXT') {
+			lines.push(`const ${v} = instance.getString(${q(figmaName)});`);
+			if (figmaName !== 'children') attrs.push(` ${figmaName}="\${${v}}"`);
+		} else if (prop.type === 'INSTANCE_SWAP') {
+			if (!code.isNode) {
+				errors.push(
+					`${spec.name}.${figmaName} is an instance swap in Figma but not a ReactNode in code`,
+				);
+				continue;
+			}
+			lateLines.push(`let ${v};`);
+			const body = `const swap = instance.getInstanceSwap(${q(figmaName)});\n\tif (swap && swap.type === 'INSTANCE') {\n\t\t${v} = swap.executeTemplate().example;\n\t}`;
+			lateLines.push(
+				gate ? `if (${gate}) {\n\t${body.replace(/\n/g, '\n\t')}\n}` : `{\n\t${body}\n}`,
+			);
+			attrs.push(`\${${v} ? figma.code\` ${figmaName}={\${${v}}}\` : ''}`);
+		}
+	}
+
+	let childrenExpr = '';
+	if (figma.children?.type === 'TEXT') {
+		childrenExpr = 'children';
+	} else if (spec.children) {
+		mapped.add('children');
+		lines.push(`const childrenText = instance.findText(${q(spec.children.layer)});`);
+		lines.push(
+			`const children = childrenText.type === 'TEXT' ? childrenText.textContent : ${q(spec.children.fallback)};`,
+		);
+		childrenExpr = 'children';
+	}
+	for (const [k, val] of Object.entries(spec.staticProps ?? {})) {
+		mapped.add(k);
+		attrs.unshift(` ${k}="${val}"`);
+	}
+	for (const [k, w] of Object.entries(spec.onlyWhen ?? {})) {
+		if (!figma[k]) errors.push(`onlyWhen.${k}: Figma has no "${k}" property`);
+		if (!figma[w.prop]) errors.push(`onlyWhen.${k}: Figma has no "${w.prop}" property`);
+	}
+	if (errors.length)
+		throw new Error(`${spec.name} is out of sync with Figma:\n- ${errors.join('\n- ')}`);
+
+	const tag = spec.name;
+	const jsx = childrenExpr
+		? `<${tag}${attrs.join('')}>\${${childrenExpr}}</${tag}>`
+		: `<${tag}${attrs.join('')} />`;
+	const template = `// url=${FIGMA_FILE_URL}?node-id=${spec.nodeId.replace(':', '-')}
+// source=${SOURCE_BASE_URL}${spec.source}
+// component=${spec.name}
+// Generated by \`pnpm --filter web figma:generate\` from ${spec.name}Props and Figma. Do not edit.
+import figma from 'figma';
+
+const instance = figma.selectedInstance;
+
+${[...lines, ...lateLines].join('\n')}
+
+export default {
+	example: figma.code\`${jsx}\`,
+	imports: [${q(`import { ${spec.name} } from '${spec.importFrom}';`)}],
+	id: ${q(spec.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())},
+	metadata: { nestable: true },
+};
+`;
+	return { template, codeOnly: codeProps.map((p) => p.name).filter((n) => !mapped.has(n)) };
+}

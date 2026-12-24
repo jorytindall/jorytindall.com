@@ -1,0 +1,52 @@
+/** One Figma component property, as `figma:sync` stores it (the `#id` suffix dropped). */
+export interface FigmaProperty {
+	type: 'VARIANT' | 'TEXT' | 'BOOLEAN' | 'INSTANCE_SWAP';
+	variantOptions?: string[];
+}
+
+/** `properties.json`: Figma component node ID → its properties, keyed by name. */
+export type FigmaSnapshot = Record<
+	string,
+	{ name: string; properties: Record<string, FigmaProperty> }
+>;
+
+/** What the generator learns about a React component from its TypeScript source. */
+export interface CodeProp {
+	name: string;
+	/** String-literal union members, when the prop is one (`'primary' | 'secondary'`). */
+	values?: string[];
+	/** True for `ReactNode`-typed props, which take a nested Figma instance. */
+	isNode: boolean;
+	/** The default from the component's parameter destructuring, if it is a string literal. */
+	defaultValue?: string;
+}
+
+export interface ComponentSpec {
+	/** The exported component, which must also be the name of its `<Name>Props` interface. */
+	name: string;
+	/** Path from apps/web to the component's source file. */
+	source: string;
+	/** Module specifier used in the snippet's import line. */
+	importFrom: string;
+	/** Figma node ID of the component set in the Jory Tindall file. */
+	nodeId: string;
+	/** Where the snippet's children come from: a text layer, with a fallback for variants that hide it. */
+	children?: { layer: string; fallback: string };
+	/** Props written into every snippet as-is, e.g. a placeholder `href`. */
+	staticProps?: Record<string, string>;
+	/**
+	 * Figma variant options with no code value. Each maps to `null`, which leaves the prop out
+	 * (Button's iconPosition "none" means no icon at all).
+	 */
+	figmaOnlyOptions?: Record<string, string[]>;
+	/**
+	 * Defaults that depend on another prop, which the TypeScript reader can't see. The prop is
+	 * left out of the snippet when it equals `map[other prop]`, or `otherwise`.
+	 */
+	derivedDefaults?: Record<
+		string,
+		{ from: string; map: Record<string, string>; otherwise: string }
+	>;
+	/** Emit a prop only while another prop has one of these code values. */
+	onlyWhen?: Record<string, { prop: string; values: string[] }>;
+}
