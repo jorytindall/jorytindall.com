@@ -128,6 +128,13 @@
 
 .icon {
 	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	/*
+	 * The svg is 1.25em, taller than the 1em line. Holding its slot to the line height lets it
+	 * overflow evenly instead of making the button taller than one without an icon.
+	 */
+	height: 1em;
 }
 
 .withIcon svg {
@@ -139,6 +146,11 @@
 .iconOnly {
 	aspect-ratio: 1;
 	width: auto;
+}
+
+/* A 1em-square slot keeps an icon-only button as tall as a labelled one of the same size. */
+.iconOnly .icon {
+	width: 1em;
 }
 
 .visuallyHidden {

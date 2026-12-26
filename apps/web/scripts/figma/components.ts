@@ -34,6 +34,29 @@ export const components: ComponentSpec[] = [
 		children: { layer: 'Text', fallback: 'Read more' },
 		staticProps: { href: '#' },
 	},
+	{
+		name: 'Headline',
+		source: 'src/components/typography/Headline.tsx',
+		importFrom: 'components/typography',
+		nodeId: '3894:278',
+		// Figma has size only. The snippet sets tag to match (mega → h1), and size is then
+		// left out because Headline defaults it to the tag.
+		derivedProps: { tag: { from: 'size', map: { mega: 'h1' } } },
+		derivedDefaults: { size: { from: 'size', map: { mega: 'h1' } } },
+	},
+	{
+		name: 'Paragraph',
+		source: 'src/components/typography/Body.tsx',
+		importFrom: 'components/typography',
+		nodeId: '3894:297',
+	},
+	{
+		name: 'InlineLink',
+		source: 'src/components/typography/InlineLink.tsx',
+		importFrom: 'components/typography',
+		nodeId: '3894:304',
+		staticProps: { href: '#' },
+	},
 ];
 
 export const FIGMA_FILE_KEY = 'bh20MATal2g0XRfQVYFZV9';

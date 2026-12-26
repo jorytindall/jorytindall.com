@@ -95,7 +95,7 @@ export function buildTemplate(
 				const from = derived.from.replace(/\W/g, '_');
 				const expr = Object.entries(derived.map).reduceRight(
 					(acc, [k, val]) => `${from} === ${q(k)} ? ${q(val)} : ${acc}`,
-					q(derived.otherwise),
+					derived.otherwise === undefined ? from : q(derived.otherwise),
 				);
 				defaultCheck = `${v} !== (${expr})`;
 				if (!figma[derived.from])
@@ -125,6 +125,38 @@ export function buildTemplate(
 			);
 			attrs.push(`\${${v} ? figma.code\` ${figmaName}={\${${v}}}\` : ''}`);
 		}
+	}
+
+	for (const [k, d] of Object.entries(spec.derivedProps ?? {})) {
+		const code = byName.get(k);
+		const from = figma[d.from];
+		if (!code?.values) {
+			errors.push(`derivedProps.${k}: ${spec.name}Props has no string-union "${k}" prop`);
+			continue;
+		}
+		if (from?.type !== 'VARIANT') {
+			errors.push(`derivedProps.${k}: Figma has no "${d.from}" variant`);
+			continue;
+		}
+		for (const o of from.variantOptions ?? []) {
+			const value = d.map[o] ?? o;
+			if (!code.values.includes(value))
+				errors.push(
+					`derivedProps.${k}: ${d.from}="${o}" gives ${k}="${value}", not a code value`,
+				);
+		}
+		mapped.add(k);
+		const v = k.replace(/\W/g, '_');
+		const src = d.from.replace(/\W/g, '_');
+		const expr = Object.entries(d.map).reduceRight(
+			(acc, [key, val]) => `${src} === ${q(key)} ? ${q(val)} : ${acc}`,
+			src,
+		);
+		lines.push(`const ${v} = ${expr};`);
+		const conds = [v, code.defaultValue ? `${v} !== ${q(code.defaultValue)}` : ''].filter(
+			Boolean,
+		);
+		attrs.unshift(`\${${conds.join(' && ')} ? figma.code\` ${k}="\${${v}}"\` : ''}`);
 	}
 
 	let childrenExpr = '';

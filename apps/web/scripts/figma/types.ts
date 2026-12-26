@@ -47,8 +47,14 @@ export interface ComponentSpec {
 	 */
 	derivedDefaults?: Record<
 		string,
-		{ from: string; map: Record<string, string>; otherwise: string }
+		/** Without `otherwise`, the default is the `from` prop's own value. */
+		{ from: string; map: Record<string, string>; otherwise?: string }
 	>;
+	/**
+	 * Code props with no Figma property, set from a Figma variant: `map[value]`, or the value
+	 * itself. Left out when it equals the code default. Headline's tag follows its size.
+	 */
+	derivedProps?: Record<string, { from: string; map: Record<string, string> }>;
 	/** Emit a prop only while another prop has one of these code values. */
 	onlyWhen?: Record<string, { prop: string; values: string[] }>;
 }
