@@ -71,7 +71,7 @@
 	}
 }
 
-@media (min-with: 768px) {
+@media (min-width: 768px) {
 	.sizeMedium {
 		grid-column: span 6;
 	}
