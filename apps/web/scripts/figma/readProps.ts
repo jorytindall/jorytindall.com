@@ -58,6 +58,9 @@ export function readProps(file: string, name: string): CodeProp[] {
 			name: symbol.name,
 			values: literals.length === members.length ? literals.map((t) => t.value) : undefined,
 			isNode: /ReactNode/.test(typeText),
+			isBoolean:
+				members.length > 0 &&
+				members.every((t) => (t.flags & ts.TypeFlags.BooleanLike) !== 0),
 			defaultValue: defaults[symbol.name],
 		};
 	});

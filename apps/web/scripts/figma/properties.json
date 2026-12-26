@@ -38,6 +38,10 @@
 			"iconPosition": {
 				"type": "VARIANT",
 				"variantOptions": ["none", "leading", "trailing", "only"]
+			},
+			"disabled": {
+				"type": "VARIANT",
+				"variantOptions": ["true", "false"]
 			}
 		}
 	}
