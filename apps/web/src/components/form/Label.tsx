@@ -1,6 +1,6 @@
 import styles from './Label.module.css';
 
-interface LabelProps {
+export interface LabelProps {
 	htmlFor?: string;
 	children: React.ReactNode;
 }

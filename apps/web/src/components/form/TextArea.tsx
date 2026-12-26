@@ -17,6 +17,7 @@ export const TextArea = ({
 	rows = 8,
 	placeholder,
 	required,
+	disabled,
 	autoFocus,
 	register,
 	validationSchema,
@@ -36,6 +37,7 @@ export const TextArea = ({
 				rows={rows}
 				placeholder={placeholder}
 				required={required}
+				disabled={disabled}
 				autoFocus={autoFocus}
 				className={styles.textarea}
 				aria-invalid={error ? true : undefined}

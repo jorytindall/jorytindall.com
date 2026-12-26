@@ -262,12 +262,14 @@ export function buildTemplate(
 	const jsx = childrenExpr
 		? `<${tag}${attrs.join('')}>\${${childrenExpr}}</${tag}>`
 		: `<${tag}${attrs.join('')} />`;
+	const instanceLines = spec.wraps
+		? `const wrapped = figma.selectedInstance.findInstance(${q(spec.wraps.layer)});
+if (wrapped.type !== 'INSTANCE') throw new Error(${q(`${spec.name} has no ${spec.wraps.layer} layer`)});
+const instance = wrapped;`
+		: 'const instance = figma.selectedInstance;';
 	const declarations = [...lines, ...lateLines].join('\n');
 	// A component with nothing to read (NowPlaying) has no use for the instance.
-	const body =
-		declarations || spec.wraps
-			? `const instance = figma.selectedInstance${spec.wraps ? `.findInstance(${q(spec.wraps.layer)})` : ''};\n\n${declarations}`
-			: '';
+	const body = declarations || spec.wraps ? `${instanceLines}\n\n${declarations}` : '';
 	const template = `// url=${FIGMA_FILE_URL}?node-id=${spec.nodeId.replace(':', '-')}
 // source=${SOURCE_BASE_URL}${spec.source}
 // component=${spec.name}

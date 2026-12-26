@@ -1,7 +1,7 @@
 import styles from './ButtonGroup.module.css';
 import { getClasses } from 'utils/getClasses';
 
-interface ButtonGroupProps {
+export interface ButtonGroupProps {
 	children: React.ReactNode;
 }
 

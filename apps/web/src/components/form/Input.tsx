@@ -19,6 +19,7 @@ export const Input = ({
 	type = 'text',
 	placeholder,
 	required,
+	disabled,
 	autoFocus,
 	register,
 	validationSchema,
@@ -38,6 +39,7 @@ export const Input = ({
 				type={type}
 				placeholder={placeholder}
 				required={required}
+				disabled={disabled}
 				autoFocus={autoFocus}
 				className={styles.input}
 				aria-invalid={error ? true : undefined}

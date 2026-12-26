@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Overlay, type OverlayProps } from './Overlay';
 import styles from './Header.module.css';
-import { Avatar } from 'components/avatar';
+import { AvatarLink } from 'components/avatar';
 import { NavTrigger } from './NavTrigger';
 
 export type HeaderProps = Pick<OverlayProps, 'links' | 'personalStats'>;
@@ -84,7 +84,7 @@ export const Header = ({ links, personalStats }: HeaderProps) => {
 		<header
 			className={`${getOverlayClass} ${scrolled ? styles.scrolled : ''} ${overlay ? styles.overlayActive : ''}`}
 		>
-			<Avatar />
+			<AvatarLink />
 			<NavTrigger overlay={overlay} toggle={setOverlay} />
 			<Overlay overlay={overlay} links={links} personalStats={personalStats} />
 		</header>
