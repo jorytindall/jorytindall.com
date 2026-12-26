@@ -45,38 +45,6 @@
 			}
 		}
 	},
-	"3894:278": {
-		"name": "Headline",
-		"properties": {
-			"children": {
-				"type": "TEXT"
-			},
-			"size": {
-				"type": "VARIANT",
-				"variantOptions": ["h1", "mega", "h2", "h3", "h4", "h5", "h6"]
-			},
-			"color": {
-				"type": "VARIANT",
-				"variantOptions": ["secondary", "primary", "light"]
-			}
-		}
-	},
-	"3894:297": {
-		"name": "Paragraph",
-		"properties": {
-			"children": {
-				"type": "TEXT"
-			},
-			"variant": {
-				"type": "VARIANT",
-				"variantOptions": ["primary", "lead", "secondary"]
-			},
-			"color": {
-				"type": "VARIANT",
-				"variantOptions": ["secondary", "primary", "light"]
-			}
-		}
-	},
 	"3894:304": {
 		"name": "InlineLink",
 		"properties": {
