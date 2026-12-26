@@ -13,8 +13,6 @@ const show: FigmaProperty = { type: 'BOOLEAN' };
 
 interface Fake {
 	values?: Record<string, string | boolean>;
-	/** Nested Headline and Paragraph instances, by layer name. */
-	text?: Record<string, string>;
 	slots?: Record<string, unknown[]>;
 }
 
@@ -25,13 +23,6 @@ function run(template: string, fake: Fake) {
 		getString: (n: string) => fake.values?.[n],
 		getEnum: (n: string, map: Record<string, unknown>) => map[String(fake.values?.[n])],
 		getSlot: (n: string) => ({ connectedInstances: fake.slots?.[n] ?? [] }),
-		findInstance: (n: string) =>
-			fake.text?.[n] === undefined
-				? { type: 'ERROR' }
-				: {
-						type: 'INSTANCE',
-						findText: () => ({ type: 'TEXT', textContent: fake.text?.[n] }),
-					},
 	};
 	const figma = { selectedInstance: instance, code: String.raw };
 	const js = ts.transpileModule(template, {
@@ -47,9 +38,13 @@ const item: ComponentSpec = {
 	source: 'src/CardItem.tsx',
 	importFrom: 'components/card',
 	nodeId: '1:1',
-	content: { text: ['title'], values: { image: 'image' }, item: true },
+	content: { values: { image: 'image' }, item: true },
 };
-const itemFigma: Record<string, FigmaProperty> = { 'show title': show, image: show };
+const itemFigma: Record<string, FigmaProperty> = {
+	title: { type: 'TEXT' },
+	'show title': show,
+	image: show,
+};
 const itemProps = [code('title'), code('image')];
 const itemTemplate = buildTemplate(item, itemProps, itemFigma).template;
 
@@ -71,22 +66,22 @@ const listProps = (...fields: string[]) => [
 const find = () => ({ spec: item, figma: itemFigma });
 
 describe('buildContentTemplate', () => {
-	it('reads text from nested instances and leaves out what is hidden', () => {
-		const text = { title: 'Token pipeline' };
+	it('reads text properties and leaves out what is hidden', () => {
+		const title = 'Token pipeline';
 		expect(
-			run(itemTemplate, { text, values: { 'show title': true, image: true } }).example,
+			run(itemTemplate, { values: { title, 'show title': true, image: true } }).example,
 		).toBe('<CardItem title="Token pipeline" image={image} />');
 		expect(
-			run(itemTemplate, { text, values: { 'show title': false, image: false } }).example,
+			run(itemTemplate, { values: { title, 'show title': false, image: false } }).example,
 		).toBe('<CardItem />');
 	});
 
 	it('writes text that an attribute cannot quote as an expression', () => {
 		const values = { 'show title': true };
-		expect(run(itemTemplate, { text: { title: 'A "b"' }, values }).example).toBe(
+		expect(run(itemTemplate, { values: { ...values, title: 'A "b"' } }).example).toBe(
 			'<CardItem title={"A \\"b\\""} />',
 		);
-		expect(run(itemTemplate, { text: { title: 'a\n`${b}`' }, values }).example).toBe(
+		expect(run(itemTemplate, { values: { ...values, title: 'a\n`${b}`' } }).example).toBe(
 			'<CardItem title={`a\n\\`\\${b}\\``} />',
 		);
 	});
@@ -99,8 +94,7 @@ describe('buildContentTemplate', () => {
 			find,
 		);
 		const card = (title: string) => ({
-			executeTemplate: () =>
-				run(itemTemplate, { text: { title }, values: { 'show title': true } }),
+			executeTemplate: () => run(itemTemplate, { values: { title, 'show title': true } }),
 		});
 		expect(run(template, { slots: { cards: [card('One'), card('Two')] } }).example).toBe(
 			`<Cards input={{ cards: [{ _key: '1', heading: "One" }, { _key: '2', heading: "Two" }] }} />`,

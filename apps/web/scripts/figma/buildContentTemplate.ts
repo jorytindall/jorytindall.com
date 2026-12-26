@@ -33,7 +33,6 @@ export function itemFieldNames(content: ContentSpec, figma: Record<string, Figma
 	if (content.item === true || !content.item) {
 		return [
 			...new Set([
-				...(content.text ?? []),
 				...Object.keys(content.values ?? {}),
 				...Object.keys(figma).filter((n) => !n.startsWith('show ')),
 			]),
@@ -44,8 +43,8 @@ export function itemFieldNames(content: ContentSpec, figma: Record<string, Figma
 
 /**
  * Builds the snippet for a component whose content is objects and lists: a Sanity module's
- * `input`, an array filled by the instances in a slot, or text held in nested Headline and
- * Paragraph instances. `buildTemplate` hands over every spec that has `content`.
+ * `input`, or an array filled by the instances in a slot. `buildTemplate` hands over every
+ * spec that has `content`.
  */
 export function buildContentTemplate(
 	spec: ComponentSpec & { content: ContentSpec },
@@ -69,29 +68,19 @@ export function buildContentTemplate(
 	}
 	const byName = new Map(props.map((p) => [p.name, p]));
 
-	const readText = (name: string, isLayer: boolean) => {
-		const v = variable(name);
-		let read: string;
-		if (isLayer) {
-			lines.push(
-				`const ${v}Layer = instance.findInstance(${q(name)});`,
-				`const ${v}Text = ${v}Layer.type === 'INSTANCE' ? ${v}Layer.findText('children') : undefined;`,
-			);
-			read = `${v}Text?.type === 'TEXT' ? ${v}Text.textContent : undefined`;
-		} else {
-			used.add(name);
-			read = `instance.getString(${q(name)})`;
-		}
+	const readText = (name: string) => {
+		used.add(name);
+		let read = `instance.getString(${q(name)})`;
 		const show = `show ${name}`;
 		if (figma[show]) {
 			used.add(show);
 			if (figma[show].type !== 'BOOLEAN') fail(`Figma "${show}" must be a boolean`);
-			read = `instance.getBoolean(${q(show)}) ? ${isLayer ? `(${read})` : read} : undefined`;
+			read = `instance.getBoolean(${q(show)}) ? ${read} : undefined`;
 		}
 		if (content.stripQuotes?.includes(name)) {
 			read = `${read.includes('?') ? `(${read})` : read}?.replace(/^["“]|["”]$/g, '')`;
 		}
-		lines.push(`const ${v} = ${read};`);
+		lines.push(`const ${variable(name)} = ${read};`);
 	};
 	const textEntry = (name: string): Entry => ({
 		name,
@@ -99,8 +88,7 @@ export function buildContentTemplate(
 		isText: true,
 		when: variable(name),
 	});
-	const isTextProp = (name: string) =>
-		content.text?.includes(name) || figma[name]?.type === 'TEXT';
+	const isTextProp = (name: string) => figma[name]?.type === 'TEXT';
 
 	/** Everything `name` could mean, checked in the order the spec overrides Figma. */
 	const build = (name: string, code: CodeProp): Entry | undefined => {
@@ -117,7 +105,7 @@ export function buildContentTemplate(
 					fail(`objects.${name}: Figma has no "${f}" text`);
 					continue;
 				}
-				readText(f, Boolean(content.text?.includes(f)));
+				readText(f);
 				parts.push(`${variable(f)} && \`${f}: \${str(${variable(f)})}\``);
 			}
 			const before = object.before ? [q(object.before)] : [];
@@ -187,7 +175,7 @@ export function buildContentTemplate(
 			};
 		}
 		if (isTextProp(name)) {
-			readText(name, Boolean(content.text?.includes(name)));
+			readText(name);
 			return textEntry(name);
 		}
 		if (!prop) return undefined;
@@ -236,7 +224,7 @@ export function buildContentTemplate(
 				used.add('children');
 				lines.push(`const children = instance.getSlot('children');`);
 			} else {
-				readText('children', false);
+				readText('children');
 			}
 			children = "${children ?? ''}";
 			continue;
@@ -252,7 +240,6 @@ export function buildContentTemplate(
 		fail(`Figma property "${name}" has no matching prop`);
 	}
 	const known = [
-		...(content.text ?? []),
 		...Object.keys(content.values ?? {}),
 		...Object.keys(content.items ?? {}),
 		...Object.keys(content.objects ?? {}),

@@ -136,6 +136,9 @@
 			},
 			"show content": {
 				"type": "BOOLEAN"
+			},
+			"title": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -158,6 +161,12 @@
 			},
 			"children": {
 				"type": "SLOT"
+			},
+			"headline": {
+				"type": "TEXT"
+			},
+			"subtitle": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -172,6 +181,9 @@
 			},
 			"show description": {
 				"type": "BOOLEAN"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -186,6 +198,12 @@
 			},
 			"show description": {
 				"type": "BOOLEAN"
+			},
+			"title": {
+				"type": "TEXT"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -205,6 +223,12 @@
 			},
 			"show description": {
 				"type": "BOOLEAN"
+			},
+			"title": {
+				"type": "TEXT"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -213,6 +237,9 @@
 		"properties": {
 			"show caption": {
 				"type": "BOOLEAN"
+			},
+			"caption": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -243,6 +270,9 @@
 			},
 			"show description": {
 				"type": "BOOLEAN"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -254,6 +284,9 @@
 			},
 			"impacts": {
 				"type": "SLOT"
+			},
+			"title": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -290,6 +323,15 @@
 			"direction": {
 				"type": "VARIANT",
 				"variantOptions": ["none", "up", "down"]
+			},
+			"metric": {
+				"type": "TEXT"
+			},
+			"headline": {
+				"type": "TEXT"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},
@@ -301,6 +343,9 @@
 			},
 			"resultItems": {
 				"type": "SLOT"
+			},
+			"description": {
+				"type": "TEXT"
 			}
 		}
 	},

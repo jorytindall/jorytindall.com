@@ -10,20 +10,9 @@ const instance = figma.selectedInstance;
 const str = (s: string) =>
 	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
 const attr = (s: string) => (/["\\\n]/.test(s) ? `{${str(s)}}` : `"${s}"`);
-const titleLayer = instance.findInstance('title');
-const titleText = titleLayer.type === 'INSTANCE' ? titleLayer.findText('children') : undefined;
-const title = instance.getBoolean('show title')
-	? titleText?.type === 'TEXT'
-		? titleText.textContent
-		: undefined
-	: undefined;
-const descriptionLayer = instance.findInstance('description');
-const descriptionText =
-	descriptionLayer.type === 'INSTANCE' ? descriptionLayer.findText('children') : undefined;
+const title = instance.getBoolean('show title') ? instance.getString('title') : undefined;
 const description = instance.getBoolean('show description')
-	? descriptionText?.type === 'TEXT'
-		? descriptionText.textContent
-		: undefined
+	? instance.getString('description')
 	: undefined;
 const attributes = [
 	title && ` title=${attr(title)}`,

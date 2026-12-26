@@ -9,14 +9,7 @@ const instance = figma.selectedInstance;
 // Text as source code: a template literal when it spans lines.
 const str = (s: string) =>
 	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
-const captionLayer = instance.findInstance('caption');
-const captionText =
-	captionLayer.type === 'INSTANCE' ? captionLayer.findText('children') : undefined;
-const caption = instance.getBoolean('show caption')
-	? captionText?.type === 'TEXT'
-		? captionText.textContent
-		: undefined
-	: undefined;
+const caption = instance.getBoolean('show caption') ? instance.getString('caption') : undefined;
 const imageFields = ['...image', caption && `caption: ${str(caption)}`].filter(Boolean).join(', ');
 const attributes = [` image={${`{ ${imageFields} }`}}`].filter(Boolean).join('');
 
