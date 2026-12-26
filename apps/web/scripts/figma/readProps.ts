@@ -1,14 +1,18 @@
 import ts from 'typescript';
 import type { CodeProp } from './types.ts';
 
-/** Reads `<name>Props` and the component's destructuring defaults from a source file. */
-export function readProps(file: string, name: string): CodeProp[] {
-	const program = ts.createProgram([file], {
+/** One program for every component: starting TypeScript once per file is most of the run time. */
+export function createProgram(files: string[]): ts.Program {
+	return ts.createProgram(files, {
 		jsx: ts.JsxEmit.ReactJSX,
 		strict: true,
 		skipLibCheck: true,
 		noEmit: true,
 	});
+}
+
+/** Reads `<name>Props` and the component's destructuring defaults from a source file. */
+export function readProps(program: ts.Program, file: string, name: string): CodeProp[] {
 	const checker = program.getTypeChecker();
 	const source = program.getSourceFile(file);
 	if (!source) throw new Error(`Cannot read ${file}`);
