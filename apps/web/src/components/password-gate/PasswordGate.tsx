@@ -7,7 +7,7 @@ import { Headline } from 'components/typography/Headline';
 import { Paragraph } from 'components/typography/Body';
 import styles from './PasswordGate.module.css';
 
-interface PasswordGateProps {
+export interface PasswordGateProps {
 	title?: string;
 }
 

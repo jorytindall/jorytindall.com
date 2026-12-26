@@ -3,7 +3,7 @@ import { displayUrl, formatRange } from 'lib/resume/format';
 import type { JsonResume } from 'lib/resume';
 import s from './Resume.module.css';
 
-interface ResumeProps {
+export interface ResumeProps {
 	resume: JsonResume;
 }
 
