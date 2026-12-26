@@ -1,4 +1,5 @@
-import { Headline, Paragraph } from 'components/typography';
+import { Headline } from 'components/typography';
+import { ImpactItem } from './ImpactItem';
 import styles from './Impact.module.css';
 
 export interface ImpactProps {
@@ -30,16 +31,11 @@ export const Impact = ({ input }: ImpactProps) => {
 			{items.length > 0 && (
 				<dl className={styles.list}>
 					{items.map((item) => (
-						<div key={item._key} className={styles.item}>
-							{item.value && <dt className={styles.value}>{item.value}</dt>}
-							{item.description && (
-								<dd>
-									<Paragraph variant="secondary" collapse>
-										{item.description}
-									</Paragraph>
-								</dd>
-							)}
-						</div>
+						<ImpactItem
+							key={item._key}
+							value={item.value}
+							description={item.description}
+						/>
 					))}
 				</dl>
 			)}

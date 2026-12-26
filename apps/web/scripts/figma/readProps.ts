@@ -55,23 +55,33 @@ export function readProps(program: ts.Program, file: string, name: string): Code
 			: checker.getExportSymbolOfSymbol(inScope);
 
 	const type = checker.getDeclaredTypeOfSymbol(propsSymbol);
-	return checker.getPropertiesOfType(type).map((symbol) => {
-		const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
-		const propType = checker.getNonNullableType(
-			checker.getTypeOfSymbolAtLocation(symbol, decl!),
-		);
-		const members = propType.isUnion() ? propType.types : [propType];
-		const literals = members.filter((t): t is ts.StringLiteralType => t.isStringLiteral());
-		const typeText =
-			decl && 'type' in decl && decl.type ? (decl.type as ts.TypeNode).getText() : '';
-		return {
-			name: symbol.name,
-			values: literals.length === members.length ? literals.map((t) => t.value) : undefined,
-			isNode: /ReactNode/.test(typeText),
-			isBoolean:
-				members.length > 0 &&
-				members.every((t) => (t.flags & ts.TypeFlags.BooleanLike) !== 0),
-			defaultValue: defaults[symbol.name],
-		};
-	});
+	const read = (type: ts.Type): CodeProp[] =>
+		checker.getPropertiesOfType(type).map((symbol) => {
+			const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
+			const propType = checker.getNonNullableType(
+				checker.getTypeOfSymbolAtLocation(symbol, decl!),
+			);
+			const members = propType.isUnion() ? propType.types : [propType];
+			const literals = members.filter((t): t is ts.StringLiteralType => t.isStringLiteral());
+			const typeText =
+				decl && 'type' in decl && decl.type ? (decl.type as ts.TypeNode).getText() : '';
+			return {
+				name: symbol.name,
+				values:
+					literals.length === members.length ? literals.map((t) => t.value) : undefined,
+				isNode: /ReactNode/.test(typeText),
+				isBoolean:
+					members.length > 0 &&
+					members.every((t) => (t.flags & ts.TypeFlags.BooleanLike) !== 0),
+				fields: () => {
+					const inner =
+						checker.getIndexTypeOfType(propType, ts.IndexKind.Number) ?? propType;
+					const isObject =
+						(inner.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0;
+					const fields = isObject ? checker.getPropertiesOfType(inner) : [];
+					return fields.length ? read(inner) : undefined;
+				},
+			};
+		});
+	return read(type).map((prop) => ({ ...prop, defaultValue: defaults[prop.name] }));
 }
