@@ -2,6 +2,7 @@
 
 import { unstable_cache } from 'next/cache';
 import { getCurrentlyPlaying, formatNowPlaying } from 'lib/spotify/client';
+import { reportSpotifyError } from 'lib/spotify/reportError';
 import type { NowPlayingData } from 'lib/spotify/types';
 
 const getCachedNowPlaying = unstable_cache(
@@ -10,7 +11,7 @@ const getCachedNowPlaying = unstable_cache(
 			const currentlyPlaying = await getCurrentlyPlaying();
 			return formatNowPlaying(currentlyPlaying);
 		} catch (error) {
-			console.error('Failed to fetch now playing:', error);
+			await reportSpotifyError('Failed to fetch now playing:', error);
 			return {
 				isPlaying: false,
 				trackName: null,
