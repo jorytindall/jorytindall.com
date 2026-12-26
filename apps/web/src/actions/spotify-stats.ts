@@ -1,33 +1,28 @@
 'use server';
 
 import { unstable_cache } from 'next/cache';
-import { getSpotifyDisplayStats } from 'lib/spotify/client';
+import {
+	extractGenresFromArtists,
+	formatArtistForDisplay,
+	formatTrackForDisplay,
+	getRecentlyPlayed,
+	getTopArtists,
+} from 'lib/spotify/client';
+import { reportSpotifyError } from 'lib/spotify/reportError';
 import type { SpotifyDisplayStats, TimeRange } from 'lib/spotify/types';
 
-const getCachedSpotifyStats = unstable_cache(
-	async (
-		timeRange: TimeRange,
-		artistLimit: number,
-		genreLimit: number,
-		recentLimit: number,
-	): Promise<SpotifyDisplayStats> => {
-		try {
-			return await getSpotifyDisplayStats(timeRange, artistLimit, genreLimit, recentLimit);
-		} catch (error) {
-			console.error('Failed to fetch Spotify stats:', error);
-			return {
-				topArtists: [],
-				topGenres: [],
-				recentlyPlayed: [],
-				error: 'Failed to load stats',
-			};
-		}
-	},
-	['spotify-stats'],
-	{
-		revalidate: 86400, // 24 hours
-		tags: ['spotify'],
-	},
+const cacheOptions = {
+	revalidate: 86400, // 24 hours
+	tags: ['spotify'],
+};
+
+// Errors are thrown out of these and handled below, because unstable_cache stores whatever is
+// returned: a caught error would hide the stats for a day after one failed request.
+const getCachedTopArtists = unstable_cache(getTopArtists, ['spotify-top-artists'], cacheOptions);
+const getCachedRecentlyPlayed = unstable_cache(
+	getRecentlyPlayed,
+	['spotify-recently-played'],
+	cacheOptions,
 );
 
 export async function getSpotifyStats(
@@ -36,5 +31,26 @@ export async function getSpotifyStats(
 	genreLimit: number = 5,
 	recentLimit: number = 5,
 ): Promise<SpotifyDisplayStats> {
-	return getCachedSpotifyStats(timeRange, artistLimit, genreLimit, recentLimit);
+	const [artists, recentlyPlayed] = await Promise.allSettled([
+		getCachedTopArtists(timeRange, artistLimit),
+		getCachedRecentlyPlayed(recentLimit),
+	]);
+
+	if (artists.status === 'rejected') {
+		await reportSpotifyError('Failed to fetch Spotify top artists:', artists.reason);
+	}
+	if (recentlyPlayed.status === 'rejected') {
+		await reportSpotifyError('Failed to fetch Spotify recent tracks:', recentlyPlayed.reason);
+	}
+
+	const topArtists = artists.status === 'fulfilled' ? artists.value : [];
+	const recentTracks = recentlyPlayed.status === 'fulfilled' ? recentlyPlayed.value.items : [];
+	const allFailed = artists.status === 'rejected' && recentlyPlayed.status === 'rejected';
+
+	return {
+		topArtists: topArtists.map(formatArtistForDisplay),
+		topGenres: extractGenresFromArtists(topArtists, genreLimit),
+		recentlyPlayed: recentTracks.map(formatTrackForDisplay),
+		...(allFailed && { error: 'Failed to load stats' }),
+	};
 }
