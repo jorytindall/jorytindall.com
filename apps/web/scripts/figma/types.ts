@@ -19,7 +19,7 @@ export interface CodeProp {
 	isNode: boolean;
 	/** True for `boolean` props, which a Figma `true`/`false` variant or a boolean property maps to. */
 	isBoolean: boolean;
-	/** The default from the component's parameter destructuring, if it is a string literal. */
+	/** The default from the component's parameter destructuring, if it is a string literal or `true`. */
 	defaultValue?: string;
 }
 
@@ -34,8 +34,13 @@ export interface ComponentSpec {
 	nodeId: string;
 	/** Where the snippet's children come from: a text layer, with a fallback for variants that hide it. */
 	children?: { layer: string; fallback: string };
-	/** Props written into every snippet as-is, e.g. a placeholder `href`. */
-	staticProps?: Record<string, string>;
+	/** Props written into every snippet as-is, e.g. a placeholder `href` or `{ expression: 'data' }`. */
+	staticProps?: Record<string, string | { expression: string }>;
+	/**
+	 * Object props that Figma shows as a boolean (BentoItem's image area): the expression to
+	 * write while the boolean is on.
+	 */
+	objectProps?: Record<string, string>;
 	/**
 	 * Figma variant options with no code value. Each maps to `null`, which leaves the prop out
 	 * (Button's iconPosition "none" means no icon at all).
