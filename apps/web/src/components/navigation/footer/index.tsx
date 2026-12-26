@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
 import { Paragraph } from 'components/typography';
-import { Avatar } from 'components/avatar';
+import { AvatarLink } from 'components/avatar';
 
 export interface FooterLink {
 	_key: string;
@@ -17,7 +17,7 @@ export const Footer = ({ internalLinks = [], socialLinks = [] }: FooterProps) =>
 	return (
 		<footer className={styles.footer}>
 			<div className={styles.copyright}>
-				<Avatar />
+				<AvatarLink />
 				<Paragraph collapse>
 					Copyright &copy; Jory Tindall {new Date().getFullYear()}
 				</Paragraph>

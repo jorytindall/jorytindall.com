@@ -322,7 +322,13 @@ export const components: ComponentSpec[] = [
 	},
 	{
 		name: 'Avatar',
-		source: 'src/components/avatar/index.tsx',
+		source: 'src/components/avatar/Avatar.tsx',
+		importFrom: 'components/avatar',
+		nodeId: '30:14',
+	},
+	{
+		name: 'AvatarLink',
+		source: 'src/components/avatar/AvatarLink.tsx',
 		importFrom: 'components/avatar',
 		nodeId: '3897:2815',
 	},

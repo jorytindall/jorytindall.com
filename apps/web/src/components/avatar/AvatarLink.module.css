@@ -1,4 +1,4 @@
-.avatar {
+.link {
 	border: 1px solid var(--color-core-primary-300);
 	border-radius: 50%;
 	cursor: url('/emojis/cool.png'), pointer;
