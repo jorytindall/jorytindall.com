@@ -1,5 +1,4 @@
 .wrapper {
-	background: var(--color-core-surface-primary);
 	border: 1px solid var(--color-core-neutral-400);
 	border-radius: 10px;
 	padding: 2.5rem;
