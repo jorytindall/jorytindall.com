@@ -33,8 +33,6 @@ export interface CodeProp {
 export interface ContentSpec {
 	/** The prop that holds everything as one object: `input` for Sanity modules. */
 	prop?: string;
-	/** Strings whose text sits in a nested Headline or Paragraph instance of the same name. */
-	text?: string[];
 	/**
 	 * Values Figma can't supply, written as this source code (an image, a URL). A Figma
 	 * boolean named after the prop, or `show <prop>`, leaves it out.
@@ -111,6 +109,6 @@ export interface ComponentSpec {
 	derivedProps?: Record<string, { from: string; map: Record<string, string> }>;
 	/** Emit a prop only while another prop has one of these code values. */
 	onlyWhen?: Record<string, { prop: string; values: string[] }>;
-	/** Objects, lists and nested text. Handled by buildContentTemplate instead of the rules above. */
+	/** Objects and lists. Handled by buildContentTemplate instead of the rules above. */
 	content?: ContentSpec;
 }

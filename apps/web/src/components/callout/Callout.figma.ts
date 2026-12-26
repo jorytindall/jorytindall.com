@@ -6,36 +6,12 @@ import figma from 'figma';
 
 const instance = figma.selectedInstance;
 
-// Text as source code: a template literal when it spans lines.
-const str = (s: string) =>
-	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
-const attr = (s: string) => (/["\\\n]/.test(s) ? `{${str(s)}}` : `"${s}"`);
-const headlineLayer = instance.findInstance('headline');
-const headlineText =
-	headlineLayer.type === 'INSTANCE' ? headlineLayer.findText('children') : undefined;
-const headline = instance.getBoolean('show headline')
-	? headlineText?.type === 'TEXT'
-		? headlineText.textContent
-		: undefined
-	: undefined;
-const subtitleLayer = instance.findInstance('subtitle');
-const subtitleText =
-	subtitleLayer.type === 'INSTANCE' ? subtitleLayer.findText('children') : undefined;
-const subtitle = instance.getBoolean('show subtitle')
-	? subtitleText?.type === 'TEXT'
-		? subtitleText.textContent
-		: undefined
-	: undefined;
+const headline = instance.getString('headline');
+const subtitle = instance.getString('subtitle');
 const children = instance.getSlot('children');
-const attributes = [
-	headline && ` headline=${attr(headline)}`,
-	subtitle && ` subtitle=${attr(subtitle)}`,
-]
-	.filter(Boolean)
-	.join('');
 
 export default {
-	example: figma.code`<Callout${attributes}>${children ?? ''}</Callout>`,
+	example: figma.code`<Callout${instance.getBoolean('show headline') ? figma.code` headline="${headline}"` : ''}${instance.getBoolean('show subtitle') ? figma.code` subtitle="${subtitle}"` : ''}>${children ?? ''}</Callout>`,
 	imports: ["import { Callout } from 'components/callout';"],
 	id: 'callout',
 	metadata: { nestable: true },

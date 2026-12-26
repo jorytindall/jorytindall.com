@@ -11,13 +11,8 @@ const str = (s: string) =>
 	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
 const attr = (s: string) => (/["\\\n]/.test(s) ? `{${str(s)}}` : `"${s}"`);
 const value = instance.getBoolean('show value') ? instance.getString('value') : undefined;
-const descriptionLayer = instance.findInstance('description');
-const descriptionText =
-	descriptionLayer.type === 'INSTANCE' ? descriptionLayer.findText('children') : undefined;
 const description = instance.getBoolean('show description')
-	? descriptionText?.type === 'TEXT'
-		? descriptionText.textContent
-		: undefined
+	? instance.getString('description')
 	: undefined;
 const attributes = [
 	value && ` value=${attr(value)}`,

@@ -110,7 +110,7 @@ export const components: ComponentSpec[] = [
 		source: 'src/components/banner/Banner.tsx',
 		importFrom: 'components/banner',
 		nodeId: '675:212',
-		content: { text: ['title'], values: { content: 'content' } },
+		content: { values: { content: 'content' } },
 	},
 	{
 		name: 'Blockquote',
@@ -124,21 +124,20 @@ export const components: ComponentSpec[] = [
 		source: 'src/components/callout/Callout.tsx',
 		importFrom: 'components/callout',
 		nodeId: '3897:3215',
-		content: { text: ['headline', 'subtitle'] },
 	},
 	{
 		name: 'CodeBlock',
 		source: 'src/components/code/CodeBlock.tsx',
 		importFrom: 'components/code',
 		nodeId: '3897:3223',
-		content: { text: ['description'], values: { language: '"tsx"' } },
+		content: { values: { language: '"tsx"' } },
 	},
 	{
 		name: 'FeatureItem',
 		source: 'src/components/features/FeatureItem.tsx',
 		importFrom: 'components/features',
 		nodeId: '3897:3230',
-		content: { text: ['title', 'description'], values: { image: 'image' }, item: true },
+		content: { values: { image: 'image' }, item: true },
 	},
 	{
 		name: 'Features',
@@ -154,7 +153,6 @@ export const components: ComponentSpec[] = [
 		nodeId: '3897:3334',
 		content: {
 			prop: 'input',
-			text: ['title', 'description'],
 			values: { figmaUrl: "'https://www.figma.com/design/...'" },
 		},
 	},
@@ -165,7 +163,6 @@ export const components: ComponentSpec[] = [
 		nodeId: '3897:1350',
 		// The caption is a field of the image, and a Gallery's images are those same objects.
 		content: {
-			text: ['caption'],
 			objects: { image: { fields: ['caption'], before: '...image' } },
 			item: 'image',
 		},
@@ -192,7 +189,7 @@ export const components: ComponentSpec[] = [
 		source: 'src/components/impact/ImpactItem.tsx',
 		importFrom: 'components/impact',
 		nodeId: '3897:3250',
-		content: { text: ['description'], item: true },
+		content: { item: true },
 	},
 	{
 		name: 'Impact',
@@ -201,7 +198,6 @@ export const components: ComponentSpec[] = [
 		nodeId: '3897:3254',
 		content: {
 			prop: 'input',
-			text: ['title'],
 			items: { impacts: { component: 'ImpactItem' } },
 		},
 	},
@@ -228,7 +224,7 @@ export const components: ComponentSpec[] = [
 		importFrom: 'components/results',
 		nodeId: '3897:3298',
 		figmaOnlyOptions: { direction: ['none'] },
-		content: { text: ['metric', 'headline', 'description'], item: true },
+		content: { item: true },
 	},
 	{
 		name: 'Results',
@@ -237,7 +233,6 @@ export const components: ComponentSpec[] = [
 		nodeId: '3897:3299',
 		content: {
 			prop: 'input',
-			text: ['description'],
 			items: {
 				resultItems: {
 					component: 'ResultsItem',

@@ -9,20 +9,9 @@ const instance = figma.selectedInstance;
 // Text as source code: a template literal when it spans lines.
 const str = (s: string) =>
 	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
-const titleLayer = instance.findInstance('title');
-const titleText = titleLayer.type === 'INSTANCE' ? titleLayer.findText('children') : undefined;
-const title = instance.getBoolean('show title')
-	? titleText?.type === 'TEXT'
-		? titleText.textContent
-		: undefined
-	: undefined;
-const descriptionLayer = instance.findInstance('description');
-const descriptionText =
-	descriptionLayer.type === 'INSTANCE' ? descriptionLayer.findText('children') : undefined;
+const title = instance.getBoolean('show title') ? instance.getString('title') : undefined;
 const description = instance.getBoolean('show description')
-	? descriptionText?.type === 'TEXT'
-		? descriptionText.textContent
-		: undefined
+	? instance.getString('description')
 	: undefined;
 const fields = [
 	title && `title: ${str(title)}`,

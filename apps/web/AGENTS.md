@@ -70,10 +70,9 @@ required object such as PersonalStats' `input`. BentoItem's `padding`, `gap` and
 are set on its slot in Figma and are not in the snippet: as variants they would make 1,250.
 
 Components whose content is an object or a list (most Sanity modules take one `input`) set
-`content` in `components.ts`, handled by `buildContentTemplate.ts`. `text` names strings held in
-a nested Headline or Paragraph instance, whose layer has the prop's name; `items` fills an array
+`content` in `components.ts`, handled by `buildContentTemplate.ts`. `items` fills an array
 from the instances in a slot, reading each item component marked `content.item`; `values` writes
-source for what Figma can't supply, such as an image. Fields are checked against the code's types.
+source for what Figma can't supply, such as an image. Strings are Figma text properties. Fields are checked against the code's types.
 
 ```bash
 pnpm --filter web figma:sync      # refresh properties.json from Figma (token from Infisical)

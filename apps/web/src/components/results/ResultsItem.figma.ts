@@ -10,29 +10,11 @@ const instance = figma.selectedInstance;
 const str = (s: string) =>
 	s.includes('\n') ? `\`${s.replace(/[\\`]|\$\{/g, '\\$&')}\`` : JSON.stringify(s);
 const attr = (s: string) => (/["\\\n]/.test(s) ? `{${str(s)}}` : `"${s}"`);
-const metricLayer = instance.findInstance('metric');
-const metricText = metricLayer.type === 'INSTANCE' ? metricLayer.findText('children') : undefined;
-const metric = instance.getBoolean('show metric')
-	? metricText?.type === 'TEXT'
-		? metricText.textContent
-		: undefined
-	: undefined;
+const metric = instance.getBoolean('show metric') ? instance.getString('metric') : undefined;
 const direction = instance.getEnum('direction', { none: undefined, up: 'up', down: 'down' });
-const headlineLayer = instance.findInstance('headline');
-const headlineText =
-	headlineLayer.type === 'INSTANCE' ? headlineLayer.findText('children') : undefined;
-const headline = instance.getBoolean('show headline')
-	? headlineText?.type === 'TEXT'
-		? headlineText.textContent
-		: undefined
-	: undefined;
-const descriptionLayer = instance.findInstance('description');
-const descriptionText =
-	descriptionLayer.type === 'INSTANCE' ? descriptionLayer.findText('children') : undefined;
+const headline = instance.getBoolean('show headline') ? instance.getString('headline') : undefined;
 const description = instance.getBoolean('show description')
-	? descriptionText?.type === 'TEXT'
-		? descriptionText.textContent
-		: undefined
+	? instance.getString('description')
 	: undefined;
 const attributes = [
 	metric && ` metric=${attr(metric)}`,
