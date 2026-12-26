@@ -34,6 +34,11 @@
 		cursor: pointer;
 	}
 
+	&:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
 	&[data-state='active'] {
 		color: var(--color-semantic-foreground-inverse);
 		background: var(--color-semantic-surface-dark);
@@ -49,7 +54,7 @@
 		background: var(--color-core-neutral-300);
 		border-color: var(--color-core-neutral-400);
 
-		&:hover {
+		&:hover:not(:disabled) {
 			background: var(--color-core-neutral-400);
 		}
 	}

@@ -104,6 +104,15 @@ export const InputWithError: Story = {
 	),
 };
 
+export const Disabled: Story = {
+	render: () => (
+		<Form>
+			<Input name="email" label="Email" placeholder="adoring@fan.com" disabled />
+			<TextArea name="message" label="Message" placeholder="Say hello" disabled />
+		</Form>
+	),
+};
+
 export const LabelAndFieldError: Story = {
 	name: 'Label and field error',
 	render: () => (

@@ -63,6 +63,12 @@ object prop (`objectProps`, BentoItem's `image`), and `staticProps` takes `{ exp
 required object such as PersonalStats' `input`. BentoItem's `padding`, `gap` and `isJustified`
 are set on its slot in Figma and are not in the snippet: as variants they would make 1,250.
 
+A Figma slot maps to the `ReactNode` prop of the same name. Three things may exist in Figma
+without a code prop: a state listed in `figmaOnlyProps` (Input's `state`: focus comes from the
+browser), a boolean named `show <prop>` that hides an optional text prop, and, for a component
+that only wraps another mapped one (`wraps`, DownloadButton around Button), the nested
+instance its props are read from.
+
 ```bash
 pnpm --filter web figma:sync      # refresh properties.json from Figma (token from Infisical)
 pnpm --filter web figma:generate  # rewrite every .figma.ts from props + properties.json
