@@ -76,4 +76,23 @@ describe('buildTemplate', () => {
 		const out = build([], {}, { wraps: { name: 'Button', layer: 'Button' } });
 		expect(out).toContain("figma.selectedInstance.findInstance('Button')");
 	});
+
+	it('writes {false} for a boolean that code defaults to true', () => {
+		const isOpen: FigmaProperty = { type: 'VARIANT', variantOptions: ['true', 'false'] };
+		const out = build([code('isOpen', { isBoolean: true, defaultValue: 'true' })], { isOpen });
+		expect(out).toContain("${!isOpen ? ' isOpen={false}' : ''}");
+	});
+
+	it('writes an object prop while its Figma boolean is on', () => {
+		const objectProps = { image: '{ src }' };
+		const out = build([code('image')], { image: { type: 'BOOLEAN' } }, { objectProps });
+		expect(out).toContain("${image ? ' image={{ src }}' : ''}");
+		expect(() => build([code('image')], {}, { objectProps })).toThrow(/no "image" boolean/);
+	});
+
+	it('writes static expressions, and skips the instance when there is nothing to read', () => {
+		const out = build([code('input')], {}, { staticProps: { input: { expression: 'data' } } });
+		expect(out).toContain('<Card input={data} />');
+		expect(out).not.toContain('selectedInstance');
+	});
 });

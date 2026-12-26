@@ -64,6 +64,11 @@ browser), a boolean named `show <prop>` that hides an optional text prop, and, f
 that only wraps another mapped one (`wraps`, DownloadButton around Button), the nested
 instance its props are read from.
 
+A `children` slot in Figma becomes the element's children. A Figma boolean can stand in for an
+object prop (`objectProps`, BentoItem's `image`), and `staticProps` takes `{ expression }` for a
+required object such as PersonalStats' `input`. BentoItem's `padding`, `gap` and `isJustified`
+are set on its slot in Figma and are not in the snippet: as variants they would make 1,250.
+
 ```bash
 pnpm --filter web figma:sync      # refresh properties.json from Figma (token from Infisical)
 pnpm --filter web figma:generate  # rewrite every .figma.ts from props + properties.json
@@ -334,3 +339,9 @@ isn't without saying so.
   `openGraph`/`twitter` blocks deliberately set no `title` or `description`, because Next
   fills those per route from the resolved page values — setting them at the root pins
   every page's og:title to the homepage's.
+- **The Spotify sign-in expires every six months**, counted from when Jory last approved it,
+  not from last use. The logs then show `invalid_grant`, now playing disappears from the
+  header without an error, and `lib/spotify/reportError.ts` sends an email. To fix it, run
+  `pnpm --filter web spotify:auth` and save the new `SPOTIFY_REFRESH_TOKEN` in Railway and
+  Infisical. The script's redirect URI must be listed on the app in the Spotify dashboard.
+  Agents can't run it, because it needs a person to sign in and prints a secret.

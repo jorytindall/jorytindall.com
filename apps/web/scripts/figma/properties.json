@@ -197,5 +197,76 @@
 	"3897:2827": {
 		"name": "DownloadButton",
 		"properties": {}
+	},
+	"3897:1296": {
+		"name": "BentoItem",
+		"properties": {
+			"image": {
+				"type": "BOOLEAN"
+			},
+			"children": {
+				"type": "SLOT"
+			},
+			"background": {
+				"type": "VARIANT",
+				"variantOptions": ["tertiary", "primary", "secondary", "light", "dark"]
+			},
+			"size": {
+				"type": "VARIANT",
+				"variantOptions": ["medium", "small", "large", "x-large", "full"]
+			}
+		}
+	},
+	"3897:1348": {
+		"name": "BentoBox",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			},
+			"isFullBleed": {
+				"type": "VARIANT",
+				"variantOptions": ["true", "false"]
+			}
+		}
+	},
+	"3897:2012": {
+		"name": "StatCard",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			},
+			"orientation": {
+				"type": "VARIANT",
+				"variantOptions": ["vertical", "horizontal"]
+			},
+			"variant": {
+				"type": "VARIANT",
+				"variantOptions": ["primary", "secondary"]
+			},
+			"padding": {
+				"type": "VARIANT",
+				"variantOptions": ["medium", "none", "small", "large"]
+			},
+			"gap": {
+				"type": "VARIANT",
+				"variantOptions": ["medium", "none", "small", "large"]
+			}
+		}
+	},
+	"3897:2445": {
+		"name": "NowPlaying",
+		"properties": {}
+	},
+	"3897:2878": {
+		"name": "StravaStats",
+		"properties": {}
+	},
+	"3897:2929": {
+		"name": "SpotifyStats",
+		"properties": {}
+	},
+	"3897:3041": {
+		"name": "PersonalStats",
+		"properties": {}
 	}
 }

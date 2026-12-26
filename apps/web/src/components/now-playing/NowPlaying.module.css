@@ -36,7 +36,7 @@
 .trackName {
 	font-size: 0.75rem;
 	font-weight: 500;
-	color: var(--color-semantic-foreground-secondary);
+	color: var(--color-semantic-foreground-primary);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -44,7 +44,7 @@
 
 .artistName {
 	font-size: 0.625rem;
-	color: var(--color-semantic-foreground-secondary);
+	color: var(--color-semantic-foreground-primary);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;

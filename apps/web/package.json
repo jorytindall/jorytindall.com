@@ -21,7 +21,8 @@
 		"figma:generate": "node scripts/figma/generate.ts",
 		"figma:sync": "infisical run -- node scripts/figma/sync.ts",
 		"figma:parse": "figma connect parse",
-		"figma:publish": "infisical run -- figma connect publish --force"
+		"figma:publish": "infisical run -- figma connect publish --force",
+		"spotify:auth": "infisical run -- node scripts/spotify/auth.ts"
 	},
 	"dependencies": {
 		"@date-fns/tz": "^1.5.0",

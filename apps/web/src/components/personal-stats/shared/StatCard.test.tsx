@@ -27,4 +27,9 @@ describe('StatCard', () => {
 			'gapNone',
 		);
 	});
+
+	it('removes the padding when padding is "none"', () => {
+		render(<StatCard padding="none">content</StatCard>);
+		expect(screen.getByText('content')).toHaveClass('paddingNone');
+	});
 });
