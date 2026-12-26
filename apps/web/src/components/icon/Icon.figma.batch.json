@@ -1,0 +1,149 @@
+{
+	"templateFile": "./Icon.figma.batch.ts",
+	"components": [
+		{
+			"name": "arrow-square-down",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1746-72"
+		},
+		{
+			"name": "arrow-square-up",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1746-73"
+		},
+		{
+			"name": "chevron-left",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-245"
+		},
+		{
+			"name": "chevron-right",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-249"
+		},
+		{
+			"name": "computer",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1719-511"
+		},
+		{
+			"name": "expand",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1744-87"
+		},
+		{
+			"name": "fast-forward",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-272"
+		},
+		{
+			"name": "grid",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1494-1130"
+		},
+		{
+			"name": "info",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1494-1106"
+		},
+		{
+			"name": "list",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1494-1119"
+		},
+		{
+			"name": "menu",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1708-1388"
+		},
+		{
+			"name": "moon",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1707-1342"
+		},
+		{
+			"name": "music",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-297"
+		},
+		{
+			"name": "next",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-264"
+		},
+		{
+			"name": "pause",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-256"
+		},
+		{
+			"name": "play",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-252"
+		},
+		{
+			"name": "previous",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-260"
+		},
+		{
+			"name": "rewind",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-268"
+		},
+		{
+			"name": "spotify",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-238"
+		},
+		{
+			"name": "strava",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-241"
+		},
+		{
+			"name": "sun",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=1707-1335"
+		},
+		{
+			"name": "volume",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-278"
+		},
+		{
+			"name": "volume-low",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-283"
+		},
+		{
+			"name": "volume-off",
+			"component": "Icon",
+			"source": "https://github.com/jorytindall/jorytindall.com/blob/main/apps/web/src/components/icon/Icon.tsx",
+			"url": "https://www.figma.com/design/bh20MATal2g0XRfQVYFZV9/Jory-Tindall?node-id=3885-290"
+		}
+	]
+}

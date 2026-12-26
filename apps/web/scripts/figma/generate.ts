@@ -4,6 +4,14 @@ import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
 import { buildTemplate } from './buildTemplate.ts';
 import { components } from './components.ts';
+import {
+	CODE_ONLY_ICONS,
+	ICON_BATCH_FILE,
+	ICON_SOURCE,
+	buildIconBatch,
+	readIconNames,
+	type IconSnapshot,
+} from './icons.ts';
 import { readProps } from './readProps.ts';
 import type { FigmaSnapshot } from './types.ts';
 
@@ -16,7 +24,7 @@ export interface GeneratedFile {
 	codeOnly: string[];
 }
 
-/** Builds every `.figma.ts` in memory. Throws on the first component that drifted. */
+/** Builds every generated file in memory. Throws on the first component that drifted. */
 export async function generateAll(): Promise<GeneratedFile[]> {
 	const snapshot: FigmaSnapshot = JSON.parse(
 		readFileSync(path.join(here, 'properties.json'), 'utf8'),
@@ -43,6 +51,18 @@ export async function generateAll(): Promise<GeneratedFile[]> {
 		});
 		out.push({ file, content, codeOnly });
 	}
+	const iconSnapshot: IconSnapshot = JSON.parse(
+		readFileSync(path.join(here, 'icons.json'), 'utf8'),
+	);
+	const iconFile = path.join(webRoot, ICON_BATCH_FILE);
+	out.push({
+		file: iconFile,
+		content: await prettier.format(
+			buildIconBatch(readIconNames(path.join(webRoot, ICON_SOURCE)), iconSnapshot),
+			{ ...prettierConfig, plugins: [], filepath: iconFile },
+		),
+		codeOnly: CODE_ONLY_ICONS,
+	});
 	return out;
 }
 
@@ -50,7 +70,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	for (const { file, content, codeOnly } of await generateAll()) {
 		writeFileSync(file, content);
 		console.log(
-			`${path.relative(webRoot, file)}  (code-only props: ${codeOnly.join(', ') || 'none'})`,
+			`${path.relative(webRoot, file)}  (code only: ${codeOnly.join(', ') || 'none'})`,
 		);
 	}
 }

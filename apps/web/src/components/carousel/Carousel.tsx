@@ -2,6 +2,7 @@
 
 import { Children, useCallback, useSyncExternalStore } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
+import { Icon } from 'components/icon';
 import { getClasses } from 'utils/getClasses';
 import styles from './Carousel.module.css';
 
@@ -122,15 +123,7 @@ export const Carousel = ({ children, options, label = 'Images', className }: Car
 				aria-label="Previous slide"
 				type="button"
 			>
-				<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-					<path
-						d="M12.5 15L7.5 10L12.5 5"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					/>
-				</svg>
+				<Icon name="chevron-left" size={20} />
 			</button>
 
 			<button
@@ -144,15 +137,7 @@ export const Carousel = ({ children, options, label = 'Images', className }: Car
 				aria-label="Next slide"
 				type="button"
 			>
-				<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-					<path
-						d="M7.5 15L12.5 10L7.5 5"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					/>
-				</svg>
+				<Icon name="chevron-right" size={20} />
 			</button>
 
 			<div className={styles.dots}>

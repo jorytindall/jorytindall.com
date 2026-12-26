@@ -1,4 +1,4 @@
-import { TbMusic } from 'react-icons/tb';
+import { Icon } from 'components/icon';
 import { getSanityFileUrl } from 'utils/getSanityFileUrl';
 import type { AudioRef, RangeRef, Track } from './types';
 import styles from './Playlist.module.css';
@@ -50,7 +50,7 @@ export const DisplayTrack = ({
 				{currentTrack.artist && <p className={styles.artist}>By {currentTrack.artist}</p>}
 				{trackCount > 1 && (
 					<p className={styles.trackNumber}>
-						<TbMusic aria-hidden />
+						<Icon name="music" />
 						{trackIndex + 1} / {trackCount}
 					</p>
 				)}

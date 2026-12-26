@@ -8,6 +8,7 @@ on:
             - main
         paths:
             - 'apps/web/src/components/**/*.figma.ts'
+            - 'apps/web/src/components/**/*.figma.batch.*'
             - 'apps/web/figma.config.json'
             - '.github/workflows/figma-code-connect.yml'
     workflow_dispatch: {}

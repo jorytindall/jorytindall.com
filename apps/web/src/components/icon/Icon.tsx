@@ -3,16 +3,16 @@ import { icons, type IconName } from './icons';
 
 export interface IconProps {
 	name: IconName;
-	/** Width and height in pixels. */
-	size?: number;
-	/** Any CSS colour. Defaults to the surrounding text colour. */
+	/** Width and height: pixels, or a CSS length such as `1em` to follow the text. */
+	size?: number | string;
+	/** Any CSS colour. Defaults to the surrounding text colour, or what `className` sets. */
 	color?: string;
 	/** Announced to screen readers. Leave out for a decorative icon. */
 	label?: string;
 	className?: string;
 }
 
-export const Icon = ({ name, size = 24, color = 'currentColor', label, className }: IconProps) => {
+export const Icon = ({ name, size = 24, color, label, className }: IconProps) => {
 	const icon: IconDefinition | undefined = icons[name];
 
 	if (!icon) {
@@ -26,7 +26,7 @@ export const Icon = ({ name, size = 24, color = 'currentColor', label, className
 			viewBox={icon.viewBox ?? '0 0 24 24'}
 			fill="currentColor"
 			className={className}
-			style={{ color }}
+			style={color ? { color } : undefined}
 			{...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
 		>
 			{icon.content}

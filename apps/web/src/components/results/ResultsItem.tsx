@@ -1,5 +1,5 @@
+import { Icon } from 'components/icon';
 import { Headline, Paragraph } from 'components/typography';
-import { ArrowDownSquare, ArrowUpSquare } from './Arrows';
 import styles from './ResultsItem.module.css';
 
 export interface ResultsItemProps {
@@ -19,8 +19,8 @@ export const ResultsItem = ({ metric, direction, headline, description }: Result
 					<Headline tag="p" size="h1" collapse>
 						{metric}
 					</Headline>
-					{direction === 'up' && <ArrowUpSquare label="Increase" />}
-					{direction === 'down' && <ArrowDownSquare label="Decrease" />}
+					{direction === 'up' && <Icon name="arrow-square-up" label="Increase" />}
+					{direction === 'down' && <Icon name="arrow-square-down" label="Decrease" />}
 				</span>
 			)}
 			{headline && (
