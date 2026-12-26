@@ -72,6 +72,13 @@ describe('buildTemplate', () => {
 		);
 	});
 
+	it('leaves out a text prop that still has the code default', () => {
+		const out = build([code('heading', { defaultValue: 'Projects' })], {
+			heading: { type: 'TEXT' },
+		});
+		expect(out).toContain("heading !== 'Projects' ? figma.code` heading=");
+	});
+
 	it('reads a wrapper’s props from the nested instance', () => {
 		const out = build([], {}, { wraps: { name: 'Button', layer: 'Button' } });
 		expect(out).toContain("figma.selectedInstance.findInstance('Button')");

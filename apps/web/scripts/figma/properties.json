@@ -498,5 +498,174 @@
 	"3897:2827": {
 		"name": "DownloadButton",
 		"properties": {}
+	},
+	"390:45": {
+		"name": "PageTitle",
+		"properties": {
+			"title": {
+				"type": "TEXT"
+			},
+			"megaTitle": {
+				"type": "TEXT"
+			},
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"show megaTitle": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:2219": {
+		"name": "Header",
+		"properties": {
+			"overlay": {
+				"type": "VARIANT",
+				"variantOptions": ["true", "false"]
+			}
+		}
+	},
+	"3897:1313": {
+		"name": "NavItem",
+		"properties": {
+			"text": {
+				"type": "TEXT"
+			},
+			"isActive": {
+				"type": "VARIANT",
+				"variantOptions": ["false", "true"]
+			}
+		}
+	},
+	"3897:2043": {
+		"name": "ThemePicker",
+		"properties": {
+			"theme": {
+				"type": "VARIANT",
+				"variantOptions": ["light", "dark", "system"]
+			}
+		}
+	},
+	"54:89": {
+		"name": "Footer",
+		"properties": {}
+	},
+	"3897:1088": {
+		"name": "Person",
+		"properties": {
+			"name": {
+				"type": "TEXT"
+			},
+			"instrument": {
+				"type": "TEXT"
+			},
+			"show instrument": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:1112": {
+		"name": "EventList",
+		"properties": {
+			"emptyMessage": {
+				"type": "TEXT"
+			},
+			"isEmpty": {
+				"type": "VARIANT",
+				"variantOptions": ["false", "true"]
+			}
+		}
+	},
+	"3897:1297": {
+		"name": "BlogTitle",
+		"properties": {
+			"featuredImage": {
+				"type": "BOOLEAN"
+			},
+			"categories": {
+				"type": "BOOLEAN"
+			},
+			"title": {
+				"type": "TEXT"
+			}
+		}
+	},
+	"391:2803": {
+		"name": "PortfolioTitle",
+		"properties": {
+			"title": {
+				"type": "TEXT"
+			},
+			"overview": {
+				"type": "TEXT"
+			},
+			"show overview": {
+				"type": "BOOLEAN"
+			},
+			"parentProject": {
+				"type": "BOOLEAN"
+			},
+			"client": {
+				"type": "BOOLEAN"
+			},
+			"externalLink": {
+				"type": "BOOLEAN"
+			},
+			"types": {
+				"type": "BOOLEAN"
+			},
+			"roles": {
+				"type": "BOOLEAN"
+			},
+			"tools": {
+				"type": "BOOLEAN"
+			},
+			"timeline": {
+				"type": "BOOLEAN"
+			},
+			"image": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:3672": {
+		"name": "PortfolioList",
+		"properties": {}
+	},
+	"3897:3692": {
+		"name": "ProjectChapters",
+		"properties": {
+			"heading": {
+				"type": "TEXT"
+			}
+		}
+	},
+	"3898:416": {
+		"name": "NewsletterSubscriptionForm",
+		"properties": {
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["default", "error"]
+			}
+		}
+	},
+	"3898:451": {
+		"name": "PasswordGate",
+		"properties": {
+			"title": {
+				"type": "TEXT"
+			},
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["default", "error"]
+			}
+		}
+	},
+	"3898:1497": {
+		"name": "Resume",
+		"properties": {}
 	}
 }

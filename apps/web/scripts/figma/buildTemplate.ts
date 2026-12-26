@@ -175,7 +175,9 @@ export function buildTemplate(
 				attrs.push(
 					figma[`show ${figmaName}`]
 						? `\${instance.getBoolean(${q(`show ${figmaName}`)}) ? figma.code\` ${figmaName}="\${${v}}"\` : ''}`
-						: ` ${figmaName}="\${${v}}"`,
+						: code.defaultValue
+							? `\${${v} !== ${q(code.defaultValue)} ? figma.code\` ${figmaName}="\${${v}}"\` : ''}`
+							: ` ${figmaName}="\${${v}}"`,
 				);
 			}
 		} else if (prop.type === 'SLOT') {

@@ -333,6 +333,125 @@ export const components: ComponentSpec[] = [
 		wraps: { name: 'Button', layer: 'Button' },
 		staticProps: { assetRef: 'file-id-pdf' },
 	},
+	{
+		name: 'PageTitle',
+		source: 'src/components/page-title/PageTitle.tsx',
+		importFrom: 'components/page-title',
+		nodeId: '390:45',
+	},
+	{
+		name: 'Header',
+		source: 'src/components/navigation/header/index.tsx',
+		importFrom: 'components/navigation',
+		nodeId: '3897:2219',
+		staticProps: {
+			personalStats: { expression: 'personalStats' },
+			links: { expression: 'links' },
+		},
+		// Whether the menu is open is Header's own state.
+		figmaOnlyProps: { overlay: { true: '', false: '' } },
+	},
+	{
+		name: 'NavItem',
+		source: 'src/components/navigation/header/NavItem.tsx',
+		importFrom: 'components/navigation/header/NavItem',
+		nodeId: '3897:1313',
+		staticProps: { slug: '/portfolio' },
+		// Active comes from the current path.
+		figmaOnlyProps: { isActive: { true: '', false: '' } },
+	},
+	{
+		name: 'ThemePicker',
+		source: 'src/components/navigation/header/ThemePicker.tsx',
+		importFrom: 'components/navigation/header/ThemePicker',
+		nodeId: '3897:2043',
+		// The theme comes from next-themes.
+		figmaOnlyProps: { theme: { light: '', dark: '', system: '' } },
+	},
+	{
+		name: 'Footer',
+		source: 'src/components/navigation/footer/index.tsx',
+		importFrom: 'components/navigation',
+		nodeId: '54:89',
+		staticProps: {
+			socialLinks: { expression: 'socialLinks' },
+			internalLinks: { expression: 'internalLinks' },
+		},
+	},
+	{
+		name: 'Person',
+		source: 'src/components/person/index.tsx',
+		importFrom: 'components/person',
+		nodeId: '3897:1088',
+		staticProps: { image: { expression: 'image' } },
+	},
+	{
+		name: 'EventList',
+		source: 'src/components/event/EventList.tsx',
+		importFrom: 'components/event',
+		nodeId: '3897:1112',
+		staticProps: { events: { expression: 'events' } },
+		// Code shows the message when `events` is empty.
+		figmaOnlyProps: { isEmpty: { true: '', false: '' } },
+	},
+	{
+		name: 'BlogTitle',
+		source: 'src/components/blog/BlogTitle.tsx',
+		importFrom: 'components/blog',
+		nodeId: '3897:1297',
+		objectProps: { featuredImage: 'featuredImage', categories: 'categories' },
+	},
+	{
+		name: 'PortfolioTitle',
+		source: 'src/components/portfolio/PortfolioTitle.tsx',
+		importFrom: 'components/portfolio',
+		nodeId: '391:2803',
+		objectProps: {
+			timeline: 'timeline',
+			types: 'types',
+			externalLink: 'externalLink',
+			roles: 'roles',
+			client: 'client',
+			tools: 'tools',
+			parentProject: 'parentProject',
+			image: 'image',
+		},
+	},
+	{
+		name: 'PortfolioList',
+		source: 'src/components/portfolio/PortfolioList.tsx',
+		importFrom: 'components/portfolio',
+		nodeId: '3897:3672',
+		staticProps: { input: { expression: 'portfolioList' } },
+	},
+	{
+		name: 'ProjectChapters',
+		source: 'src/components/portfolio/ProjectChapters.tsx',
+		importFrom: 'components/portfolio',
+		nodeId: '3897:3692',
+		staticProps: { chapters: { expression: 'chapters' } },
+	},
+	{
+		name: 'NewsletterSubscriptionForm',
+		source: 'src/components/newsletter-subscription/NewsletterSubscriptionForm.tsx',
+		importFrom: 'components/newsletter-subscription',
+		nodeId: '3898:416',
+		figmaOnlyProps: { state: { default: '', error: '' } },
+	},
+	{
+		name: 'PasswordGate',
+		source: 'src/components/password-gate/PasswordGate.tsx',
+		importFrom: 'components/password-gate',
+		nodeId: '3898:451',
+		figmaOnlyProps: { state: { default: '', error: '' } },
+	},
+	{
+		name: 'Resume',
+		source: 'src/components/resume/Resume.tsx',
+		importFrom: 'components/resume',
+		nodeId: '3898:1497',
+		staticProps: { resume: { expression: 'resume' } },
+	},
 ];
 
 export const FIGMA_FILE_KEY = 'bh20MATal2g0XRfQVYFZV9';

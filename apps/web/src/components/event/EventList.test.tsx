@@ -22,6 +22,6 @@ describe('EventList', () => {
 
 	it('shows the empty message', () => {
 		render(<EventList events={[]} emptyMessage="Nothing booked" />);
-		expect(screen.getByText('Nothing booked')).toBeInTheDocument();
+		expect(screen.getByText('Nothing booked')).toHaveClass('noEvents');
 	});
 });
