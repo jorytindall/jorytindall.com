@@ -159,5 +159,190 @@
 	"3897:3041": {
 		"name": "PersonalStats",
 		"properties": {}
+	},
+	"675:212": {
+		"name": "Banner",
+		"properties": {
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"show content": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:2624": {
+		"name": "Blockquote",
+		"properties": {
+			"children": {
+				"type": "TEXT"
+			}
+		}
+	},
+	"3897:3215": {
+		"name": "Callout",
+		"properties": {
+			"show headline": {
+				"type": "BOOLEAN"
+			},
+			"show subtitle": {
+				"type": "BOOLEAN"
+			},
+			"children": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:3223": {
+		"name": "CodeBlock",
+		"properties": {
+			"showLineNumbers": {
+				"type": "BOOLEAN"
+			},
+			"code": {
+				"type": "TEXT"
+			},
+			"show description": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:3230": {
+		"name": "FeatureItem",
+		"properties": {
+			"image": {
+				"type": "BOOLEAN"
+			},
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"show description": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:3236": {
+		"name": "Features",
+		"properties": {
+			"featureItems": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:3334": {
+		"name": "FigmaEmbed",
+		"properties": {
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"show description": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:1350": {
+		"name": "GalleryItem",
+		"properties": {
+			"show caption": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:1354": {
+		"name": "FullWidthImage",
+		"properties": {}
+	},
+	"3897:2614": {
+		"name": "Gallery",
+		"properties": {
+			"images": {
+				"type": "SLOT"
+			},
+			"columns": {
+				"type": "VARIANT",
+				"variantOptions": ["1", "2", "3", "4", "5", "6", "7", "8"]
+			}
+		}
+	},
+	"3897:3250": {
+		"name": "ImpactItem",
+		"properties": {
+			"value": {
+				"type": "TEXT"
+			},
+			"show value": {
+				"type": "BOOLEAN"
+			},
+			"show description": {
+				"type": "BOOLEAN"
+			}
+		}
+	},
+	"3897:3254": {
+		"name": "Impact",
+		"properties": {
+			"show title": {
+				"type": "BOOLEAN"
+			},
+			"impacts": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:3477": {
+		"name": "Playlist",
+		"properties": {
+			"title": {
+				"type": "TEXT"
+			},
+			"artist": {
+				"type": "TEXT"
+			},
+			"show artist": {
+				"type": "BOOLEAN"
+			},
+			"tracks": {
+				"type": "VARIANT",
+				"variantOptions": ["multiple", "single"]
+			}
+		}
+	},
+	"3897:3298": {
+		"name": "ResultsItem",
+		"properties": {
+			"show metric": {
+				"type": "BOOLEAN"
+			},
+			"show headline": {
+				"type": "BOOLEAN"
+			},
+			"show description": {
+				"type": "BOOLEAN"
+			},
+			"direction": {
+				"type": "VARIANT",
+				"variantOptions": ["none", "up", "down"]
+			}
+		}
+	},
+	"3897:3299": {
+		"name": "Results",
+		"properties": {
+			"show description": {
+				"type": "BOOLEAN"
+			},
+			"resultItems": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:2623": {
+		"name": "Video",
+		"properties": {
+			"source": {
+				"type": "VARIANT",
+				"variantOptions": ["youTube", "mux"]
+			}
+		}
 	}
 }

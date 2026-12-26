@@ -7,10 +7,6 @@
 	flex-direction: column;
 	gap: 2rem;
 
-	& h5 {
-		color: var(--color-core-neutral-100);
-	}
-
 	& div {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));

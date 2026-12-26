@@ -105,6 +105,154 @@ export const components: ComponentSpec[] = [
 		nodeId: '3897:3041',
 		staticProps: { input: { expression: 'personalStats' } },
 	},
+	{
+		name: 'Banner',
+		source: 'src/components/banner/Banner.tsx',
+		importFrom: 'components/banner',
+		nodeId: '675:212',
+		content: { text: ['title'], values: { content: 'content' } },
+	},
+	{
+		name: 'Blockquote',
+		source: 'src/components/blockquote/index.tsx',
+		importFrom: 'components/blockquote',
+		nodeId: '3897:2624',
+		content: { stripQuotes: ['children'] },
+	},
+	{
+		name: 'Callout',
+		source: 'src/components/callout/Callout.tsx',
+		importFrom: 'components/callout',
+		nodeId: '3897:3215',
+		content: { text: ['headline', 'subtitle'] },
+	},
+	{
+		name: 'CodeBlock',
+		source: 'src/components/code/CodeBlock.tsx',
+		importFrom: 'components/code',
+		nodeId: '3897:3223',
+		content: { text: ['description'], values: { language: '"tsx"' } },
+	},
+	{
+		name: 'FeatureItem',
+		source: 'src/components/features/FeatureItem.tsx',
+		importFrom: 'components/features',
+		nodeId: '3897:3230',
+		content: { text: ['title', 'description'], values: { image: 'image' }, item: true },
+	},
+	{
+		name: 'Features',
+		source: 'src/components/features/Features.tsx',
+		importFrom: 'components/features',
+		nodeId: '3897:3236',
+		content: { prop: 'input', items: { featureItems: { component: 'FeatureItem' } } },
+	},
+	{
+		name: 'FigmaEmbed',
+		source: 'src/components/figma-embed/FigmaEmbed.tsx',
+		importFrom: 'components/figma-embed',
+		nodeId: '3897:3334',
+		content: {
+			prop: 'input',
+			text: ['title', 'description'],
+			values: { figmaUrl: "'https://www.figma.com/design/...'" },
+		},
+	},
+	{
+		name: 'GalleryItem',
+		source: 'src/components/gallery/GalleryItem.tsx',
+		importFrom: 'components/gallery',
+		nodeId: '3897:1350',
+		// The caption is a field of the image, and a Gallery's images are those same objects.
+		content: {
+			text: ['caption'],
+			objects: { image: { fields: ['caption'], before: '...image' } },
+			item: 'image',
+		},
+	},
+	{
+		name: 'FullWidthImage',
+		source: 'src/components/gallery/FullWidthImage.tsx',
+		importFrom: 'components/gallery',
+		nodeId: '3897:1354',
+		content: {
+			prop: 'input',
+			values: { image: 'image', alternativeText: "'Describe the image'" },
+		},
+	},
+	{
+		name: 'Gallery',
+		source: 'src/components/gallery/Gallery.tsx',
+		importFrom: 'components/gallery',
+		nodeId: '3897:2614',
+		content: { prop: 'input', items: { images: { component: 'GalleryItem' } } },
+	},
+	{
+		name: 'ImpactItem',
+		source: 'src/components/impact/ImpactItem.tsx',
+		importFrom: 'components/impact',
+		nodeId: '3897:3250',
+		content: { text: ['description'], item: true },
+	},
+	{
+		name: 'Impact',
+		source: 'src/components/impact/Impact.tsx',
+		importFrom: 'components/impact',
+		nodeId: '3897:3254',
+		content: {
+			prop: 'input',
+			text: ['title'],
+			items: { impacts: { component: 'ImpactItem' } },
+		},
+	},
+	{
+		name: 'Playlist',
+		source: 'src/components/audio/playlist/index.tsx',
+		importFrom: 'components/audio',
+		nodeId: '3897:3477',
+		// Figma's `tracks` variant only says whether there is more than one track.
+		content: {
+			objects: {
+				tracks: {
+					fields: ['title', 'artist'],
+					after: 'file',
+					list: true,
+					rest: { multiple: '...moreTracks', single: '' },
+				},
+			},
+		},
+	},
+	{
+		name: 'ResultsItem',
+		source: 'src/components/results/ResultsItem.tsx',
+		importFrom: 'components/results',
+		nodeId: '3897:3298',
+		figmaOnlyOptions: { direction: ['none'] },
+		content: { text: ['metric', 'headline', 'description'], item: true },
+	},
+	{
+		name: 'Results',
+		source: 'src/components/results/Results.tsx',
+		importFrom: 'components/results',
+		nodeId: '3897:3299',
+		content: {
+			prop: 'input',
+			text: ['description'],
+			items: {
+				resultItems: {
+					component: 'ResultsItem',
+					rename: { direction: 'percentageDirection' },
+				},
+			},
+		},
+	},
+	{
+		name: 'Video',
+		source: 'src/components/video/index.tsx',
+		importFrom: 'components/video',
+		nodeId: '3897:2623',
+		content: { values: { youTubeId: '"VIDEO_ID"' } },
+	},
 ];
 
 export const FIGMA_FILE_KEY = 'bh20MATal2g0XRfQVYFZV9';
