@@ -454,8 +454,12 @@
 			}
 		}
 	},
-	"3897:2815": {
+	"30:14": {
 		"name": "Avatar",
+		"properties": {}
+	},
+	"3897:2815": {
+		"name": "AvatarLink",
 		"properties": {}
 	},
 	"3897:2877": {
