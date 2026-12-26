@@ -55,6 +55,21 @@ describe('Input', () => {
 		expect(onChange).toHaveBeenCalled();
 	});
 
+	it('can be disabled, alone or with react-hook-form', () => {
+		const Registered = () => {
+			const { register } = useForm();
+			return <TextArea name="message" label="Message" register={register} disabled />;
+		};
+		render(
+			<>
+				<Input name="email" label="Email" disabled />
+				<Registered />
+			</>,
+		);
+		expect(screen.getByLabelText('Email')).toBeDisabled();
+		expect(screen.getByLabelText('Message')).toBeDisabled();
+	});
+
 	it('shows any error type, not only required and minLength', () => {
 		render(
 			<Input

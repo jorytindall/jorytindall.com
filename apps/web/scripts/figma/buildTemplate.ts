@@ -291,10 +291,15 @@ function render(
 	jsx: string,
 	itemFields?: string,
 ) {
+	const instanceLines = spec.wraps
+		? `const wrapped = figma.selectedInstance.findInstance(${q(spec.wraps.layer)});
+if (wrapped.type !== 'INSTANCE') throw new Error(${q(`${spec.name} has no ${spec.wraps.layer} layer`)});
+const instance = wrapped;`
+		: 'const instance = figma.selectedInstance;';
 	// A component with nothing to read (NowPlaying) has no use for the instance.
 	const body =
 		declarations.includes('instance') || spec.wraps
-			? `const instance = figma.selectedInstance${spec.wraps ? `.findInstance(${q(spec.wraps.layer)})` : ''};\n\n${declarations}`
+			? `${instanceLines}\n\n${declarations}`
 			: declarations;
 	return `// url=${FIGMA_FILE_URL}?node-id=${spec.nodeId.replace(':', '-')}
 // source=${SOURCE_BASE_URL}${spec.source}

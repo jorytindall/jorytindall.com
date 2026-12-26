@@ -344,5 +344,142 @@
 				"variantOptions": ["youTube", "mux"]
 			}
 		}
+	},
+	"366:370": {
+		"name": "Label",
+		"properties": {
+			"children": {
+				"type": "TEXT"
+			}
+		}
+	},
+	"3897:2052": {
+		"name": "FieldError",
+		"properties": {
+			"children": {
+				"type": "TEXT"
+			}
+		}
+	},
+	"3897:2074": {
+		"name": "Input",
+		"properties": {
+			"label": {
+				"type": "TEXT"
+			},
+			"placeholder": {
+				"type": "TEXT"
+			},
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["default", "focus", "error"]
+			},
+			"disabled": {
+				"type": "VARIANT",
+				"variantOptions": ["false", "true"]
+			}
+		}
+	},
+	"3897:2109": {
+		"name": "TextArea",
+		"properties": {
+			"label": {
+				"type": "TEXT"
+			},
+			"placeholder": {
+				"type": "TEXT"
+			},
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["default", "focus", "error"]
+			},
+			"disabled": {
+				"type": "VARIANT",
+				"variantOptions": ["false", "true"]
+			}
+		}
+	},
+	"3897:2669": {
+		"name": "Tabs",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:2657": {
+		"name": "TabsList",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:2656": {
+		"name": "TabsTrigger",
+		"properties": {
+			"children": {
+				"type": "TEXT"
+			},
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["active", "inactive"]
+			},
+			"disabled": {
+				"type": "VARIANT",
+				"variantOptions": ["false", "true"]
+			}
+		}
+	},
+	"3897:2665": {
+		"name": "TabsContent",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:2687": {
+		"name": "ListItem",
+		"properties": {
+			"title": {
+				"type": "TEXT"
+			},
+			"children": {
+				"type": "SLOT"
+			},
+			"state": {
+				"type": "VARIANT",
+				"variantOptions": ["default", "hover"]
+			}
+		}
+	},
+	"3897:2815": {
+		"name": "Avatar",
+		"properties": {}
+	},
+	"3897:2877": {
+		"name": "Carousel",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			},
+			"position": {
+				"type": "VARIANT",
+				"variantOptions": ["start", "middle", "end", "single"]
+			}
+		}
+	},
+	"3897:2820": {
+		"name": "ButtonGroup",
+		"properties": {
+			"children": {
+				"type": "SLOT"
+			}
+		}
+	},
+	"3897:2827": {
+		"name": "DownloadButton",
+		"properties": {}
 	}
 }

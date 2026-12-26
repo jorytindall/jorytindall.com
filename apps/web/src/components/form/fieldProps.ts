@@ -11,6 +11,7 @@ export interface FieldProps {
 	id?: string;
 	placeholder?: string;
 	required?: boolean;
+	disabled?: boolean;
 	autoFocus?: boolean;
 	register?: UseFormRegister<any>;
 	validationSchema?: RegisterOptions;

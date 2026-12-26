@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import prettier from 'prettier';
+import type ts from 'typescript';
 import { buildTemplate } from './buildTemplate.ts';
 import { components } from './components.ts';
 import {
@@ -12,7 +13,7 @@ import {
 	readIconNames,
 	type IconSnapshot,
 } from './icons.ts';
-import { readProps } from './readProps.ts';
+import { createProgram, readProps } from './readProps.ts';
 import type { ComponentSpec, FigmaSnapshot } from './types.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -25,22 +26,26 @@ export interface GeneratedFile {
 }
 
 /** A wrapper's snippet uses the wrapped component's Figma properties, rules and defaults. */
-function buildWrapper(spec: ComponentSpec, sourcePath: string, snapshot: FigmaSnapshot) {
+function buildWrapper(
+	program: ts.Program,
+	spec: ComponentSpec,
+	sourcePath: string,
+	snapshot: FigmaSnapshot,
+) {
 	const inner = components.find((c) => c.name === spec.wraps?.name);
 	if (!inner) throw new Error(`${spec.name} wraps ${spec.wraps?.name}, which is not mapped`);
 	const own = Object.keys(snapshot[spec.nodeId].properties);
 	if (own.length)
 		throw new Error(`${spec.name} is a wrapper, so Figma can't add properties: ${own}`);
-	const innerDefaults = new Map(
-		readProps(path.join(webRoot, inner.source), inner.name).map((p) => [
-			p.name,
-			p.defaultValue,
-		]),
-	);
-	const props = readProps(sourcePath, spec.name).map((p) => ({
-		...p,
-		defaultValue: p.defaultValue ?? innerDefaults.get(p.name),
-	}));
+	const innerProps = readProps(program, path.join(webRoot, inner.source), inner.name);
+	const innerIndex = (name: string) => innerProps.findIndex((p) => p.name === name);
+	// Omit<> gives the props no stable order, so follow the wrapped component's.
+	const props = readProps(program, sourcePath, spec.name)
+		.sort((a, b) => innerIndex(a.name) - innerIndex(b.name))
+		.map((p) => ({
+			...p,
+			defaultValue: p.defaultValue ?? innerProps[innerIndex(p.name)]?.defaultValue,
+		}));
 	return buildTemplate({ ...inner, ...spec }, props, snapshot[inner.nodeId].properties);
 }
 
@@ -51,6 +56,7 @@ export async function generateAll(): Promise<GeneratedFile[]> {
 	);
 	const prettierConfig = (await prettier.resolveConfig(path.join(webRoot, 'x.ts'))) ?? {};
 	const out: GeneratedFile[] = [];
+	const program = createProgram(components.map((c) => path.join(webRoot, c.source)));
 	for (const spec of components) {
 		const figma = snapshot[spec.nodeId];
 		if (!figma)
@@ -59,13 +65,21 @@ export async function generateAll(): Promise<GeneratedFile[]> {
 			);
 		const sourcePath = path.join(webRoot, spec.source);
 		const { template, codeOnly } = spec.wraps
-			? buildWrapper(spec, sourcePath, snapshot)
-			: buildTemplate(spec, readProps(sourcePath, spec.name), figma.properties, (name) => {
-					const found = components.find((c) => c.name === name);
-					return (
-						found && { spec: found, figma: snapshot[found.nodeId]?.properties ?? {} }
-					);
-				});
+			? buildWrapper(program, spec, sourcePath, snapshot)
+			: buildTemplate(
+					spec,
+					readProps(program, sourcePath, spec.name),
+					figma.properties,
+					(name) => {
+						const found = components.find((c) => c.name === name);
+						return (
+							found && {
+								spec: found,
+								figma: snapshot[found.nodeId]?.properties ?? {},
+							}
+						);
+					},
+				);
 		const file = path.join(path.dirname(sourcePath), `${spec.name}.figma.ts`);
 		const content = await prettier.format(template, {
 			...prettierConfig,
