@@ -7,7 +7,7 @@
 .primary {
 	font-family: var(--typography-font-family-body);
 	color: var(--color-core-neutral-600);
-	line-height: 1.8;
+	line-height: var(--typography-line-height-body);
 	margin: 1rem 0;
 	font-size: var(--typography-font-size-body-primary);
 }
@@ -15,7 +15,7 @@
 .secondary {
 	font-family: var(--typography-font-family-body);
 	color: var(--color-core-neutral-600);
-	line-height: 1.8;
+	line-height: var(--typography-line-height-body);
 	margin: 1rem 0;
 	font-size: var(--typography-font-size-body-secondary);
 }
@@ -23,7 +23,7 @@
 .lead {
 	font-family: var(--typography-font-family-body);
 	color: var(--color-core-neutral-600);
-	line-height: 1.8;
+	line-height: var(--typography-line-height-body);
 	margin: 1rem 0;
 	font-size: var(--typography-font-size-body-lead);
 }

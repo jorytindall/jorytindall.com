@@ -52,8 +52,8 @@ component's `<Name>Props` with the TypeScript compiler and the Figma component p
 stored in `scripts/figma/properties.json`, and maps every prop whose name exists on both
 sides. Code-only props (handlers, `className`, `href`, form plumbing) drop out because
 Figma has no property for them. Variant values must match in both directions, a prop is
-left out of the snippet when it equals the component's default, and a `ReactNode` prop maps
-to a Figma instance swap. Anything that can't be read from the code goes in
+left out of the snippet when it equals the component's default, a `ReactNode` prop maps
+to a Figma instance swap, and a `boolean` prop maps to a `true`/`false` variant. Anything that can't be read from the code goes in
 `scripts/figma/components.ts`: the Figma node, the text layer used for `children`, Figma
 options with no code value (Button's `iconPosition: none`), defaults that depend on another
 prop (Badge's `appearance`) and props that only apply while another prop is set.

@@ -1,4 +1,9 @@
 {
+  "border-radius-none": "0",
+  "border-radius-small": "5px",
+  "border-radius-medium": "10px",
+  "border-radius-large": "20px",
+  "border-radius-full": "9999px",
   "color-core-primary-100": "#00163C",
   "color-core-primary-200": "#002564",
   "color-core-primary-300": "#4187FF",
@@ -39,6 +44,17 @@
   "color-semantic-border-secondary": "#865A03",
   "color-semantic-border-dark": "#F6F7F9",
   "color-semantic-border-light": "#121021",
+  "spacing-none": "0",
+  "spacing-2x-small": "0.125rem",
+  "spacing-x-small": "0.25rem",
+  "spacing-small": "0.5rem",
+  "spacing-medium": "0.75rem",
+  "spacing-base": "1rem",
+  "spacing-large": "1.5rem",
+  "spacing-x-large": "2rem",
+  "spacing-2x-large": "2.5rem",
+  "spacing-3x-large": "4rem",
+  "spacing-4x-large": "5rem",
   "typography-font-family-body": "Neue Haas Unica, Helvetica, Arial, sans-serif",
   "typography-font-family-headline": "Uxum Grotesque, Helvetica, Aria, sans-serif",
   "typography-font-family-mono": "Fira Code, courier, monospace",
@@ -54,5 +70,5 @@
   "typography-font-size-body-secondary": "1rem",
   "typography-line-height-mega-headline": "0.9",
   "typography-line-height-headline": "1.4",
-  "typography-line-height-body": "1.7"
+  "typography-line-height-body": "1.8"
 }

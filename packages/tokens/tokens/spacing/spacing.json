@@ -1,0 +1,15 @@
+{
+	"spacing": {
+		"none": { "value": "0" },
+		"2x-small": { "value": "0.125rem" },
+		"x-small": { "value": "0.25rem" },
+		"small": { "value": "0.5rem" },
+		"medium": { "value": "0.75rem" },
+		"base": { "value": "1rem" },
+		"large": { "value": "1.5rem" },
+		"x-large": { "value": "2rem" },
+		"2x-large": { "value": "2.5rem" },
+		"3x-large": { "value": "4rem" },
+		"4x-large": { "value": "5rem" }
+	}
+}

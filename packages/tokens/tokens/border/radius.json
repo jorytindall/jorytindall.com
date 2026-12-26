@@ -1,0 +1,11 @@
+{
+	"border": {
+		"radius": {
+			"none": { "value": "0" },
+			"small": { "value": "5px" },
+			"medium": { "value": "10px" },
+			"large": { "value": "20px" },
+			"full": { "value": "9999px" }
+		}
+	}
+}

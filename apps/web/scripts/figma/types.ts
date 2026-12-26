@@ -17,6 +17,8 @@ export interface CodeProp {
 	values?: string[];
 	/** True for `ReactNode`-typed props, which take a nested Figma instance. */
 	isNode: boolean;
+	/** True for `boolean` props, which a Figma `true`/`false` variant or a boolean property maps to. */
+	isBoolean: boolean;
 	/** The default from the component's parameter destructuring, if it is a string literal. */
 	defaultValue?: string;
 }

@@ -47,7 +47,22 @@ export function buildTemplate(
 			? `${gateVar} && [${when.values.map(q).join(', ')}].includes(${gateVar})`
 			: '';
 
-		if (prop.type === 'VARIANT') {
+		if (prop.type === 'VARIANT' && code.isBoolean) {
+			// Figma shows a variant whose values are true and false as a toggle.
+			const options = prop.variantOptions ?? [];
+			if (options.length !== 2 || !options.includes('true') || !options.includes('false')) {
+				errors.push(
+					`${spec.name}.${figmaName} is boolean in code, so its Figma variant must be true/false`,
+				);
+				continue;
+			}
+			lines.push(
+				`const ${v} = instance.getEnum(${q(figmaName)}, { true: true, false: false });`,
+			);
+			attrs.push(`\${${[v, gate].filter(Boolean).join(' && ')} ? ' ${figmaName}' : ''}`);
+		} else if (prop.type === 'BOOLEAN' && !code.isBoolean) {
+			errors.push(`${spec.name}.${figmaName} is a Figma boolean but not boolean in code`);
+		} else if (prop.type === 'VARIANT') {
 			const options = prop.variantOptions ?? [];
 			const figmaOnly = spec.figmaOnlyOptions?.[figmaName] ?? [];
 			const codeValues = code.values;

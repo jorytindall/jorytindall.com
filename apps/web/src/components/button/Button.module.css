@@ -21,7 +21,7 @@
 	border-color: var(--color-core-primary-300);
 }
 
-.primary:hover {
+.primary:hover:not(:disabled) {
 	color: var(--color-core-neutral-100);
 	background: var(--color-core-primary-400);
 	border-color: var(--color-core-primary-400);
@@ -29,7 +29,7 @@
 	cursor: pointer;
 }
 
-.primary:active {
+.primary:active:not(:disabled) {
 	background: var(--color-core-primary-500);
 	border-color: var(--color-core-primary-500);
 	transform: translateY(0px);
@@ -42,7 +42,7 @@
 	border-color: var(--color-core-primary-300);
 }
 
-.secondary:hover {
+.secondary:hover:not(:disabled) {
 	color: var(--color-core-neutral-100);
 	background: var(--color-core-primary-400);
 	border-color: var(--color-core-primary-400);
@@ -50,7 +50,7 @@
 	cursor: pointer;
 }
 
-.secondary:active {
+.secondary:active:not(:disabled) {
 	background: var(--color-core-primary-500);
 	border-color: var(--color-core-primary-500);
 	transform: translateY(0px);
@@ -63,7 +63,7 @@
 	border-color: var(--color-core-neutral-100);
 }
 
-.inverse:hover {
+.inverse:hover:not(:disabled) {
 	color: var(--color-core-neutral-600);
 	background: var(--color-core-neutral-100);
 	border-color: var(--color-core-neutral-200);
@@ -71,10 +71,18 @@
 	cursor: pointer;
 }
 
-.inverse:active {
+.inverse:active:not(:disabled) {
 	background: var(--color-core-neutral-200);
 	border-color: var(--color-core-neutral-300);
 	transform: translateY(0px);
+}
+
+/* Disabled: faded, no lift on hover. Only <button> can be disabled; anchors ignore it. */
+.primary:disabled,
+.secondary:disabled,
+.inverse:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
 }
 
 /* Button size variations */
