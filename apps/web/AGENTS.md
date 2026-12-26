@@ -58,6 +58,11 @@ to a Figma instance swap, and a `boolean` prop maps to a `true`/`false` variant.
 options with no code value (Button's `iconPosition: none`), defaults that depend on another
 prop (Badge's `appearance`) and props that only apply while another prop is set.
 
+A `children` slot in Figma becomes the element's children. A Figma boolean can stand in for an
+object prop (`objectProps`, BentoItem's `image`), and `staticProps` takes `{ expression }` for a
+required object such as PersonalStats' `input`. BentoItem's `padding`, `gap` and `isJustified`
+are set on its slot in Figma and are not in the snippet: as variants they would make 1,250.
+
 ```bash
 pnpm --filter web figma:sync      # refresh properties.json from Figma (token from Infisical)
 pnpm --filter web figma:generate  # rewrite every .figma.ts from props + properties.json

@@ -13,7 +13,7 @@ export interface StatCardProps {
 }
 
 const paddingClass: Record<Spacing, string> = {
-	none: s.none,
+	none: s.paddingNone,
 	small: s.paddingSm,
 	medium: s.paddingMd,
 	large: s.paddingLg,
