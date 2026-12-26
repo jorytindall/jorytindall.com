@@ -71,8 +71,15 @@ only, a Figma property with no prop). After changing a mapped component's props,
 `figma:generate`; after changing the Figma component, run `figma:sync` and then
 `figma:generate`. To map a new component, add it to `components.ts`, then sync and generate.
 
+**Icons.** Every icon is one entry in `src/components/icon/icons.tsx` and one `Icon/<name>`
+component in Figma, never a variant set, so Button's icon swap stays one click. They share one
+template: `Icon.figma.batch.ts` is the snippet and `Icon.figma.batch.json` the generated list.
+To add an icon, add both, republish the Figma library, then run `figma:sync` and
+`figma:generate`. The same unit test fails when an icon exists on one side only, apart from
+`placeholder`. Emoji and Social in Figma are design-only.
+
 Publishing is automatic: `.github/workflows/figma-code-connect.yml` runs on every push to
-`main` that touches a `.figma.ts` file or `figma.config.json` (and on demand). It reads
+`main` that touches a `.figma.ts` or `.figma.batch.*` file or `figma.config.json` (and on demand). It reads
 `FIGMA_ACCESS_TOKEN` from the repo's Actions secrets, which Infisical syncs. The token
 needs the Code Connect write and File content read scopes, and mappings only attach to
 components published from the file's team library (Organization plan).

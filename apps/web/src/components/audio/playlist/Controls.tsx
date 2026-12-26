@@ -1,15 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import {
-	TbPlayerPlayFilled,
-	TbPlayerPauseFilled,
-	TbPlayerSkipBackFilled,
-	TbPlayerSkipForwardFilled,
-	TbPlayerTrackNextFilled,
-	TbPlayerTrackPrevFilled,
-	TbVolume,
-	TbVolumeOff,
-	TbVolume2,
-} from 'react-icons/tb';
+import { Icon } from 'components/icon';
 import type { AudioRef, RangeRef } from './types';
 import styles from './Playlist.module.css';
 
@@ -98,7 +88,7 @@ export const Controls = ({
 							className={styles.controlButtonSmall}
 							aria-label="Previous track"
 						>
-							<TbPlayerSkipBackFilled />
+							<Icon name="previous" size="1em" />
 						</button>
 						<button
 							type="button"
@@ -106,7 +96,7 @@ export const Controls = ({
 							className={styles.controlButtonSmall}
 							aria-label="Skip backwards"
 						>
-							<TbPlayerTrackPrevFilled />
+							<Icon name="rewind" size="1em" />
 						</button>
 					</>
 				)}
@@ -116,7 +106,7 @@ export const Controls = ({
 					className={styles.controlButton}
 					aria-label={isPlaying ? 'Pause' : 'Play'}
 				>
-					{isPlaying ? <TbPlayerPauseFilled /> : <TbPlayerPlayFilled />}
+					{isPlaying ? <Icon name="pause" size="1em" /> : <Icon name="play" size="1em" />}
 				</button>
 				{trackCount > 1 && (
 					<>
@@ -126,7 +116,7 @@ export const Controls = ({
 							className={styles.controlButtonSmall}
 							aria-label="Skip forwards"
 						>
-							<TbPlayerTrackNextFilled />
+							<Icon name="fast-forward" size="1em" />
 						</button>
 						<button
 							type="button"
@@ -134,7 +124,7 @@ export const Controls = ({
 							className={styles.controlButtonSmall}
 							aria-label="Next track"
 						>
-							<TbPlayerSkipForwardFilled />
+							<Icon name="next" size="1em" />
 						</button>
 					</>
 				)}
@@ -148,11 +138,11 @@ export const Controls = ({
 					aria-pressed={muteVolume}
 				>
 					{muteVolume || volume < 5 ? (
-						<TbVolumeOff />
+						<Icon name="volume-off" size="1em" />
 					) : volume < 40 ? (
-						<TbVolume2 />
+						<Icon name="volume-low" size="1em" />
 					) : (
-						<TbVolume />
+						<Icon name="volume" size="1em" />
 					)}
 				</button>
 				<input
