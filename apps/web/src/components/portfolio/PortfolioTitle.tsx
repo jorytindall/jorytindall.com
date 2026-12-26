@@ -99,7 +99,13 @@ const PortfolioTitle = ({
 				)}
 			</BentoItem>
 			{hasProjectInfo && (
-				<BentoItem size="medium" padding="x-large" gap="x-large" background="tertiary">
+				<BentoItem
+					size="medium"
+					padding="x-large"
+					gap="x-large"
+					background="tertiary"
+					className={s['project-info']}
+				>
 					<InfoGroup title="Project type" items={types} />
 					<InfoGroup title="Project role" items={roles} />
 					<InfoGroup title="Tools" items={tools} />

@@ -25,3 +25,11 @@
 		height: 50vh;
 	}
 }
+
+/* The info card sits alone on its row until 1000px, so half width would leave a gap beside it.
+   The element selector outranks BentoItem's own size class. */
+@media (min-width: 768px) and (max-width: 999.98px) {
+	article.project-info {
+		grid-column: span 12;
+	}
+}
