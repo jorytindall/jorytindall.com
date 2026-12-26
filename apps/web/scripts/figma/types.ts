@@ -1,6 +1,6 @@
 /** One Figma component property, as `figma:sync` stores it (the `#id` suffix dropped). */
 export interface FigmaProperty {
-	type: 'VARIANT' | 'TEXT' | 'BOOLEAN' | 'INSTANCE_SWAP';
+	type: 'VARIANT' | 'TEXT' | 'BOOLEAN' | 'INSTANCE_SWAP' | 'SLOT';
 	variantOptions?: string[];
 }
 
@@ -15,11 +15,11 @@ export interface CodeProp {
 	name: string;
 	/** String-literal union members, when the prop is one (`'primary' | 'secondary'`). */
 	values?: string[];
-	/** True for `ReactNode`-typed props, which take a nested Figma instance. */
+	/** True for `ReactNode`-typed props, which take a nested Figma instance or a slot. */
 	isNode: boolean;
 	/** True for `boolean` props, which a Figma `true`/`false` variant or a boolean property maps to. */
 	isBoolean: boolean;
-	/** The default from the component's parameter destructuring, if it is a string literal. */
+	/** The default from the component's parameter destructuring, if it is a string literal or `true`. */
 	defaultValue?: string;
 }
 
@@ -34,8 +34,13 @@ export interface ComponentSpec {
 	nodeId: string;
 	/** Where the snippet's children come from: a text layer, with a fallback for variants that hide it. */
 	children?: { layer: string; fallback: string };
-	/** Props written into every snippet as-is, e.g. a placeholder `href`. */
-	staticProps?: Record<string, string>;
+	/** Props written into every snippet as-is, e.g. a placeholder `href` or `{ expression: 'data' }`. */
+	staticProps?: Record<string, string | { expression: string }>;
+	/**
+	 * Object props that Figma shows as a boolean (BentoItem's image area): the expression to
+	 * write while the boolean is on.
+	 */
+	objectProps?: Record<string, string>;
 	/**
 	 * Figma variant options with no code value. Each maps to `null`, which leaves the prop out
 	 * (Button's iconPosition "none" means no icon at all).
@@ -50,6 +55,17 @@ export interface ComponentSpec {
 		/** Without `otherwise`, the default is the `from` prop's own value. */
 		{ from: string; map: Record<string, string>; otherwise?: string }
 	>;
+	/**
+	 * Figma variants with no code prop: interaction states a designer needs to see but code
+	 * gets from CSS or the browser. Lists every option with the attribute it adds to the
+	 * snippet, or '' for none.
+	 */
+	figmaOnlyProps?: Record<string, Record<string, string>>;
+	/**
+	 * For a component that only wraps another mapped one (DownloadButton around Button): the
+	 * Figma component holds a nested instance, and the snippet reads its props from there.
+	 */
+	wraps?: { name: string; layer: string };
 	/**
 	 * Code props with no Figma property, set from a Figma variant: `map[value]`, or the value
 	 * itself. Left out when it equals the code default. Headline's tag follows its size.

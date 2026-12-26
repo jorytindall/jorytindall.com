@@ -13,7 +13,7 @@ import {
 	type IconSnapshot,
 } from './icons.ts';
 import { readProps } from './readProps.ts';
-import type { FigmaSnapshot } from './types.ts';
+import type { ComponentSpec, FigmaSnapshot } from './types.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const webRoot = path.resolve(here, '../..');
@@ -22,6 +22,26 @@ export interface GeneratedFile {
 	file: string;
 	content: string;
 	codeOnly: string[];
+}
+
+/** A wrapper's snippet uses the wrapped component's Figma properties, rules and defaults. */
+function buildWrapper(spec: ComponentSpec, sourcePath: string, snapshot: FigmaSnapshot) {
+	const inner = components.find((c) => c.name === spec.wraps?.name);
+	if (!inner) throw new Error(`${spec.name} wraps ${spec.wraps?.name}, which is not mapped`);
+	const own = Object.keys(snapshot[spec.nodeId].properties);
+	if (own.length)
+		throw new Error(`${spec.name} is a wrapper, so Figma can't add properties: ${own}`);
+	const innerDefaults = new Map(
+		readProps(path.join(webRoot, inner.source), inner.name).map((p) => [
+			p.name,
+			p.defaultValue,
+		]),
+	);
+	const props = readProps(sourcePath, spec.name).map((p) => ({
+		...p,
+		defaultValue: p.defaultValue ?? innerDefaults.get(p.name),
+	}));
+	return buildTemplate({ ...inner, ...spec }, props, snapshot[inner.nodeId].properties);
 }
 
 /** Builds every generated file in memory. Throws on the first component that drifted. */
@@ -38,11 +58,9 @@ export async function generateAll(): Promise<GeneratedFile[]> {
 				`${spec.name}: node ${spec.nodeId} is missing from properties.json. Run figma:sync.`,
 			);
 		const sourcePath = path.join(webRoot, spec.source);
-		const { template, codeOnly } = buildTemplate(
-			spec,
-			readProps(sourcePath, spec.name),
-			figma.properties,
-		);
+		const { template, codeOnly } = spec.wraps
+			? buildWrapper(spec, sourcePath, snapshot)
+			: buildTemplate(spec, readProps(sourcePath, spec.name), figma.properties);
 		const file = path.join(path.dirname(sourcePath), `${spec.name}.figma.ts`);
 		const content = await prettier.format(template, {
 			...prettierConfig,

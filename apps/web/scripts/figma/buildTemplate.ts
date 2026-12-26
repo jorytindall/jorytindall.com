@@ -10,6 +10,12 @@ export interface BuildResult {
 const q = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 const ident = (s: string) => (/^[A-Za-z_$][\w$]*$/.test(s) ? s : q(s));
 
+/** A bare attribute when on, or `name={false}` when off for a prop that defaults to true. */
+const booleanAttr = (name: string, v: string, gate: string, defaultValue?: string) =>
+	defaultValue === 'true'
+		? `\${${[`!${v}`, gate].filter(Boolean).join(' && ')} ? ' ${name}={false}' : ''}`
+		: `\${${[v, gate].filter(Boolean).join(' && ')} ? ' ${name}' : ''}`;
+
 /**
  * Builds a parserless Code Connect template for one component. Throws when code and Figma
  * disagree, so drift fails CI instead of producing a snippet that does not compile.
@@ -25,6 +31,7 @@ export function buildTemplate(
 	// Instance swaps can depend on variant values (onlyWhen), so they are declared last.
 	const lateLines: string[] = [];
 	const attrs: string[] = [];
+	const figmaOnlyAttrs: string[] = [];
 	const mapped = new Set<string>();
 	const order = (n: string) => {
 		const i = codeProps.findIndex((p) => p.name === n);
@@ -34,7 +41,45 @@ export function buildTemplate(
 	const figmaEntries = Object.entries(figma).sort(([a], [b]) => order(a) - order(b));
 
 	for (const [figmaName, prop] of figmaEntries) {
+		// A Figma boolean `show <prop>` hides an optional prop's layer; the prop's own entry reads it.
+		const shown = /^show (.+)$/.exec(figmaName)?.[1];
+		if (shown && prop.type === 'BOOLEAN') {
+			if (!figma[shown]) {
+				errors.push(
+					`Figma property "${figmaName}" has no "${shown}" property to show or hide`,
+				);
+			}
+			continue;
+		}
 		const code = byName.get(figmaName);
+		const figmaOnlyProp = spec.figmaOnlyProps?.[figmaName];
+		if (figmaOnlyProp) {
+			if (code) {
+				errors.push(
+					`figmaOnlyProps.${figmaName}: ${spec.name}Props has this prop, so map it`,
+				);
+				continue;
+			}
+			const options = prop.variantOptions ?? [];
+			const listed = Object.keys(figmaOnlyProp);
+			if ([...options].sort().join() !== [...listed].sort().join()) {
+				errors.push(
+					`figmaOnlyProps.${figmaName} lists ${listed.join(', ')} but Figma has ${options.join(', ') || 'no variants'}`,
+				);
+				continue;
+			}
+			if (Object.values(figmaOnlyProp).some(Boolean)) {
+				const v = figmaName.replace(/\W/g, '_');
+				const entries = Object.entries(figmaOnlyProp).map(
+					([o, attr]) => `\t${ident(o)}: ${q(attr && ` ${attr}`)},`,
+				);
+				lines.push(
+					`const ${v} = instance.getEnum(${q(figmaName)}, {\n${entries.join('\n')}\n});`,
+				);
+				figmaOnlyAttrs.push(`\${${v} ?? ''}`);
+			}
+			continue;
+		}
 		if (!code) {
 			errors.push(`Figma property "${figmaName}" has no matching ${spec.name}Props prop`);
 			continue;
@@ -59,7 +104,12 @@ export function buildTemplate(
 			lines.push(
 				`const ${v} = instance.getEnum(${q(figmaName)}, { true: true, false: false });`,
 			);
-			attrs.push(`\${${[v, gate].filter(Boolean).join(' && ')} ? ' ${figmaName}' : ''}`);
+			attrs.push(booleanAttr(figmaName, v, gate, code.defaultValue));
+		} else if (prop.type === 'BOOLEAN' && spec.objectProps?.[figmaName]) {
+			lines.push(`const ${v} = instance.getBoolean(${q(figmaName)});`);
+			attrs.push(
+				`\${${[v, gate].filter(Boolean).join(' && ')} ? ${q(` ${figmaName}={${spec.objectProps[figmaName]}}`)} : ''}`,
+			);
 		} else if (prop.type === 'BOOLEAN' && !code.isBoolean) {
 			errors.push(`${spec.name}.${figmaName} is a Figma boolean but not boolean in code`);
 		} else if (prop.type === 'VARIANT') {
@@ -107,10 +157,27 @@ export function buildTemplate(
 			attrs.push(`\${${conds.join(' && ')} ? figma.code\` ${figmaName}="\${${v}}"\` : ''}`);
 		} else if (prop.type === 'BOOLEAN') {
 			lines.push(`const ${v} = instance.getBoolean(${q(figmaName)});`);
-			attrs.push(`\${${[v, gate].filter(Boolean).join(' && ')} ? ' ${figmaName}' : ''}`);
+			attrs.push(booleanAttr(figmaName, v, gate, code.defaultValue));
 		} else if (prop.type === 'TEXT') {
 			lines.push(`const ${v} = instance.getString(${q(figmaName)});`);
-			if (figmaName !== 'children') attrs.push(` ${figmaName}="\${${v}}"`);
+			if (figmaName !== 'children') {
+				attrs.push(
+					figma[`show ${figmaName}`]
+						? `\${instance.getBoolean(${q(`show ${figmaName}`)}) ? figma.code\` ${figmaName}="\${${v}}"\` : ''}`
+						: ` ${figmaName}="\${${v}}"`,
+				);
+			}
+		} else if (prop.type === 'SLOT') {
+			if (!code.isNode) {
+				errors.push(
+					`${spec.name}.${figmaName} is a slot in Figma but not a ReactNode in code`,
+				);
+				continue;
+			}
+			lines.push(`const ${v} = instance.getSlot(${q(figmaName)});`);
+			if (figmaName !== 'children') {
+				attrs.push(`\${${v}?.length ? figma.code\` ${figmaName}={\${${v}}}\` : ''}`);
+			}
 		} else if (prop.type === 'INSTANCE_SWAP') {
 			if (!code.isNode) {
 				errors.push(
@@ -162,6 +229,8 @@ export function buildTemplate(
 	let childrenExpr = '';
 	if (figma.children?.type === 'TEXT') {
 		childrenExpr = 'children';
+	} else if (figma.children?.type === 'SLOT') {
+		childrenExpr = "children ?? ''";
 	} else if (spec.children) {
 		mapped.add('children');
 		lines.push(`const childrenText = instance.findText(${q(spec.children.layer)});`);
@@ -172,7 +241,15 @@ export function buildTemplate(
 	}
 	for (const [k, val] of Object.entries(spec.staticProps ?? {})) {
 		mapped.add(k);
-		attrs.unshift(` ${k}="${val}"`);
+		attrs.unshift(typeof val === 'string' ? ` ${k}="${val}"` : ` ${k}={${val.expression}}`);
+	}
+	attrs.push(...figmaOnlyAttrs);
+	for (const k of Object.keys(spec.objectProps ?? {})) {
+		if (figma[k]?.type !== 'BOOLEAN')
+			errors.push(`objectProps.${k}: Figma has no "${k}" boolean`);
+	}
+	for (const k of Object.keys(spec.figmaOnlyProps ?? {})) {
+		if (!figma[k]) errors.push(`figmaOnlyProps.${k}: Figma has no "${k}" property`);
 	}
 	for (const [k, w] of Object.entries(spec.onlyWhen ?? {})) {
 		if (!figma[k]) errors.push(`onlyWhen.${k}: Figma has no "${k}" property`);
@@ -185,15 +262,19 @@ export function buildTemplate(
 	const jsx = childrenExpr
 		? `<${tag}${attrs.join('')}>\${${childrenExpr}}</${tag}>`
 		: `<${tag}${attrs.join('')} />`;
+	const declarations = [...lines, ...lateLines].join('\n');
+	// A component with nothing to read (NowPlaying) has no use for the instance.
+	const body =
+		declarations || spec.wraps
+			? `const instance = figma.selectedInstance${spec.wraps ? `.findInstance(${q(spec.wraps.layer)})` : ''};\n\n${declarations}`
+			: '';
 	const template = `// url=${FIGMA_FILE_URL}?node-id=${spec.nodeId.replace(':', '-')}
 // source=${SOURCE_BASE_URL}${spec.source}
 // component=${spec.name}
-// Generated by \`pnpm --filter web figma:generate\` from ${spec.name}Props and Figma. Do not edit.
+// Generated by \`pnpm --filter web figma:generate\` from ${codeProps.length ? `${spec.name}Props` : spec.name} and Figma. Do not edit.
 import figma from 'figma';
 
-const instance = figma.selectedInstance;
-
-${[...lines, ...lateLines].join('\n')}
+${body}
 
 export default {
 	example: figma.code\`${jsx}\`,

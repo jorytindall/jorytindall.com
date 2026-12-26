@@ -13,38 +13,44 @@ export function readProps(file: string, name: string): CodeProp[] {
 	const source = program.getSourceFile(file);
 	if (!source) throw new Error(`Cannot read ${file}`);
 
-	let propsNode: ts.InterfaceDeclaration | ts.TypeAliasDeclaration | undefined;
 	const defaults: Record<string, string> = {};
+	let takesNoProps = false;
 
 	source.forEachChild((node) => {
-		if (
-			(ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) &&
-			node.name.text === `${name}Props`
-		) {
-			propsNode = node;
-		}
 		if (ts.isVariableStatement(node)) {
 			for (const decl of node.declarationList.declarations) {
 				if (!ts.isIdentifier(decl.name) || decl.name.text !== name) continue;
 				const fn = decl.initializer;
 				if (!fn || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) continue;
+				takesNoProps = fn.parameters.length === 0;
 				const param = fn.parameters[0]?.name;
 				if (!param || !ts.isObjectBindingPattern(param)) continue;
 				for (const el of param.elements) {
-					if (
-						ts.isIdentifier(el.name) &&
-						el.initializer &&
-						ts.isStringLiteral(el.initializer)
-					) {
+					if (!ts.isIdentifier(el.name) || !el.initializer) continue;
+					if (ts.isStringLiteral(el.initializer)) {
 						defaults[el.name.text] = el.initializer.text;
+					} else if (el.initializer.kind === ts.SyntaxKind.TrueKeyword) {
+						defaults[el.name.text] = 'true';
 					}
 				}
 			}
 		}
 	});
-	if (!propsNode) throw new Error(`${file} has no ${name}Props`);
+	// In scope rather than declared here: Tabs keeps its props in a sibling types.ts.
+	const inScope = checker
+		.getSymbolsInScope(
+			source,
+			ts.SymbolFlags.Interface | ts.SymbolFlags.TypeAlias | ts.SymbolFlags.Alias,
+		)
+		.find((s) => s.name === `${name}Props`);
+	if (!inScope && takesNoProps) return [];
+	if (!inScope) throw new Error(`${file} has no ${name}Props`);
+	const propsSymbol =
+		inScope.flags & ts.SymbolFlags.Alias
+			? checker.getAliasedSymbol(inScope)
+			: checker.getExportSymbolOfSymbol(inScope);
 
-	const type = checker.getTypeAtLocation(propsNode.name);
+	const type = checker.getDeclaredTypeOfSymbol(propsSymbol);
 	return checker.getPropertiesOfType(type).map((symbol) => {
 		const decl = symbol.valueDeclaration ?? symbol.declarations?.[0];
 		const propType = checker.getNonNullableType(
