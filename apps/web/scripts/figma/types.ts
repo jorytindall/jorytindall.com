@@ -20,7 +20,45 @@ export interface CodeProp {
 	/** True for `boolean` props, which a Figma `true`/`false` variant or a boolean property maps to. */
 	isBoolean: boolean;
 	/** The default from the component's parameter destructuring, if it is a string literal or `true`. */
+	/** The default from the component's parameter destructuring, if it is a string literal or `true`. */
 	defaultValue?: string;
+	/** For an object prop, its fields; for an array, each element's. Absent when unresolved. */
+	fields?: () => CodeProp[] | undefined;
+}
+
+/**
+ * How a component's objects and lists come out of Figma. Names are the code's; with `prop`,
+ * they are that object's fields. Figma `show <name>` booleans leave an optional value out.
+ */
+export interface ContentSpec {
+	/** The prop that holds everything as one object: `input` for Sanity modules. */
+	prop?: string;
+	/** Strings whose text sits in a nested Headline or Paragraph instance of the same name. */
+	text?: string[];
+	/**
+	 * Values Figma can't supply, written as this source code (an image, a URL). A Figma
+	 * boolean named after the prop, or `show <prop>`, leaves it out.
+	 */
+	values?: Record<string, string>;
+	/** Arrays filled from the instances in the Figma slot of the same name. */
+	items?: Record<string, { component: string; rename?: Record<string, string> }>;
+	/** Object props, or one-object arrays (`list`), whose fields are Figma text. */
+	objects?: Record<
+		string,
+		{
+			fields: string[];
+			/** Source written before or after the fields, e.g. `...image`. */
+			before?: string;
+			after?: string;
+			list?: boolean;
+			/** Source for more list entries, by the option of a Figma variant named after the prop. */
+			rest?: Record<string, string>;
+		}
+	>;
+	/** Text whose surrounding quotation marks code adds itself. */
+	stripQuotes?: string[];
+	/** Set on list items: `true` when the props are the object, or the prop that holds it. */
+	item?: true | string;
 }
 
 export interface ComponentSpec {
@@ -73,4 +111,6 @@ export interface ComponentSpec {
 	derivedProps?: Record<string, { from: string; map: Record<string, string> }>;
 	/** Emit a prop only while another prop has one of these code values. */
 	onlyWhen?: Record<string, { prop: string; values: string[] }>;
+	/** Objects, lists and nested text. Handled by buildContentTemplate instead of the rules above. */
+	content?: ContentSpec;
 }

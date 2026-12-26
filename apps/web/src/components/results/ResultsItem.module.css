@@ -9,7 +9,7 @@
 	border-radius: 10px;
 
 	& * {
-		color: var(--color-core-neutral-700);
+		color: var(--color-core-neutral-600);
 	}
 }
 

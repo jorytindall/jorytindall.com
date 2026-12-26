@@ -66,7 +66,20 @@ export async function generateAll(): Promise<GeneratedFile[]> {
 		const sourcePath = path.join(webRoot, spec.source);
 		const { template, codeOnly } = spec.wraps
 			? buildWrapper(program, spec, sourcePath, snapshot)
-			: buildTemplate(spec, readProps(program, sourcePath, spec.name), figma.properties);
+			: buildTemplate(
+					spec,
+					readProps(program, sourcePath, spec.name),
+					figma.properties,
+					(name) => {
+						const found = components.find((c) => c.name === name);
+						return (
+							found && {
+								spec: found,
+								figma: snapshot[found.nodeId]?.properties ?? {},
+							}
+						);
+					},
+				);
 		const file = path.join(path.dirname(sourcePath), `${spec.name}.figma.ts`);
 		const content = await prettier.format(template, {
 			...prettierConfig,
