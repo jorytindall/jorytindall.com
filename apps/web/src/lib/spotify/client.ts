@@ -1,10 +1,11 @@
+import { SpotifyAuthError } from './errors';
 import type {
+	SpotifyTokenErrorResponse,
 	SpotifyTokenResponse,
 	SpotifyTopArtistsResponse,
 	SpotifyRecentlyPlayedResponse,
 	SpotifyCurrentlyPlayingResponse,
 	SpotifyArtist,
-	SpotifyDisplayStats,
 	NowPlayingData,
 	DisplayArtist,
 	DisplayTrack,
@@ -14,8 +15,15 @@ import type {
 const SPOTIFY_API_BASE = 'https://api.spotify.com/v1';
 const SPOTIFY_TOKEN_URL = 'https://accounts.spotify.com/api/token';
 
+// How long to wait before asking for a token again after a failure. A rejected credential
+// stays rejected until someone replaces it, and replacing it redeploys the site, which clears
+// this along with the rest of the module state.
+const REJECTED_COOLDOWN_MS = 15 * 60 * 1000;
+const TRANSIENT_COOLDOWN_MS = 30 * 1000;
+
 let cachedAccessToken: string | null = null;
 let tokenExpiresAt: number = 0;
+let tokenFailure: { error: unknown; retryAt: number } | null = null;
 
 async function refreshAccessToken(): Promise<string> {
 	const clientId = process.env.SPOTIFY_CLIENT_ID;
@@ -41,10 +49,17 @@ async function refreshAccessToken(): Promise<string> {
 	});
 
 	if (!response.ok) {
-		throw new Error(`Failed to refresh Spotify token: ${response.status}`);
+		const body: SpotifyTokenErrorResponse = await response.json().catch(() => ({}));
+		throw new SpotifyAuthError(response.status, body.error, body.error_description);
 	}
 
 	const data: SpotifyTokenResponse = await response.json();
+
+	if (data.refresh_token && data.refresh_token !== refreshToken) {
+		console.warn(
+			'Spotify issued a new refresh token. SPOTIFY_REFRESH_TOKEN may stop working; run `pnpm --filter web spotify:auth` to replace it.',
+		);
+	}
 
 	cachedAccessToken = data.access_token;
 	// expires_in is in seconds, convert to timestamp with 60-second buffer
@@ -60,7 +75,22 @@ async function getAccessToken(): Promise<string> {
 		return cachedAccessToken;
 	}
 
-	return refreshAccessToken();
+	if (tokenFailure && tokenFailure.retryAt > Date.now()) {
+		throw tokenFailure.error;
+	}
+
+	try {
+		const accessToken = await refreshAccessToken();
+		tokenFailure = null;
+		return accessToken;
+	} catch (error) {
+		const isRejected = error instanceof SpotifyAuthError && error.isCredentialRejected;
+		tokenFailure = {
+			error,
+			retryAt: Date.now() + (isRejected ? REJECTED_COOLDOWN_MS : TRANSIENT_COOLDOWN_MS),
+		};
+		throw error;
+	}
 }
 
 export async function getTopArtists(
@@ -129,7 +159,7 @@ export function extractGenresFromArtists(artists: SpotifyArtist[], limit: number
 	const genreCount = new Map<string, number>();
 
 	for (const artist of artists) {
-		for (const genre of artist.genres) {
+		for (const genre of artist.genres ?? []) {
 			genreCount.set(genre, (genreCount.get(genre) || 0) + 1);
 		}
 	}
@@ -157,24 +187,6 @@ export function formatTrackForDisplay(
 		albumImageUrl: track.track.album.images[0]?.url || null,
 		spotifyUrl: track.track.external_urls.spotify,
 		playedAt: track.played_at,
-	};
-}
-
-export async function getSpotifyDisplayStats(
-	timeRange: TimeRange = 'medium_term',
-	artistLimit: number = 5,
-	genreLimit: number = 5,
-	recentLimit: number = 5,
-): Promise<SpotifyDisplayStats> {
-	const [artists, recentlyPlayedResponse] = await Promise.all([
-		getTopArtists(timeRange, artistLimit),
-		getRecentlyPlayed(recentLimit),
-	]);
-
-	return {
-		topArtists: artists.map(formatArtistForDisplay),
-		topGenres: extractGenresFromArtists(artists, genreLimit),
-		recentlyPlayed: recentlyPlayedResponse.items.map(formatTrackForDisplay),
 	};
 }
 
