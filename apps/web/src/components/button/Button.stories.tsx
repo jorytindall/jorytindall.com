@@ -3,7 +3,13 @@ import { fn } from 'storybook/test';
 import { Button } from './Button';
 import { ButtonGroup } from './ButtonGroup';
 import { TextArrow } from './TextArrow';
-import { Icon } from 'components/icon';
+import { Icon, icons, type IconName } from 'components/icon';
+
+// The icon control picks an Icon by name, so iconPosition can be tried on every story.
+const iconNames = Object.keys(icons) as IconName[];
+const iconOptions = Object.fromEntries(
+	iconNames.map((name) => [name, <Icon key={name} name={name} />]),
+);
 
 const meta = {
 	title: 'Components/Button',
@@ -18,7 +24,11 @@ const meta = {
 		variant: { control: 'inline-radio', options: ['primary', 'secondary', 'inverse'] },
 		size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
 		iconPosition: { control: 'inline-radio', options: ['leading', 'trailing', 'only'] },
-		icon: { control: false },
+		icon: {
+			control: 'select',
+			options: ['none', ...iconNames],
+			mapping: { none: undefined, ...iconOptions },
+		},
 	},
 } satisfies Meta<typeof Button>;
 
