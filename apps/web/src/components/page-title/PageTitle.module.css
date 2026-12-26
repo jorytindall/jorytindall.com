@@ -37,6 +37,7 @@
 	grid-area: mega;
 	font-family: var(--typography-font-family-headline);
 	font-size: var(--typography-font-size-headline-mega);
+	line-height: var(--typography-line-height-mega-headline);
 	color: var(--color-core-primary-300);
 
 	@media (max-width: 1000px) {
