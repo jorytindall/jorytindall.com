@@ -34,6 +34,13 @@ export const components: ComponentSpec[] = [
 		children: { layer: 'Text', fallback: 'Read more' },
 		staticProps: { href: '#' },
 	},
+	{
+		name: 'InlineLink',
+		source: 'src/components/typography/InlineLink.tsx',
+		importFrom: 'components/typography',
+		nodeId: '3894:304',
+		staticProps: { href: '#' },
+	},
 ];
 
 export const FIGMA_FILE_KEY = 'bh20MATal2g0XRfQVYFZV9';

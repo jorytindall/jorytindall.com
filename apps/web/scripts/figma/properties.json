@@ -44,5 +44,17 @@
 				"variantOptions": ["true", "false"]
 			}
 		}
+	},
+	"3894:304": {
+		"name": "InlineLink",
+		"properties": {
+			"children": {
+				"type": "TEXT"
+			},
+			"variant": {
+				"type": "VARIANT",
+				"variantOptions": ["primary", "secondary", "tertiary"]
+			}
+		}
 	}
 }
