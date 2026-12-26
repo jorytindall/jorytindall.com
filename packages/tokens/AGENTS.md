@@ -17,6 +17,8 @@ tokens/
   color/core.dark.json      the dark ramps
   color/semantic.json       aliases pointing at core, shared by both themes
   typography/font-family.json  font-size.json  line-height.json
+  spacing/spacing.json      --spacing-* scale (rem), mirrors Figma's spacing collection
+  border/radius.json        --border-radius-*, mirrors Figma's border-radius collection
 ```
 
 ## The two-config build
