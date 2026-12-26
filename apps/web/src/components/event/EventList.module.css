@@ -44,7 +44,7 @@
 	font-size: var(--typography-font-size-body-secondary);
 }
 
-.no-events {
+.noEvents {
 	color: var(--color-core-neutral-100);
 	font-size: var(--typography-font-size-body-primary);
 }
